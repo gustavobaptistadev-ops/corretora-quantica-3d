@@ -820,28 +820,51 @@
       margin-bottom: 2px;
     }
 
-    /* RESPONSIVE DESIGN FOR MOBILE & TABLETS */
+    /* RESPONSIVE DESIGN FOR MOBILE & TABLETS (DIORAMA HUD SPEC) */
     .mobile-hud-btn {
       display: none;
     }
 
     @media (max-width: 900px) {
       .hud-layer {
+        position: absolute;
+        inset: 0;
+        padding: 8px;
         pointer-events: none !important;
-        padding: 10px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        gap: 6px;
         overflow: hidden;
       }
       
       .header-pill {
+        grid-column: 1 / -1;
+        grid-row: 1;
         width: 100%;
         max-width: 100%;
         display: flex;
-        justify-content: space-between;
+        flex-direction: column;
         align-items: center;
-        gap: 6px;
+        gap: 4px;
+        transform: scale(0.92);
+      }
+
+      .header-trapezoid-bar {
+        padding: 5px 14px;
+        font-size: 11px;
+      }
+
+      .header-bar-text {
+        font-size: 11px;
+      }
+
+      .hex-clock-badge {
+        padding: 3px 12px;
+      }
+
+      .digital-green-clock {
+        font-size: 14px;
       }
 
       .mobile-hud-btn {
@@ -852,53 +875,174 @@
         border: 1px solid var(--neon-cyan);
         color: var(--neon-cyan);
         font-family: var(--font-ui);
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 700;
-        padding: 6px 12px;
+        padding: 4px 10px;
         border-radius: 999px;
         cursor: pointer;
         box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
         backdrop-filter: blur(12px);
       }
 
-      .account-card, .live-feed-card, .market-data-card, .leaderboard-card {
+      /* FLOATING HUD CARDS ON MOBILE (IDÊNTICO AO DIORAMA) */
+      .account-card {
+        grid-column: 1;
+        grid-row: 2;
+        display: flex !important;
+        padding: 8px 10px;
+        gap: 4px;
+        border-radius: 12px;
+        max-width: 175px;
+        opacity: 0.94;
+      }
+
+      .account-card .card-title {
+        font-size: 10px;
+      }
+
+      .account-card .metric-label {
+        font-size: 10px;
+      }
+
+      .account-card .metric-value-profit {
+        font-size: 13px;
+      }
+
+      .account-card .metric-value-balance {
+        font-size: 14px;
+      }
+
+      .account-card .sparkline-container {
+        height: 34px;
+      }
+
+      .account-card .online-indicator {
+        font-size: 9px;
+        padding: 3px 6px;
+      }
+
+      .live-feed-card {
+        grid-column: 2;
+        grid-row: 2;
+        display: flex !important;
+        padding: 8px 10px;
+        gap: 4px;
+        border-radius: 12px;
+        max-width: 175px;
+        justify-self: end;
+        opacity: 0.94;
+      }
+
+      .live-feed-card .card-title {
+        font-size: 10px;
+      }
+
+      .live-feed-card .feed-row {
+        padding: 3px 6px;
+      }
+
+      .live-feed-card .symbol-identity {
+        font-size: 10px;
+        gap: 4px;
+      }
+
+      .live-feed-card .coin-badge {
+        width: 15px;
+        height: 15px;
+        font-size: 9px;
+      }
+
+      .live-feed-card .symbol-price {
+        font-size: 10px;
+      }
+
+      .live-feed-card .symbol-pct {
+        font-size: 9px;
+        padding: 1px 4px;
+        min-width: 36px;
+      }
+
+      .live-feed-card .feed-items .feed-row:nth-child(n+4) {
         display: none;
       }
 
-      .hud-layer.mobile-hud-open {
-        pointer-events: auto !important;
-        background: rgba(2, 6, 17, 0.94);
-        backdrop-filter: blur(16px);
-        overflow-y: auto;
-        justify-content: flex-start;
-        gap: 12px;
+      .leaderboard-card {
+        grid-column: 1;
+        grid-row: 3;
+        display: flex !important;
+        align-self: end;
+        padding: 8px 10px;
+        gap: 4px;
+        border-radius: 12px;
+        max-width: 185px;
+        max-height: 170px;
+        opacity: 0.94;
       }
 
-      .hud-layer.mobile-hud-open .account-card,
-      .hud-layer.mobile-hud-open .live-feed-card,
-      .hud-layer.mobile-hud-open .market-data-card,
-      .hud-layer.mobile-hud-open .leaderboard-card {
-        display: flex;
-        width: 100%;
-        max-width: 100%;
-        margin: 0;
+      .leaderboard-card .card-title {
+        font-size: 10px;
+      }
+
+      .leaderboard-card .leaderboard-item {
+        padding: 4px 6px;
+      }
+
+      .leaderboard-card .trader-name {
+        font-size: 10px;
+      }
+
+      .leaderboard-card .trader-strategy {
+        display: none;
+      }
+
+      .leaderboard-card .trader-pnl-group {
+        font-size: 10px;
+        gap: 4px;
+      }
+
+      .market-data-card {
+        grid-column: 2;
+        grid-row: 3;
+        display: flex !important;
+        align-self: end;
+        justify-self: end;
+        padding: 8px 10px;
+        gap: 4px;
+        border-radius: 12px;
+        max-width: 175px;
+        opacity: 0.94;
+      }
+
+      .market-data-card .card-title {
+        font-size: 10px;
+      }
+
+      .market-data-card .feed-row {
+        padding: 2px 6px;
+        font-size: 9px;
+      }
+
+      .market-data-card .feed-items .feed-row:nth-child(n+4) {
+        display: none;
       }
 
       .controls-bar {
+        grid-column: 1 / -1;
+        grid-row: 4;
         width: 100%;
         max-width: 100vw;
         overflow-x: auto;
         white-space: nowrap;
         justify-content: flex-start;
-        gap: 6px;
-        padding: 6px 8px;
+        gap: 5px;
+        padding: 4px 6px;
         -webkit-overflow-scrolling: touch;
       }
 
       .ctrl-btn {
         flex-shrink: 0;
-        font-size: 11px;
-        padding: 6px 10px;
+        font-size: 10px;
+        padding: 5px 9px;
       }
 
       .telemetry-card {
@@ -1010,7 +1154,7 @@
         </div>
       </div>
       <button class="mobile-hud-btn interactive" id="btn-mobile-hud" onclick="toggleMobileHud()">
-        📊 Painel HUD
+        👁️ HUD: ON
       </button>
       <div id="director-mode-banner" class="director-mode-banner hidden">
         <span class="rec-dot"></span>
@@ -1250,7 +1394,7 @@
         hairColor: 0x18181b,
         skinColor: 0xf1c27d,
         tieColor: 0x00f0ff,
-        pos: { col: -2.2, row: -2.0 },
+        pos: { col: -7.65, row: -6.8 },
         facing: Math.PI,
         workerKey: "BTCUSDT"
       },
@@ -1275,7 +1419,7 @@
         hairColor: 0xd4a373,
         skinColor: 0xffdbac,
         tieColor: 0x10b981,
-        pos: { col: -1.2, row: -2.0 },
+        pos: { col: -4.75, row: -6.8 },
         facing: Math.PI,
         workerKey: "ETHUSDT"
       },
@@ -1300,7 +1444,7 @@
         hairColor: 0x27272a,
         skinColor: 0xc68642,
         tieColor: 0xff1744,
-        pos: { col: -2.2, row: -1.2 },
+        pos: { col: -7.65, row: -4.8 },
         facing: 0,
         workerKey: "SOLUSDT"
       },
@@ -1325,7 +1469,7 @@
         hairColor: 0x09090b,
         skinColor: 0xd29a67,
         tieColor: 0x06b6d4,
-        pos: { col: -1.2, row: -1.2 },
+        pos: { col: -4.75, row: -4.8 },
         facing: 0,
         workerKey: "XRPUSDT"
       },
@@ -1352,7 +1496,7 @@
         hairColor: 0x1c1917,
         skinColor: 0xe0ac69,
         tieColor: 0xec4899,
-        pos: { col: 1.2, row: -2.0 },
+        pos: { col: 4.75, row: -6.8 },
         facing: Math.PI,
         workerKey: "BTCUSDT"
       },
@@ -1377,7 +1521,7 @@
         hairColor: 0x4a2e18,
         skinColor: 0xffdbac,
         tieColor: 0x8b5cf6,
-        pos: { col: 2.2, row: -2.0 },
+        pos: { col: 7.65, row: -6.8 },
         facing: Math.PI,
         workerKey: "ETHUSDT"
       },
@@ -1402,7 +1546,7 @@
         hairColor: 0xd97706,
         skinColor: 0xf1c27d,
         tieColor: 0xff1744,
-        pos: { col: 1.2, row: -1.2 },
+        pos: { col: 4.75, row: -4.8 },
         facing: 0,
         workerKey: "DOGEUSDT"
       },
@@ -1427,7 +1571,7 @@
         hairColor: 0x27272a,
         skinColor: 0x8d5524,
         tieColor: 0x14b8a6,
-        pos: { col: 2.2, row: -1.2 },
+        pos: { col: 7.65, row: -4.8 },
         facing: 0,
         workerKey: "BTCUSDT"
       },
@@ -1454,7 +1598,7 @@
         hairColor: 0x4a2e18,
         skinColor: 0xe0ac69,
         tieColor: 0xf59e0b,
-        pos: { col: -2.2, row: 1.2 },
+        pos: { col: -7.65, row: 4.8 },
         facing: Math.PI,
         workerKey: "XRPUSDT"
       },
@@ -1479,7 +1623,7 @@
         hairColor: 0x18181b,
         skinColor: 0xc68642,
         tieColor: 0x38bdf8,
-        pos: { col: -1.2, row: 1.2 },
+        pos: { col: -4.75, row: 4.8 },
         facing: Math.PI,
         workerKey: "BTCUSDT"
       },
@@ -1504,7 +1648,7 @@
         hairColor: 0x27272a,
         skinColor: 0xd29a67,
         tieColor: 0xff1744,
-        pos: { col: -2.2, row: 2.0 },
+        pos: { col: -7.65, row: 6.8 },
         facing: 0,
         workerKey: "SOLUSDT"
       },
@@ -1529,7 +1673,7 @@
         hairColor: 0x1c1917,
         skinColor: 0xc68642,
         tieColor: 0x8b5cf6,
-        pos: { col: -1.2, row: 2.0 },
+        pos: { col: -4.75, row: 6.8 },
         facing: 0,
         workerKey: "ETHUSDT"
       },
@@ -1556,7 +1700,7 @@
         hairColor: 0xd4a373,
         skinColor: 0xffdbac,
         tieColor: 0x06b6d4,
-        pos: { col: 1.2, row: 1.2 },
+        pos: { col: 4.75, row: 4.8 },
         facing: Math.PI,
         workerKey: "BTCUSDT"
       },
@@ -1581,7 +1725,7 @@
         hairColor: 0x09090b,
         skinColor: 0xe0ac69,
         tieColor: 0xec4899,
-        pos: { col: 2.2, row: 1.2 },
+        pos: { col: 7.65, row: 4.8 },
         facing: Math.PI,
         workerKey: "BTCUSDT"
       },
@@ -1606,7 +1750,7 @@
         hairColor: 0x27272a,
         skinColor: 0xf1c27d,
         tieColor: 0xff1744,
-        pos: { col: 1.2, row: 2.0 },
+        pos: { col: 4.75, row: 6.8 },
         facing: 0,
         workerKey: "SOLUSDT"
       },
@@ -1631,7 +1775,7 @@
         hairColor: 0x18181b,
         skinColor: 0xd29a67,
         tieColor: 0x10b981,
-        pos: { col: 2.2, row: 2.0 },
+        pos: { col: 7.65, row: 6.8 },
         facing: 0,
         workerKey: "ETHUSDT"
       },
@@ -1780,14 +1924,14 @@
     const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 250);
     const CAMERA_PRESETS = {
       canonical: { pos: new THREE.Vector3(18.5, 17.5, 18.5), target: new THREE.Vector3(0, 1.2, 0) },
-      leader: { pos: new THREE.Vector3(-4.5, 3.2, -3.2), target: new THREE.Vector3(-6.8, 1.3, -6.2) },
-      podAlpha: { pos: new THREE.Vector3(-3.2, 5.0, -2.8), target: new THREE.Vector3(-5.9, 1.2, -5.6) },
-      podBeta: { pos: new THREE.Vector3(3.2, 5.0, -2.8), target: new THREE.Vector3(5.9, 1.2, -5.6) },
-      podGamma: { pos: new THREE.Vector3(-3.2, 5.0, 2.8), target: new THREE.Vector3(-5.9, 1.2, 5.6) },
-      podDelta: { pos: new THREE.Vector3(3.2, 5.0, 2.8), target: new THREE.Vector3(5.9, 1.2, 5.6) },
-      cro: { pos: new THREE.Vector3(2.8, 2.8, 2.8), target: new THREE.Vector3(0, 1.4, 0) },
-      mezzanine: { pos: new THREE.Vector3(12.0, 22.0, 24.0), target: new THREE.Vector3(0, 0, 0) },
-      desk: { pos: new THREE.Vector3(-4.8, 2.2, -4.2), target: new THREE.Vector3(-5.9, 1.3, -5.6) }
+      leader: { pos: new THREE.Vector3(-5.2, 3.4, -4.5), target: new THREE.Vector3(-7.65, 1.3, -6.8) },
+      podAlpha: { pos: new THREE.Vector3(-3.2, 5.2, -2.8), target: new THREE.Vector3(-6.2, 1.2, -5.8) },
+      podBeta: { pos: new THREE.Vector3(3.2, 5.2, -2.8), target: new THREE.Vector3(6.2, 1.2, -5.8) },
+      podGamma: { pos: new THREE.Vector3(-3.2, 5.2, 2.8), target: new THREE.Vector3(-6.2, 1.2, 5.8) },
+      podDelta: { pos: new THREE.Vector3(3.2, 5.2, 2.8), target: new THREE.Vector3(6.2, 1.2, 5.8) },
+      cro: { pos: new THREE.Vector3(2.8, 2.6, 2.8), target: new THREE.Vector3(0, 1.4, 0) },
+      mezzanine: { pos: new THREE.Vector3(14.0, 22.0, 24.0), target: new THREE.Vector3(0, 0, 0) },
+      desk: { pos: new THREE.Vector3(-5.2, 2.2, -4.8), target: new THREE.Vector3(-7.65, 1.3, -6.8) }
     };
 
     function updateResponsiveFraming() {
@@ -1800,7 +1944,7 @@
       // de 32m x 32m com as 16 mesas e mezanino caiba com 100% de visibilidade sem cortes laterais.
       const canonicalDir = new THREE.Vector3(18.5, 17.5, 18.5).normalize();
       const baseDist = 31.5;
-      const mobileScale = aspect < 1.0 ? Math.max(1.0, 1.15 / Math.pow(aspect, 0.95)) : 1.0;
+      const mobileScale = aspect < 1.0 ? Math.max(1.15, 1.45 / Math.pow(aspect, 0.95)) : 1.0;
       const targetDist = baseDist * mobileScale;
 
       CAMERA_PRESETS.canonical.pos.copy(canonicalDir).multiplyScalar(targetDist);
@@ -1935,16 +2079,42 @@
       });
 
       const conduitCoords = [
-        { x: 0, z: -4.5, w: 22, d: 0.12 },
-        { x: 0, z: 0, w: 26, d: 0.12 },
-        { x: 0, z: 4.5, w: 22, d: 0.12 },
-        { x: -5, z: 0, w: 0.12, d: 24 },
-        { x: 0, z: 0, w: 0.12, d: 26 },
-        { x: 5, z: 0, w: 0.12, d: 24 },
-        { x: -2.5, z: -2.25, w: 0.12, d: 4.5 },
-        { x: 2.5, z: -2.25, w: 0.12, d: 4.5 },
-        { x: -2.5, z: 2.25, w: 0.12, d: 4.5 },
-        { x: 2.5, z: 2.25, w: 0.12, d: 4.5 }
+        // Corredores centrais em cruz (Eixos X=0 e Z=0)
+        { x: 0, z: -8.0, w: 0.12, d: 10.0 },
+        { x: 0, z: 8.0, w: 0.12, d: 10.0 },
+        { x: -8.0, z: 0, w: 10.0, d: 0.12 },
+        { x: 8.0, z: 0, w: 10.0, d: 0.12 },
+
+        // Quadrado central ao redor do Chief Risk Officer
+        { x: -1.8, z: 0, w: 0.12, d: 3.6 },
+        { x: 1.8, z: 0, w: 0.12, d: 3.6 },
+        { x: 0, z: -1.8, w: 3.6, d: 0.12 },
+        { x: 0, z: 1.8, w: 3.6, d: 0.12 },
+
+        // Circuitos perimétricos dos 4 Pods (Tron-style Neon Grid)
+        // Pod Alpha (NO)
+        { x: -6.2, z: -9.2, w: 8.0, d: 0.12 },
+        { x: -6.2, z: -2.4, w: 8.0, d: 0.12 },
+        { x: -10.2, z: -5.8, w: 0.12, d: 6.8 },
+        { x: -2.2, z: -5.8, w: 0.12, d: 6.8 },
+
+        // Pod Beta (NE)
+        { x: 6.2, z: -9.2, w: 8.0, d: 0.12 },
+        { x: 6.2, z: -2.4, w: 8.0, d: 0.12 },
+        { x: 2.2, z: -5.8, w: 0.12, d: 6.8 },
+        { x: 10.2, z: -5.8, w: 0.12, d: 6.8 },
+
+        // Pod Gamma (SO)
+        { x: -6.2, z: 2.4, w: 8.0, d: 0.12 },
+        { x: -6.2, z: 9.2, w: 8.0, d: 0.12 },
+        { x: -10.2, z: 5.8, w: 0.12, d: 6.8 },
+        { x: -2.2, z: 5.8, w: 0.12, d: 6.8 },
+
+        // Pod Delta (SE)
+        { x: 6.2, z: 2.4, w: 8.0, d: 0.12 },
+        { x: 6.2, z: 9.2, w: 8.0, d: 0.12 },
+        { x: 2.2, z: 5.8, w: 0.12, d: 6.8 },
+        { x: 10.2, z: 5.8, w: 0.12, d: 6.8 }
       ];
 
       conduitCoords.forEach(c => {
@@ -2165,6 +2335,13 @@
         slat.position.set(x, 7.8, -15.1);
         group.add(slat);
       }
+
+      // Iluminação de preenchimento âmbar 3000K nos escritórios do mezanino
+      const mezLight1 = new THREE.PointLight(0xffb74d, 1.8, 30);
+      mezLight1.position.set(0, 8.2, -13.0);
+      const mezLight2 = new THREE.PointLight(0xffb74d, 1.5, 30);
+      mezLight2.position.set(-13.0, 8.2, 2.0);
+      group.add(mezLight1, mezLight2);
 
       // Vasos biofílicos executivos em cerâmica fosca com folhagens arquiteturais (Monstera / Ficus)
       const potGeo = new THREE.CylinderGeometry(0.42, 0.35, 0.85, 14);
@@ -2940,9 +3117,10 @@
       const plumbobMat = new THREE.MeshStandardMaterial({
         color: trader.plumbobColor,
         emissive: trader.plumbobColor,
-        emissiveIntensity: 2.8,
-        roughness: 0.12,
-        metalness: 0.90
+        emissiveIntensity: 3.2,
+        roughness: 0.08,
+        metalness: 0.85,
+        flatShading: true
       });
       const plumbob = new THREE.Mesh(GEO_CACHE.plumbob, plumbobMat);
       const baseY = trader.isStanding ? 2.32 : 1.95;
@@ -2951,6 +3129,11 @@
       plumbob.userData.traderId = trader.id;
       humanGroup.add(plumbob);
       plumbobsArray.push(plumbob);
+
+      // Ponto de luz localizado sutil sob o plumbob iluminando ombros e mesa
+      const plumbobLight = new THREE.PointLight(trader.plumbobColor, 0.45, 2.5);
+      plumbobLight.position.set(0, baseY - 0.2, 0);
+      humanGroup.add(plumbobLight);
 
       // Anel holográfico orbital sutil
       const ringMat = new THREE.MeshBasicMaterial({
@@ -3137,27 +3320,27 @@
       },
       {
         name: "PLANO 02 · POD ALPHA (NO) · ARBITRAGEM & VPIN",
-        pos: new THREE.Vector3(-3.8, 4.2, -3.0),
-        target: new THREE.Vector3(-5.9, 1.3, -5.6)
+        pos: new THREE.Vector3(-3.2, 4.5, -2.8),
+        target: new THREE.Vector3(-6.2, 1.2, -5.8)
       },
       {
         name: "PLANO 03 · POD BETA (NE) · MOMENTUM & CROSS-EXCHANGE",
-        pos: new THREE.Vector3(3.8, 4.2, -3.0),
-        target: new THREE.Vector3(5.9, 1.3, -5.6)
+        pos: new THREE.Vector3(3.2, 4.5, -2.8),
+        target: new THREE.Vector3(6.2, 1.2, -5.8)
       },
       {
         name: "PLANO 04 · POD GAMMA (SO) · CARRY TRADE & BASIS FUNDING",
-        pos: new THREE.Vector3(-3.8, 4.2, 3.0),
-        target: new THREE.Vector3(-5.9, 1.3, 5.6)
+        pos: new THREE.Vector3(-3.2, 4.5, 2.8),
+        target: new THREE.Vector3(-6.2, 1.2, 5.8)
       },
       {
         name: "PLANO 05 · POD DELTA (SE) · QUANT NLP & VOL ARBITRAGE",
-        pos: new THREE.Vector3(3.8, 4.2, 3.0),
-        target: new THREE.Vector3(5.9, 1.3, 5.6)
+        pos: new THREE.Vector3(3.2, 4.5, 2.8),
+        target: new THREE.Vector3(6.2, 1.2, 5.8)
       },
       {
         name: "PLANO 06 · SOVEREIGN CRO · AUDITORIA EM PÉ COM TABLET",
-        pos: new THREE.Vector3(2.4, 2.6, 2.4),
+        pos: new THREE.Vector3(2.6, 2.5, 2.6),
         target: new THREE.Vector3(0, 1.4, 0)
       },
       {
@@ -3363,13 +3546,16 @@
       }
     });
 
+    let isHudVisible = true;
     function toggleMobileHud() {
-      const hud = document.querySelector(".hud-layer");
+      isHudVisible = !isHudVisible;
+      const cards = document.querySelectorAll(".account-card, .live-feed-card, .market-data-card, .leaderboard-card");
+      cards.forEach(c => {
+        c.style.setProperty("display", isHudVisible ? "flex" : "none", "important");
+      });
       const btn = document.getElementById("btn-mobile-hud");
-      hud.classList.toggle("mobile-hud-open");
-      const isOpen = hud.classList.contains("mobile-hud-open");
       if (btn) {
-        btn.innerHTML = isOpen ? "✕ Fechar HUD (3D)" : "📊 Painel HUD";
+        btn.innerHTML = isHudVisible ? "👁️ HUD: ON" : "👁️ HUD: OFF";
       }
     }
 
