@@ -717,18 +717,24 @@
     ];
     let preferredBinanceIdx = 0;
 
-    async function fetchWithFailover(path) {
+    async function fetchWithFailover(path, timeoutMs = 4000) {
       for (let attempt = 0; attempt < BINANCE_ENDPOINTS.length; attempt++) {
         const idx = (preferredBinanceIdx + attempt) % BINANCE_ENDPOINTS.length;
         const url = BINANCE_ENDPOINTS[idx] + path;
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
         try {
-          const res = await fetch(url);
+          const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
           if (res && res.ok) {
             preferredBinanceIdx = idx;
             REAL_MARKET.activeEndpoint = BINANCE_ENDPOINTS[idx];
             return await res.json();
           }
-        } catch (e) {}
+        } catch (e) {
+          // Failover para o próximo endpoint saudável
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
       }
       return null;
     }
@@ -875,17 +881,26 @@
     scene.add(hemiLight);
 
     const keySun = new THREE.DirectionalLight(0xfff7ed, 1.55);
-    keySun.position.set(22, 52, 26);
+    keySun.position.set(20, 42, 22);
     keySun.castShadow = true;
     keySun.shadow.mapSize.width = 1024;
     keySun.shadow.mapSize.height = 1024;
+    keySun.shadow.bias = -0.0005;
     keySun.shadow.camera.near = 4;
-    keySun.shadow.camera.far = 110;
-    keySun.shadow.camera.left = -24;
-    keySun.shadow.camera.right = 24;
-    keySun.shadow.camera.top = 24;
-    keySun.shadow.camera.bottom = -24;
+    keySun.shadow.camera.far = 85;
+    keySun.shadow.camera.left = -22;
+    keySun.shadow.camera.right = 22;
+    keySun.shadow.camera.top = 22;
+    keySun.shadow.camera.bottom = -22;
+    keySun.target.position.set(0, 16, 0);
     scene.add(keySun);
+    scene.add(keySun.target);
+
+    function updateShadowFocusForFloor(floorY) {
+      keySun.position.set(20, floorY + 26, 22);
+      keySun.target.position.set(0, floorY, 0);
+      keySun.target.updateMatrixWorld();
+    }
 
     const cyanRim = new THREE.DirectionalLight(0x00f0ff, 0.75);
     cyanRim.position.set(-24, 28, -22);
@@ -2029,6 +2044,7 @@
       if (altEl) altEl.innerText = preset.alt;
 
       moveElevatorToFloor(fNum);
+      updateShadowFocusForFloor(FLOOR_Y_MAP[fNum]);
 
       if (cameraMode === "fps") {
         // Mantém em 1ª pessoa: se estava no elevador, acompanha o elevador suavemente
@@ -2139,14 +2155,17 @@
         const rect = joyZone.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-        const maxR = rect.width * 0.36;
+        const maxR = Math.max(1, rect.width * 0.36);
         let dx = clientX - cx;
         let dy = clientY - cy;
         const d = Math.hypot(dx, dy);
         if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
         joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-        FPS.joyX = dx / maxR;
-        FPS.joyY = -dy / maxR;
+        const nx = dx / maxR;
+        const ny = -dy / maxR;
+        // Deadzone suave de 8% evita drift involuntário em telas touch compactas
+        FPS.joyX = Math.abs(nx) < 0.08 ? 0 : nx;
+        FPS.joyY = Math.abs(ny) < 0.08 ? 0 : ny;
       };
       joyZone.addEventListener("pointerdown", (e) => {
         e.stopPropagation();
@@ -2161,6 +2180,7 @@
       });
       const resetJoy = (e) => {
         if (e.pointerId !== joyPointerId) return;
+        e.stopPropagation();
         joyPointerId = null;
         FPS.joyX = 0; FPS.joyY = 0;
         joyKnob.style.transform = "translate(0px, 0px)";
@@ -2169,12 +2189,16 @@
       joyZone.addEventListener("pointercancel", resetJoy);
     }
 
-    // Raycasting & Interação Orbital / FPS Look
+    // Raycasting & Interação Orbital / FPS Look (suporte dual-thumb mobile)
     const raycaster = new THREE.Raycaster();
     const mouseCoord = new THREE.Vector2();
     const activePointers = new Map();
     let isDragging = false, prevX = 0, prevY = 0, dragDist = 0;
     let initPinch = null, initDist = cameraDistance;
+    const _otsWorldPos = new THREE.Vector3();
+    const _otsWorldQuat = new THREE.Quaternion();
+    const _otsCamOffset = new THREE.Vector3();
+    const _otsLookOffset = new THREE.Vector3();
 
     function selectTraderById(id) {
       const trader = ALL_TRADERS.find(t => t.id === id);
@@ -2210,10 +2234,13 @@
       updateModeButtons();
       const rig = ALL_AVATAR_RIGS.find(r => r.id === selectedTrader.id);
       if (rig) {
-        const wp = new THREE.Vector3();
-        rig.root.getWorldPosition(wp);
-        targetCamPos.set(wp.x + 0.65, wp.y + 1.55, wp.z + 1.35);
-        targetCamLook.set(wp.x, wp.y + 1.20, wp.z - 0.35);
+        rig.root.getWorldPosition(_otsWorldPos);
+        rig.root.getWorldQuaternion(_otsWorldQuat);
+        // Transforma o offset local (atrás do ombro direito) pela rotação real da mesa/avatar
+        _otsCamOffset.set(0.54, rig.isWalker ? 1.72 : 1.48, 1.05).applyQuaternion(_otsWorldQuat);
+        _otsLookOffset.set(0.0, rig.isWalker ? 1.48 : 1.18, -0.95).applyQuaternion(_otsWorldQuat);
+        targetCamPos.copy(_otsWorldPos).add(_otsCamOffset);
+        targetCamLook.copy(_otsWorldPos).add(_otsLookOffset);
       }
     }
 
@@ -2224,6 +2251,7 @@
     }
 
     container.addEventListener("pointerdown", (e) => {
+      if (e.pointerId === joyPointerId) return;
       activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       container.setPointerCapture(e.pointerId);
       if (activePointers.size === 1) {
@@ -2236,6 +2264,7 @@
     });
 
     container.addEventListener("pointermove", (e) => {
+      if (e.pointerId === joyPointerId) return;
       if (activePointers.size === 2 && cameraMode !== "fps") {
         activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         const pts = Array.from(activePointers.values());
@@ -2258,10 +2287,11 @@
       }
     });
 
-    container.addEventListener("pointerup", (e) => {
+    const onContainerPointerEnd = (e) => {
+      if (e.pointerId === joyPointerId) return;
       activePointers.delete(e.pointerId);
       if (activePointers.size === 0) isDragging = false;
-      if (dragDist < 8) {
+      if (e.type === "pointerup" && dragDist < 8) {
         const rect = container.getBoundingClientRect();
         mouseCoord.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         mouseCoord.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -2276,37 +2306,67 @@
           }
         }
       }
-    });
+    };
+    container.addEventListener("pointerup", onContainerPointerEnd);
+    container.addEventListener("pointercancel", onContainerPointerEnd);
 
-    // Leaderboard UI com preços reais ao vivo
-    function renderLeaderboardUI() {
+    // Leaderboard UI Zero-Churn & XSS-Safe (constrói DOM 1x, atualiza valores in-place)
+    const FEATURED_TRADERS = [...ROSTER_FLOOR_2.slice(0, 5), ...ROSTER_FLOOR_3.slice(0, 3), ROSTER_WALKERS[3]];
+    const leaderboardPnlRefs = new Map();
+
+    function initLeaderboardUI() {
       const el = document.getElementById("leaderboard-container");
       if (!el) return;
       el.innerHTML = "";
-      const featured = [...ROSTER_FLOOR_2.slice(0, 5), ...ROSTER_FLOOR_3.slice(0, 3), ROSTER_WALKERS[3]];
-      featured.forEach(t => {
-        const tk = REAL_MARKET.tickers[t.symbol];
-        const chTxt = tk ? `${tk.changePct >= 0 ? "+" : ""}${tk.changePct.toFixed(2)}%` : "--";
-        const chCol = tk && tk.changePct < 0 ? "var(--neon-red)" : "var(--neon-green)";
+      FEATURED_TRADERS.forEach(t => {
         const item = document.createElement("div");
         item.className = "leaderboard-item";
         item.onclick = () => selectTraderById(t.id);
-        item.innerHTML = `
-          <div class="trader-info-group">
-            <div class="trader-avatar-circle" style="border-color: ${t.isRobot ? "#a855f7" : "#00f0ff"}">
-              ${t.isRobot ? "🤖" : (t.hasTablet ? "📋" : "👨‍💼")}
-            </div>
-            <div class="trader-name-role">
-              <span class="trader-name">${t.name.split("·")[0].trim()}</span>
-              <span class="trader-role">${t.symbol} · ${t.role.slice(0, 15)}</span>
-            </div>
-          </div>
-          <span class="trader-pnl" style="color:${chCol}">${chTxt}</span>
-        `;
+
+        const grp = document.createElement("div");
+        grp.className = "trader-info-group";
+
+        const av = document.createElement("div");
+        av.className = "trader-avatar-circle";
+        av.style.borderColor = t.isRobot ? "#a855f7" : "#00f0ff";
+        av.textContent = t.isRobot ? "🤖" : (t.hasTablet ? "📋" : "👨‍💼");
+
+        const nr = document.createElement("div");
+        nr.className = "trader-name-role";
+
+        const nm = document.createElement("span");
+        nm.className = "trader-name";
+        nm.textContent = t.name.split("·")[0].trim();
+
+        const rl = document.createElement("span");
+        rl.className = "trader-role";
+        rl.textContent = `${t.symbol} · ${t.role.slice(0, 15)}`;
+
+        nr.appendChild(nm);
+        nr.appendChild(rl);
+        grp.appendChild(av);
+        grp.appendChild(nr);
+
+        const pnl = document.createElement("span");
+        pnl.className = "trader-pnl";
+        pnl.textContent = "--";
+
+        item.appendChild(grp);
+        item.appendChild(pnl);
         el.appendChild(item);
+        leaderboardPnlRefs.set(t.id, { el: pnl, symbol: t.symbol });
       });
     }
-    renderLeaderboardUI();
+
+    function renderLeaderboardUI() {
+      leaderboardPnlRefs.forEach(({ el, symbol }) => {
+        const tk = REAL_MARKET.tickers[symbol];
+        if (!tk) return;
+        el.textContent = `${tk.changePct >= 0 ? "+" : ""}${tk.changePct.toFixed(2)}%`;
+        el.style.color = tk.changePct < 0 ? "var(--neon-red)" : "var(--neon-green)";
+      });
+    }
+    initLeaderboardUI();
 
     // =========================================================================
     // 15. RENDER LOOP ZERO-GC (ANIMAÇÕES HUMANAS, LOCOMOÇÃO, FPS & ELEVADOR)
@@ -2576,8 +2636,11 @@
     // 16. PIPELINE DE DADOS 100% REAIS (BINANCE SPOT LIVE + PAPER TRADING LOCAL)
     // =========================================================================
     let klineTickCounter = 0;
+    let isSyncingMarket = false;
 
     async function syncRealMarketData() {
+      if (isSyncingMarket) return;
+      isSyncingMarket = true;
       try {
         const symsParam = encodeURIComponent('["BTCUSDT","ETHUSDT","SOLUSDT","NEARUSDT","SUIUSDT","XRPUSDT"]');
         const [tickersRaw, depthRaw, tradesRaw, brokerState] = await Promise.all([
@@ -2589,14 +2652,21 @@
 
         if (Array.isArray(tickersRaw)) {
           tickersRaw.forEach(item => {
-            REAL_MARKET.tickers[item.symbol] = {
-              symbol: item.symbol,
-              price: parseFloat(item.lastPrice),
-              changePct: parseFloat(item.priceChangePercent),
-              high24h: parseFloat(item.highPrice),
-              low24h: parseFloat(item.lowPrice),
-              quoteVolume: parseFloat(item.quoteVolume)
-            };
+            const price = parseFloat(item.lastPrice);
+            const changePct = parseFloat(item.priceChangePercent);
+            const high24h = parseFloat(item.highPrice);
+            const low24h = parseFloat(item.lowPrice);
+            const quoteVolume = parseFloat(item.quoteVolume);
+            if (Number.isFinite(price) && price > 0 && Number.isFinite(changePct)) {
+              REAL_MARKET.tickers[item.symbol] = {
+                symbol: item.symbol,
+                price,
+                changePct,
+                high24h: Number.isFinite(high24h) ? high24h : price,
+                low24h: Number.isFinite(low24h) ? low24h : price,
+                quoteVolume: Number.isFinite(quoteVolume) ? quoteVolume : 0
+              };
+            }
           });
           REAL_MARKET.basketMomentum = computeBasketMomentum(REAL_MARKET.tickers);
         }
@@ -2609,7 +2679,7 @@
           REAL_MARKET.recentTrades = tradesRaw.slice(-16).reverse().map(tr => {
             const p = parseFloat(tr.price), q = parseFloat(tr.qty);
             return { price: p, qty: q, usdValue: p * q, side: tr.isBuyerMaker ? "SELL" : "BUY", time: tr.time };
-          });
+          }).filter(tr => Number.isFinite(tr.price) && tr.price > 0 && Number.isFinite(tr.qty));
         }
 
         // Busca candles 15m reais a cada 2 ciclos (ou na 1ª carga)
@@ -2623,7 +2693,7 @@
             if (Array.isArray(arr)) {
               REAL_MARKET.klines[s] = arr.map(k => ({
                 t: k[0], o: parseFloat(k[1]), h: parseFloat(k[2]), l: parseFloat(k[3]), c: parseFloat(k[4]), v: parseFloat(k[5])
-              }));
+              })).filter(k => Number.isFinite(k.o) && Number.isFinite(k.c));
             }
           });
         }
@@ -2645,7 +2715,10 @@
         updateHudWithRealData();
         refreshAllRealDisplays();
         renderLeaderboardUI();
-      } catch (e) {}
+      } catch (e) {
+      } finally {
+        isSyncingMarket = false;
+      }
     }
 
     function updateHudWithRealData() {
