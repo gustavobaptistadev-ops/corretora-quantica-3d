@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Corretora Quântica · 3D Metaverse Trading Floor (Diorama Fotorrealista)</title>
-  <meta name="description" content="Metaverse Trading Floor fotorrealista idêntico a data/metaverse_diorama.jpg com 16 mesas em 4 pods 2x2, cadeiras Herman Miller Aeron, ternos italianos, plumbobs 3D facetados, mezanino 3000K, HUD glassmorphism mobile/desktop e dados reais da Binance Spot.">
+  <title>Corretora Quântica · Quantum Corporate Tower (3 Níveis Fotorrealistas)</title>
+  <meta name="description" content="Edifício Quântico de 3 Andares: Piso 1 Cryo Core Vault, Piso 2 Cyber-Wall Street, Piso 3 Luxury Penthouse HFT, Elevador Panorâmico de Vidro, Avatares e Robôs Articulados com Animação Procedural Zero-GC e Web Audio API.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,12 +24,12 @@
 
   <style>
     /* =========================================================================
-       1. DESIGN SYSTEM & VARIÁVEIS VISUAIS (DIORAMA GLASSMORPHISM)
+       1. DESIGN SYSTEM & VARIÁVEIS VISUAIS (GLASSMORPHISM & PBR ARCHITECTURE)
        ========================================================================= */
     :root {
       --bg-dark: #050811;
-      --bg-card: rgba(8, 14, 28, 0.78);
-      --bg-card-hover: rgba(14, 24, 48, 0.90);
+      --bg-card: rgba(8, 14, 28, 0.82);
+      --bg-card-hover: rgba(14, 24, 48, 0.94);
       --border-glass: rgba(56, 189, 248, 0.28);
       --border-glass-bright: rgba(56, 189, 248, 0.65);
       --neon-cyan: #00f0ff;
@@ -63,43 +63,24 @@
 
     #webgl-container {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       z-index: 1;
-      cursor: grab;
       touch-action: none;
-      -webkit-touch-callout: none;
+      background: radial-gradient(circle at 50% 40%, #0d1527 0%, #050811 100%);
     }
 
-    #webgl-container canvas {
-      display: block;
-      width: 100% !important;
-      height: 100% !important;
-      touch-action: none;
-    }
-
-    #webgl-container:active {
-      cursor: grabbing;
-    }
-
-    /* =========================================================================
-       2. GLASSMORPHISM HUD OVERLAYS (DESKTOP E TABLET)
-       ========================================================================= */
     .hud-layer {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 10;
+      inset: 0;
       pointer-events: none;
-      padding: 24px;
+      z-index: 10;
       display: grid;
-      grid-template-columns: 330px 1fr 340px;
+      grid-template-columns: 310px 1fr 310px;
       grid-template-rows: auto 1fr auto;
-      gap: 16px;
+      padding: 16px 20px;
+      gap: 14px;
     }
 
     .interactive {
@@ -107,23 +88,56 @@
     }
 
     .glass-card {
-      background: linear-gradient(135deg, rgba(10, 18, 36, 0.82) 0%, rgba(6, 11, 23, 0.88) 100%);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-glass);
-      border-radius: 16px;
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      padding: 16px 18px;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
+      border-radius: 14px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 240, 255, 0.08);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .glass-card:hover {
       border-color: var(--border-glass-bright);
-      box-shadow: 0 20px 50px rgba(0, 240, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.65), 0 0 28px rgba(0, 240, 255, 0.16);
     }
 
-    /* TOP CENTER: BADGE TRAPEZOIDAL & RELÓGIO UTC AO VIVO */
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .card-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: var(--neon-cyan);
+    }
+
+    /* Top Center Header */
     .header-pill {
       grid-column: 2;
       grid-row: 1;
@@ -131,148 +145,48 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .header-trapezoid-bar {
+      background: linear-gradient(180deg, rgba(14, 25, 48, 0.95) 0%, rgba(8, 14, 28, 0.92) 100%);
+      border: 1px solid var(--border-glass-bright);
+      border-radius: 24px;
+      padding: 6px 22px;
       display: flex;
       align-items: center;
       gap: 10px;
-      background: linear-gradient(180deg, rgba(14, 23, 44, 0.92) 0%, rgba(8, 13, 26, 0.94) 100%);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 7px 22px;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 24px rgba(0, 240, 255, 0.22);
     }
 
     .header-bar-text {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #e2e8f0;
-      text-shadow: 0 0 12px rgba(226, 232, 240, 0.35);
-    }
-
-    .header-bar-sep {
-      color: rgba(56, 189, 248, 0.4);
-      font-weight: 300;
-    }
-
-    .header-bar-utc {
       font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--neon-cyan);
-      letter-spacing: 0.05em;
-    }
-
-    .hex-clock-badge {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: linear-gradient(180deg, rgba(7, 14, 29, 0.92) 0%, rgba(3, 7, 18, 0.96) 100%);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1.5px solid rgba(0, 240, 255, 0.45);
-      border-radius: 12px;
-      padding: 5px 16px 4px 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 16px rgba(0, 240, 255, 0.25);
-      position: relative;
-    }
-
-    .clock-content {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .clock-icon {
-      width: 15px;
-      height: 15px;
-      color: var(--neon-green);
-      filter: drop-shadow(0 0 6px var(--neon-green));
-    }
-
-    .digital-green-clock {
-      font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--neon-green);
-      text-shadow: 0 0 12px rgba(0, 230, 118, 0.7);
-      letter-spacing: 0.04em;
-    }
-
-    .live-pulse-dot {
-      width: 8px;
-      height: 8px;
-      background-color: var(--neon-green);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--neon-green), 0 0 16px var(--neon-green);
-      animation: pulse-glow 1.8s infinite ease-in-out;
-    }
-
-    .hex-crest-icon {
-      margin-top: -2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    @keyframes pulse-glow {
-      0%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 8px var(--neon-green)); }
-      50% { opacity: 0.35; transform: scale(0.8); filter: drop-shadow(0 0 2px var(--neon-green)); }
-    }
-
-    /* TOP LEFT: CARD ACCOUNT OVERVIEW */
-    .account-card {
-      grid-column: 1;
-      grid-row: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      padding-bottom: 8px;
-    }
-
-    .card-title {
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #e2e8f0;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      color: var(--text-main);
     }
 
-    .info-icon-btn {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .header-bar-sep {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .altitude-badge {
+      font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--text-muted);
-      cursor: help;
-      transition: all 0.2s;
+      font-weight: 800;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 2px 8px;
+      border-radius: 12px;
+      letter-spacing: 0.05em;
     }
 
-    .info-icon-btn:hover {
-      border-color: var(--neon-cyan);
-      color: var(--neon-cyan);
-      box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+    /* Top Left: Account Card */
+    .account-card {
+      grid-column: 1;
+      grid-row: 1;
     }
 
     .metric-row {
@@ -282,49 +196,34 @@
     }
 
     .metric-label {
-      font-size: 13px;
-      color: #94a3b8;
-      font-weight: 500;
+      font-size: 11px;
+      color: var(--text-muted);
     }
 
     .metric-value-profit {
       font-family: var(--font-mono);
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--neon-green);
-      text-shadow: 0 0 10px rgba(0, 230, 118, 0.45);
     }
 
     .metric-value-balance {
       font-family: var(--font-mono);
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.01em;
-    }
-
-    .graph-subheader {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #64748b;
-      margin-top: 2px;
+      color: var(--text-main);
     }
 
     .sparkline-container {
       width: 100%;
-      height: 64px;
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 8px;
-      overflow: hidden;
-      position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      height: 48px;
+      margin-top: 2px;
     }
 
     .sparkline-svg {
       width: 100%;
       height: 100%;
+      overflow: visible;
     }
 
     .online-indicator {
@@ -334,25 +233,19 @@
       font-size: 11px;
       font-family: var(--font-mono);
       color: var(--text-muted);
-      background: rgba(0, 0, 0, 0.38);
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 6px;
     }
 
     .online-count {
-      color: var(--neon-green);
-      font-weight: 800;
-      text-shadow: 0 0 8px rgba(0, 230, 118, 0.4);
+      color: var(--neon-cyan);
+      font-weight: 700;
     }
 
-    /* TOP RIGHT: CARD LIVE FEED SYMBOLS */
+    /* Top Right: Live Feed */
     .live-feed-card {
       grid-column: 3;
       grid-row: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
 
     .feed-items {
@@ -365,959 +258,484 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 5px 8px;
-      background: rgba(0, 0, 0, 0.28);
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      transition: all 0.2s;
-    }
-
-    .feed-row:hover {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: rgba(56, 189, 248, 0.3);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
     }
 
     .symbol-identity {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
+      gap: 6px;
       font-weight: 700;
     }
 
     .coin-badge {
-      width: 20px;
-      height: 20px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
     }
 
     .symbol-price-group {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-family: var(--font-mono);
     }
 
     .symbol-price {
-      font-size: 12px;
-      font-weight: 700;
-      color: #f1f5f9;
+      font-weight: 600;
+      color: var(--text-main);
     }
 
     .symbol-pct {
-      font-size: 11px;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 1px 5px;
       border-radius: 4px;
-      min-width: 48px;
+      min-width: 44px;
       text-align: right;
     }
 
     .pct-up {
       color: var(--neon-green);
-      background: rgba(0, 230, 118, 0.16);
-      border: 1px solid rgba(0, 230, 118, 0.35);
+      background: rgba(0, 230, 118, 0.12);
     }
 
     .pct-down {
       color: var(--neon-red);
-      background: rgba(255, 23, 68, 0.16);
-      border: 1px solid rgba(255, 23, 68, 0.35);
+      background: rgba(255, 23, 68, 0.12);
     }
 
-    /* MIDDLE RIGHT: MICROESTRUTURA L2 & GLOBAL MARKET DATA */
-    .market-data-card {
-      grid-column: 3;
-      grid-row: 2;
-      align-self: start;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .hft-status-pill {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--neon-cyan);
-      background: rgba(0, 240, 255, 0.12);
-      border: 1px solid rgba(0, 240, 255, 0.3);
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
-    .mini-global-data {
-      margin-top: 4px;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.08);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .global-data-title {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #64748b;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* BOTTOM LEFT: TRADER LEADERBOARD */
+    /* Bottom Left: Leaderboard */
     .leaderboard-card {
       grid-column: 1;
-      grid-row: 3;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 290px;
+      grid-row: 2 / span 2;
+      align-self: end;
+      max-height: 280px;
     }
 
     .leaderboard-list {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       overflow-y: auto;
+      max-height: 210px;
+      padding-right: 4px;
+    }
+
+    .leaderboard-list::-webkit-scrollbar {
+      width: 4px;
+    }
+    .leaderboard-list::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.3);
+      border-radius: 4px;
     }
 
     .leaderboard-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 10px;
-      background: rgba(0, 0, 0, 0.32);
+      padding: 5px 8px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.2s ease;
     }
 
     .leaderboard-item:hover, .leaderboard-item.selected {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 14px rgba(0, 240, 255, 0.2);
-      transform: translateX(4px);
+      background: rgba(0, 240, 255, 0.08);
+      border-color: rgba(0, 240, 255, 0.4);
     }
 
-    .trader-info {
+    .trader-info-group {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
     }
 
-    .rank-number {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--neon-cyan);
-      width: 14px;
-    }
-
-    .avatar-wrapper {
-      width: 30px;
-      height: 30px;
+    .trader-avatar-circle {
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
+      background: #1e293b;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1.5px solid var(--neon-cyan);
     }
 
-    .trader-name-tag {
+    .trader-name-role {
       display: flex;
       flex-direction: column;
     }
 
     .trader-name {
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 700;
-      color: #f8fafc;
+      color: var(--text-main);
     }
 
-    .trader-strategy {
-      font-size: 10px;
+    .trader-role {
+      font-size: 9px;
       color: var(--text-muted);
-    }
-
-    .trader-pnl-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
       font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
     }
 
-    .pnl-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      display: inline-block;
-      margin-left: 2px;
+    .trader-pnl {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--neon-green);
     }
 
-    .plumbob-diamond-svg {
-      filter: drop-shadow(0 0 4px currentColor);
-      transition: transform 0.2s;
-    }
-
-    .leaderboard-item:hover .plumbob-diamond-svg {
-      transform: scale(1.15);
-    }
-
-    /* BOTTOM CENTER: CONTROLES CINEMATOGRÁFICOS */
+    /* Bottom Center: Controls Bar */
     .controls-bar {
       grid-column: 2;
       grid-row: 3;
       justify-self: center;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
-      background: rgba(6, 11, 23, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      justify-content: center;
+      gap: 6px;
+      background: rgba(8, 14, 28, 0.90);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-glass);
-      padding: 7px 14px;
-      border-radius: 999px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 240, 255, 0.15);
+      border-radius: 20px;
+      padding: 6px 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 240, 255, 0.12);
+      max-width: 90vw;
     }
 
     .ctrl-btn {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #e2e8f0;
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.2s ease;
-      outline: none;
       white-space: nowrap;
     }
 
     .ctrl-btn:hover {
-      background: rgba(56, 189, 248, 0.2);
+      background: rgba(0, 240, 255, 0.14);
       border-color: var(--neon-cyan);
-      color: #ffffff;
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
+      color: #fff;
     }
 
     .ctrl-btn.active {
-      background: var(--neon-cyan);
-      color: #030712;
+      background: rgba(0, 240, 255, 0.22);
       border-color: var(--neon-cyan);
-      font-weight: 800;
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.65);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.4);
     }
 
-    .ctrl-btn.director-active {
-      background: #ff1744;
-      color: #ffffff;
-      border-color: #ff1744;
-      font-weight: 800;
-      box-shadow: 0 0 18px rgba(255, 23, 68, 0.7);
-      animation: pulse-border 1.5s infinite;
-    }
+    .ctrl-btn.floor-1 { border-color: rgba(6, 182, 212, 0.4); }
+    .ctrl-btn.floor-1.active { background: rgba(6, 182, 212, 0.25); color: #06b6d4; }
+    .ctrl-btn.floor-2 { border-color: rgba(56, 189, 248, 0.4); }
+    .ctrl-btn.floor-2.active { background: rgba(56, 189, 248, 0.25); color: #38bdf8; }
+    .ctrl-btn.floor-3 { border-color: rgba(16, 185, 129, 0.4); }
+    .ctrl-btn.floor-3.active { background: rgba(16, 185, 129, 0.25); color: #10b981; }
 
-    @keyframes pulse-border {
-      0%, 100% { box-shadow: 0 0 14px rgba(255, 23, 68, 0.7); }
-      50% { box-shadow: 0 0 24px rgba(255, 23, 68, 0.95); }
-    }
-
-    /* DIRECTOR MODE BANNER */
-    .director-mode-banner {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 23, 68, 0.2);
-      border: 1px solid rgba(255, 23, 68, 0.5);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-top: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #ff80ab;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      box-shadow: 0 0 14px rgba(255, 23, 68, 0.35);
-      transition: all 0.3s ease;
-    }
-
-    .director-mode-banner.hidden {
-      display: none;
-    }
-
-    .rec-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #ff1744;
-      box-shadow: 0 0 8px #ff1744;
-      animation: pulse-glow 1s infinite;
-    }
-
-    /* TELEMETRY DRAWER / MODAL LATERAL */
+    /* Telemetry Modal / Over-The-Shoulder Drawer */
     .telemetry-card {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.95);
-      width: 460px;
-      max-width: 90vw;
-      background: rgba(8, 14, 29, 0.96);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      border: 1.5px solid var(--neon-cyan);
-      border-radius: 20px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.9), 0 0 40px rgba(0, 240, 255, 0.3);
-      padding: 24px;
-      z-index: 100;
-      display: flex;
+      right: 20px;
+      bottom: 74px;
+      width: 320px;
+      background: rgba(8, 14, 28, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glass-bright);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.7), 0 0 24px rgba(0, 240, 255, 0.2);
+      z-index: 50;
+      display: none;
       flex-direction: column;
-      gap: 16px;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      gap: 12px;
+      pointer-events: auto;
+      animation: slideInRight 0.25s ease-out;
     }
 
-    .telemetry-card.visible {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-      pointer-events: auto;
+    @keyframes slideInRight {
+      from { transform: translateX(30px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
     }
 
     .drawer-close {
       position: absolute;
-      top: 16px;
-      right: 16px;
-      background: rgba(255, 255, 255, 0.1);
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.08);
       border: none;
-      color: #94a3b8;
-      width: 28px;
-      height: 28px;
       border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      color: #94a3b8;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      font-size: 16px;
-      transition: all 0.2s;
+      font-size: 13px;
     }
-
-    .drawer-close:hover {
-      background: var(--neon-red);
-      color: #fff;
-    }
+    .drawer-close:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
 
     .telemetry-hero {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 10px;
     }
 
     .telemetry-avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #0284c7, #0f172a);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #1e293b;
       display: flex;
       align-items: center;
       justify-content: center;
       border: 2px solid var(--neon-cyan);
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.45);
-      overflow: hidden;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
     }
 
     .telemetry-title h3 {
-      font-size: 19px;
+      font-size: 13px;
       font-weight: 800;
-      color: #ffffff;
+      color: #f8fafc;
     }
-
     .telemetry-title p {
-      font-size: 12px;
+      font-size: 10px;
       color: var(--neon-cyan);
-      font-weight: 600;
+      font-family: var(--font-mono);
     }
 
     .telemetry-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
 
     .telemetry-box {
-      background: rgba(0, 0, 0, 0.45);
-      padding: 10px 12px;
-      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 8px 10px;
     }
 
     .telemetry-box .label {
-      font-size: 11px;
+      font-size: 9px;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-family: var(--font-mono);
     }
 
     .telemetry-box .value {
-      font-family: var(--font-mono);
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 800;
-      color: #ffffff;
-      margin-top: 3px;
+      font-family: var(--font-mono);
+      color: var(--text-main);
+      margin-top: 2px;
     }
 
     .telemetry-orders {
-      background: rgba(0, 0, 0, 0.4);
-      border-radius: 10px;
-      padding: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .orders-title {
-      font-size: 10px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 2px;
-    }
-
-    /* HOVER TOOLTIP 3D */
-    #hover-tooltip {
-      position: absolute;
-      z-index: 50;
-      pointer-events: none;
-      background: rgba(6, 11, 23, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--neon-cyan);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 12px rgba(0, 240, 255, 0.35);
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(56, 189, 248, 0.2);
       border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 11px;
-      font-family: var(--font-ui);
-      color: #fff;
-      display: none;
-      transform: translate(14px, 14px);
-      white-space: nowrap;
-    }
-
-    #hover-tooltip .tt-name {
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
-    #hover-tooltip .tt-pnl {
+      padding: 8px 10px;
       font-family: var(--font-mono);
-      font-weight: 700;
-      margin-left: 6px;
+      font-size: 10px;
     }
 
-    /* =========================================================================
-       3. RESPONSIVIDADE MOBILE PERFEITA (DIORAMA BORDER FRAME DOCKING)
-       ========================================================================= */
-    .mobile-hud-btn {
-      display: none;
-    }
-
+    /* Responsive Mobile Overrides */
     @media (max-width: 900px) {
       .hud-layer {
-        position: absolute;
-        inset: 0;
-        padding: 8px;
-        pointer-events: none !important;
-        display: grid;
         grid-template-columns: 1fr 1fr;
         grid-template-rows: auto auto 1fr auto;
+        padding: 8px;
         gap: 6px;
-        overflow: hidden;
       }
-      
       .header-pill {
         grid-column: 1 / -1;
         grid-row: 1;
-        width: 100%;
-        max-width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 4px;
         transform: scale(0.92);
       }
-
-      .header-trapezoid-bar {
-        padding: 5px 14px;
-        font-size: 11px;
-      }
-
-      .header-bar-text {
-        font-size: 11px;
-      }
-
-      .hex-clock-badge {
-        padding: 3px 12px;
-      }
-
-      .digital-green-clock {
-        font-size: 14px;
-      }
-
-      .mobile-hud-btn {
-        display: inline-flex !important;
-        align-items: center;
-        gap: 5px;
-        background: rgba(10, 18, 36, 0.85);
-        border: 1px solid var(--neon-cyan);
-        color: var(--neon-cyan);
-        font-family: var(--font-ui);
-        font-size: 10px;
-        font-weight: 700;
-        padding: 4px 10px;
-        border-radius: 999px;
-        cursor: pointer;
-        box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
-        backdrop-filter: blur(12px);
-      }
-
-      /* CARDS FLUTUANTES NO CELULAR (MOLDURA PERIMETRAL SEM OCULTAÇÃO) */
       .account-card {
         grid-column: 1;
         grid-row: 2;
-        display: flex !important;
         padding: 8px 10px;
-        gap: 4px;
-        border-radius: 12px;
         max-width: 175px;
-        opacity: 0.94;
       }
-
-      .account-card .card-title {
-        font-size: 10px;
-      }
-
-      .account-card .metric-label {
-        font-size: 10px;
-      }
-
-      .account-card .metric-value-profit {
-        font-size: 13px;
-      }
-
-      .account-card .metric-value-balance {
-        font-size: 14px;
-      }
-
-      .account-card .sparkline-container {
-        height: 34px;
-      }
-
-      .account-card .online-indicator {
-        font-size: 9px;
-        padding: 3px 6px;
-      }
-
       .live-feed-card {
         grid-column: 2;
         grid-row: 2;
-        display: flex !important;
-        padding: 8px 10px;
-        gap: 4px;
-        border-radius: 12px;
-        max-width: 175px;
         justify-self: end;
-        opacity: 0.94;
+        padding: 8px 10px;
+        max-width: 175px;
       }
-
-      .live-feed-card .card-title {
-        font-size: 10px;
-      }
-
-      .live-feed-card .feed-row {
-        padding: 3px 6px;
-      }
-
-      .live-feed-card .symbol-identity {
-        font-size: 10px;
-        gap: 4px;
-      }
-
-      .live-feed-card .coin-badge {
-        width: 15px;
-        height: 15px;
-        font-size: 9px;
-      }
-
-      .live-feed-card .symbol-price {
-        font-size: 10px;
-      }
-
-      .live-feed-card .symbol-pct {
-        font-size: 9px;
-        padding: 1px 4px;
-        min-width: 36px;
-      }
-
-      .live-feed-card .feed-items .feed-row:nth-child(n+4) {
-        display: none;
-      }
-
       .leaderboard-card {
-        grid-column: 1;
-        grid-row: 3;
-        display: flex !important;
-        align-self: end;
-        padding: 8px 10px;
-        gap: 4px;
-        border-radius: 12px;
-        max-width: 185px;
-        max-height: 170px;
-        opacity: 0.94;
+        display: none !important;
       }
-
-      .leaderboard-card .card-title {
-        font-size: 10px;
-      }
-
-      .leaderboard-card .leaderboard-item {
-        padding: 4px 6px;
-      }
-
-      .leaderboard-card .trader-name {
-        font-size: 10px;
-      }
-
-      .leaderboard-card .trader-strategy {
-        display: none;
-      }
-
-      .leaderboard-card .trader-pnl-group {
-        font-size: 10px;
-        gap: 4px;
-      }
-
-      .market-data-card {
-        grid-column: 2;
-        grid-row: 3;
-        display: flex !important;
-        align-self: end;
-        justify-self: end;
-        padding: 8px 10px;
-        gap: 4px;
-        border-radius: 12px;
-        max-width: 175px;
-        opacity: 0.94;
-      }
-
-      .market-data-card .card-title {
-        font-size: 10px;
-      }
-
-      .market-data-card .feed-row {
-        padding: 2px 6px;
-        font-size: 9px;
-      }
-
-      .market-data-card .feed-items .feed-row:nth-child(n+4) {
-        display: none;
-      }
-
       .controls-bar {
         grid-column: 1 / -1;
         grid-row: 4;
-        width: 100%;
-        max-width: 100vw;
-        overflow-x: auto;
-        white-space: nowrap;
-        justify-content: flex-start;
-        gap: 5px;
-        padding: 4px 6px;
-        -webkit-overflow-scrolling: touch;
+        gap: 4px;
+        padding: 4px 8px;
+        border-radius: 14px;
       }
-
       .ctrl-btn {
-        flex-shrink: 0;
+        padding: 5px 8px;
         font-size: 10px;
-        padding: 5px 9px;
       }
-
       .telemetry-card {
-        width: 100% !important;
-        max-width: 100vw;
-        right: 0 !important;
-        bottom: 0 !important;
-        top: auto !important;
-        border-radius: 20px 20px 0 0 !important;
-        max-height: 80vh;
-        overflow-y: auto;
+        right: 8px;
+        left: 8px;
+        bottom: 60px;
+        width: auto;
       }
     }
   </style>
 </head>
-<body>
 
-  <!-- 3D Canvas Host -->
+<body>
   <div id="webgl-container"></div>
 
-  <!-- Hover Tooltip -->
-  <div id="hover-tooltip">
-    <span class="tt-name" id="tt-name">Trader</span>
-    <span class="tt-pnl" id="tt-pnl">+0.0%</span>
-  </div>
-
-  <!-- Glassmorphism HUD Overlays -->
   <div class="hud-layer">
-    
-    <!-- TOP LEFT: ACCOUNT OVERVIEW (DADOS REAIS & DIORAMA SPEC) -->
+    <!-- TOP LEFT: ACCOUNT & BALANCE -->
     <div class="glass-card account-card interactive">
       <div class="card-header">
         <span class="card-title">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          Account Overview
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Soberania Quant
         </span>
-        <div class="info-icon-btn" title="Carteira Institucional Auditada SHA-256">i</div>
+        <span class="card-badge">PAPER TRADING</span>
       </div>
       <div class="metric-row">
-        <span class="metric-label">Profit:</span>
-        <span class="metric-value-profit" id="hud-profit">+$142,500 (+8.2%)</span>
+        <span class="metric-label">Lucro Líquido:</span>
+        <span class="metric-value-profit" id="hud-profit">+$248,390 (+28.4%)</span>
       </div>
       <div class="metric-row">
-        <span class="metric-label">Balance:</span>
-        <span class="metric-value-balance" id="hud-balance">$1,250,000</span>
+        <span class="metric-label">Balanço Total:</span>
+        <span class="metric-value-balance" id="hud-balance">$1,248,390</span>
       </div>
-      <div class="graph-subheader">Performance Graph</div>
       <div class="sparkline-container">
-        <svg class="sparkline-svg" viewBox="0 0 300 64" preserveAspectRatio="none">
+        <svg class="sparkline-svg" viewBox="0 0 300 48" preserveAspectRatio="none">
           <defs>
             <linearGradient id="waveGlowGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#00e676" stop-opacity="0.45"/>
-              <stop offset="50%" stop-color="#00f0ff" stop-opacity="0.25"/>
               <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.0"/>
             </linearGradient>
-            <filter id="cyanGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
           </defs>
-          <line x1="0" y1="18" x2="300" y2="18" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" />
-          <line x1="0" y1="36" x2="300" y2="36" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" />
-          <line x1="0" y1="52" x2="300" y2="52" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" />
-
-          <path d="M 0,52 Q 35,46 70,48 T 140,32 T 210,22 L 300,12 L 300,64 L 0,64 Z" fill="url(#waveGlowGrad)" />
-          <path d="M 0,52 Q 35,46 70,48 T 140,32 T 210,22 L 300,12" fill="none" stroke="#00f0ff" stroke-width="2.6" filter="url(#cyanGlow)" />
-          <path d="M 0,52 Q 35,46 70,48 T 140,32 T 210,22 L 300,12" fill="none" stroke="#00e676" stroke-width="1.8" />
-          
-          <circle cx="300" cy="12" r="4.5" fill="#00e676" filter="drop-shadow(0 0 8px #00e676)">
-            <animate attributeName="r" values="3.5;5.5;3.5" dur="1.8s" repeatCount="indefinite"/>
-          </circle>
+          <path d="M 0,38 Q 40,32 80,34 T 160,22 T 240,14 L 300,8 L 300,48 L 0,48 Z" fill="url(#waveGlowGrad)" />
+          <path d="M 0,38 Q 40,32 80,34 T 160,22 T 240,14 L 300,8" fill="none" stroke="#00e676" stroke-width="2" />
         </svg>
       </div>
       <div class="online-indicator">
-        <span>TRADERS ONLINE:</span>
-        <span class="online-count" id="hud-traders-online">16/16</span>
+        <span>FROTA ATIVA:</span>
+        <span class="online-count" id="hud-traders-online">34/34 AVATARES & ROBÔS</span>
       </div>
     </div>
 
-    <!-- TOP CENTER: HEADER BADGE & LIVE UTC CLOCK (DIORAMA SPEC) -->
+    <!-- TOP CENTER: HEADER BADGE & ALTITUDE INDICATOR -->
     <div class="header-pill interactive">
       <div class="header-trapezoid-bar">
-        <span class="header-bar-text">METAVERSE TRADING FLOOR</span>
+        <span class="header-bar-text">QUANTUM CORPORATE TOWER</span>
         <span class="header-bar-sep">|</span>
-        <span class="header-bar-utc" id="header-bar-clock">22:45 UTC</span>
-      </div>
-      <div class="hex-clock-badge">
-        <div class="clock-content">
-          <span class="live-pulse-dot"></span>
-          <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-          </svg>
-          <span class="digital-green-clock" id="utc-clock">22:45:18 UTC</span>
-        </div>
-        <div class="hex-crest-icon">
-          <svg viewBox="0 0 28 16" width="24" height="14">
-            <polygon points="14,1 25,6 25,12 14,15 3,12 3,6" fill="none" stroke="#00f0ff" stroke-width="1.5" filter="drop-shadow(0 0 5px #00f0ff)"/>
-            <polygon points="14,4 20,7 20,11 14,13 8,11 8,7" fill="rgba(0, 240, 255, 0.25)" stroke="#00f0ff" stroke-width="1"/>
-            <circle cx="14" cy="9" r="1.8" fill="#00f0ff"/>
-          </svg>
-        </div>
-      </div>
-      <button class="mobile-hud-btn interactive" id="btn-mobile-hud" onclick="toggleMobileHud()">
-        👁️ HUD: ON
-      </button>
-      <div id="director-mode-banner" class="director-mode-banner hidden">
-        <span class="rec-dot"></span>
-        <span id="director-shot-name">PLANO 01 · VISÃO AÉREA PANORÂMICA</span>
+        <span class="altitude-badge" id="hud-altitude">ALTITUDE: +16.0m</span>
       </div>
     </div>
 
-    <!-- TOP RIGHT: LIVE FEED SYMBOLS (BINANCE SPOT REAL & DIORAMA SPEC) -->
-    <div class="glass-card live-feed-card interactive">
+    <!-- TOP RIGHT: LIVE FEED -->
+    <div class="live-feed-card glass-card interactive">
       <div class="card-header">
         <span class="card-title">
-          <span class="live-pulse-dot" style="width: 7px; height: 7px;"></span>
-          LIVE FEED: SYMBOLS
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Binance Spot Feed
         </span>
-        <span style="font-size: 10px; color: var(--neon-cyan); font-family: var(--font-mono); font-weight: 700;">BINANCE SPOT</span>
+        <span class="card-badge" style="color: var(--neon-green); border-color: rgba(0,230,118,0.4); background: rgba(0,230,118,0.12);">LIVE</span>
       </div>
       <div class="feed-items">
         <div class="feed-row">
           <div class="symbol-identity">
-            <div class="coin-badge" style="background: #f59e0b; color: #000;">₿</div>
-            <span>BTCUSD</span>
+            <div class="coin-badge" style="background: #f7931a; color: #fff;">₿</div>
+            <span>BTCUSDT</span>
           </div>
           <div class="symbol-price-group">
-            <span class="symbol-price" id="price-btc">$69,250.00</span>
-            <span class="symbol-pct pct-up" id="pct-btc">+3.1%</span>
+            <span class="symbol-price" id="price-btc">$94,820.50</span>
+            <span class="symbol-pct pct-up" id="pct-btc">+3.4%</span>
           </div>
         </div>
         <div class="feed-row">
           <div class="symbol-identity">
-            <div class="coin-badge" style="background: #10b981; color: #fff;">🟢</div>
-            <span>NVDA</span>
+            <div class="coin-badge" style="background: #627eea; color: #fff;">Ξ</div>
+            <span>ETHUSDT</span>
           </div>
           <div class="symbol-price-group">
-            <span class="symbol-price" id="price-nvda">$925.10</span>
-            <span class="symbol-pct pct-up" id="pct-nvda">+2.5%</span>
+            <span class="symbol-price" id="price-eth">$3,450.10</span>
+            <span class="symbol-pct pct-up" id="pct-eth">+2.8%</span>
           </div>
         </div>
         <div class="feed-row">
           <div class="symbol-identity">
-            <div class="coin-badge" style="background: #64748b; color: #fff;">🍎</div>
-            <span>AAPL</span>
+            <div class="coin-badge" style="background: #14f195; color: #000;">◎</div>
+            <span>SOLUSDT</span>
           </div>
           <div class="symbol-price-group">
-            <span class="symbol-price" id="price-aapl">$178.50</span>
-            <span class="symbol-pct pct-down" id="pct-aapl">-0.8%</span>
-          </div>
-        </div>
-        <div class="feed-row">
-          <div class="symbol-identity">
-            <div class="coin-badge" style="background: #6366f1; color: #fff;">Ξ</div>
-            <span>ETHUSD</span>
-          </div>
-          <div class="symbol-price-group">
-            <span class="symbol-price" id="price-eth">$3,492.10</span>
-            <span class="symbol-pct pct-up" id="pct-eth">+2.5%</span>
-          </div>
-        </div>
-        <div class="feed-row">
-          <div class="symbol-identity">
-            <div class="coin-badge" style="background: #06b6d4; color: #000;">⚡</div>
-            <span>SOLUSD</span>
-          </div>
-          <div class="symbol-price-group">
-            <span class="symbol-price" id="price-sol">$178.50</span>
-            <span class="symbol-pct pct-down" id="pct-sol">-0.8%</span>
+            <span class="symbol-price" id="price-sol">$198.40</span>
+            <span class="symbol-pct pct-down" id="pct-sol">-0.9%</span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- MIDDLE RIGHT: MICROESTRUTURA L2 & GLOBAL MARKET DATA -->
-    <div class="glass-card market-data-card interactive">
-      <div class="card-header">
-        <span class="card-title">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          Microestrutura L2 & Regime
-        </span>
-        <span class="hft-status-pill">HFT ENGINE</span>
-      </div>
-      <div class="feed-items">
-        <div class="feed-row">
-          <span style="font-size: 11px; color: #94a3b8;">Regime:</span>
-          <span class="symbol-price" id="hud-regime" style="color: var(--neon-cyan); font-size: 11px; font-weight: 700;">RANGE_SCALPING</span>
-        </div>
-        <div class="feed-row">
-          <span style="font-size: 11px; color: #94a3b8;">BTC Micro-Preço:</span>
-          <span class="symbol-price" id="hud-micro-price" style="color: #f1f5f9; font-size: 11px;">$69,250.72</span>
-        </div>
-        <div class="feed-row">
-          <span style="font-size: 11px; color: #94a3b8;">Toxicidade VPIN:</span>
-          <span class="symbol-price" id="hud-vpin" style="color: var(--neon-green); font-size: 11px;">0.64 (MODERADA)</span>
-        </div>
-        <div class="feed-row">
-          <span style="font-size: 11px; color: #94a3b8;">Spread Médio:</span>
-          <span class="symbol-price" id="hud-spread" style="color: #f1f5f9; font-size: 11px;">0.02 bps</span>
-        </div>
-        <div class="feed-row">
-          <span style="font-size: 11px; color: #94a3b8;">Frames L2:</span>
-          <span class="symbol-price" id="hud-frames" style="color: var(--neon-cyan); font-size: 11px;">120,375 frames</span>
-        </div>
-      </div>
-      <div class="mini-global-data">
-        <div class="global-data-title">
-          <span>● GLOBAL MARKET DATA</span>
-        </div>
-        <div class="feed-row" style="padding: 3px 8px;">
-          <span style="font-size: 10px; color: #94a3b8;">▲ S&P 500:</span>
-          <span class="symbol-price" style="font-size: 10px;">5,120 <span style="color: var(--neon-green);">(+1.2%)</span></span>
-        </div>
-        <div class="feed-row" style="padding: 3px 8px;">
-          <span style="font-size: 10px; color: #94a3b8;">▲ DOW:</span>
-          <span class="symbol-price" style="font-size: 10px;">38,750 <span style="color: var(--neon-green);">(+0.9%)</span></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- BOTTOM LEFT: TRADER LEADERBOARD (IDÊNTICO AO DIORAMA) -->
+    <!-- BOTTOM LEFT: LEADERBOARD -->
     <div class="glass-card leaderboard-card interactive">
       <div class="card-header">
         <span class="card-title">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-          Trader Leaderboard
+          Top Operadores
         </span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" style="cursor: pointer;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
       </div>
-      <div class="leaderboard-list" id="leaderboard-container">
-        <!-- Rendered via JS com Avatares Fotorealistas e Plumbobs 3D -->
-      </div>
+      <div class="leaderboard-list" id="leaderboard-container"></div>
     </div>
 
-    <!-- BOTTOM CENTER: CONTROLES CINEMATOGRÁFICOS -->
+    <!-- BOTTOM CENTER: CONTROLES & SELETOR DE PISOS -->
     <div class="controls-bar interactive">
-      <button class="ctrl-btn active" id="btn-cam-canonical" onclick="setCameraMode('canonical')">
-        📐 Isométrica
+      <button class="ctrl-btn floor-1" id="btn-floor-1" onclick="navigateToFloor(1)">
+        🏢 Piso 1: Cryo Core (0m)
       </button>
-      <button class="ctrl-btn" id="btn-cam-podAlpha" onclick="setCameraMode('podAlpha')">
-        🔵 Pod Alpha (NO)
+      <button class="ctrl-btn floor-2 active" id="btn-floor-2" onclick="navigateToFloor(2)">
+        📈 Piso 2: Trading Floor (16m)
       </button>
-      <button class="ctrl-btn" id="btn-cam-podBeta" onclick="setCameraMode('podBeta')">
-        ⚡ Pod Beta (NE)
+      <button class="ctrl-btn floor-3" id="btn-floor-3" onclick="navigateToFloor(3)">
+        💎 Piso 3: Penthouse (32m)
       </button>
-      <button class="ctrl-btn" id="btn-cam-podGamma" onclick="setCameraMode('podGamma')">
-        🌊 Pod Gamma (SO)
+      <button class="ctrl-btn" id="btn-elevator" onclick="rideElevator()">
+        🛗 Elevador Panorâmico
       </button>
-      <button class="ctrl-btn" id="btn-cam-podDelta" onclick="setCameraMode('podDelta')">
-        🛡️ Pod Delta (SE)
+      <button class="ctrl-btn" id="btn-cam-canonical" onclick="setCameraMode('canonical')">
+        📐 Visão 3D
       </button>
-      <button class="ctrl-btn" id="btn-cam-cro" onclick="setCameraMode('cro')">
-        👑 CRO Sovereign
-      </button>
-      <button class="ctrl-btn" id="btn-cam-mezzanine" onclick="setCameraMode('mezzanine')">
-        🏢 Mezanino
-      </button>
-      <button class="ctrl-btn" id="btn-cam-director" onclick="toggleDirectorMode()">
-        🎬 Modo Diretor
+      <button class="ctrl-btn" id="btn-director" onclick="toggleDirectorMode()">
+        🎬 Diretor 360°
       </button>
       <button class="ctrl-btn" id="btn-audio-toggle" onclick="toggleAudioAmbience()">
         🔇 Áudio: OFF
@@ -1326,626 +744,137 @@
         ⛶ Tela Cheia
       </button>
     </div>
-
   </div>
 
-  <!-- GAVETA / MODAL LATERAL DE TELEMETRIA (RAYCASTER POPUP) -->
+  <!-- TELEMETRY MODAL / OVER-THE-SHOULDER CARD -->
   <div class="telemetry-card" id="telemetry-modal">
     <button class="drawer-close" onclick="closeTelemetry()">✕</button>
     <div class="telemetry-hero">
-      <div class="telemetry-avatar" id="modal-avatar">
-        <!-- Rendered via SVG -->
-      </div>
+      <div class="telemetry-avatar" id="modal-avatar">👤</div>
       <div class="telemetry-title">
-        <h3 id="modal-name">AlexP · Senior Quant</h3>
-        <p id="modal-role">Mesa #01 · HFT L2 Orderbook Sniper</p>
+        <h3 id="modal-name">Quant Robot #01</h3>
+        <p id="modal-role">Piso 2 · HFT Delta-Neutral</p>
       </div>
     </div>
     <div class="telemetry-grid">
       <div class="telemetry-box">
         <div class="label">PnL Total (Paper)</div>
-        <div class="value" id="modal-pnl" style="color: var(--neon-green);">+19.5% ($24,375)</div>
+        <div class="value" id="modal-pnl" style="color: var(--neon-green);">+28.4%</div>
       </div>
       <div class="telemetry-box">
-        <div class="label">Taxa de Acerto (WinRate)</div>
-        <div class="value" id="modal-winrate">76.8% (128 trades)</div>
+        <div class="label">Taxa de Acerto</div>
+        <div class="value" id="modal-winrate">78.5%</div>
       </div>
       <div class="telemetry-box">
         <div class="label">Sharpe Ratio</div>
-        <div class="value" id="modal-sharpe">2.45</div>
+        <div class="value" id="modal-sharpe">3.12</div>
       </div>
       <div class="telemetry-box">
         <div class="label">Max Drawdown</div>
-        <div class="value" id="modal-drawdown" style="color: var(--neon-cyan);">-0.85%</div>
+        <div class="value" id="modal-drawdown" style="color: var(--neon-cyan);">-0.92%</div>
       </div>
     </div>
     <div class="telemetry-orders">
-      <div class="orders-title">Posição Atual & Ordem Ativa</div>
-      <div id="modal-position" style="color: #e2e8f0; font-weight: 700;">LONG 1.85 BTCUSDT @ $69,250.00</div>
-      <div id="modal-tp-sl" style="color: #94a3b8; font-size: 10px;">TP: $71,200.00 | SL: $68,250.00 | Alavancagem: 1x (Paper Spot)</div>
-      <div id="modal-audit" style="color: var(--neon-cyan); font-size: 10px; margin-top: 2px;">Cadeia SHA-256: 7f3a8b...9c1d | Seq #17,610</div>
+      <div id="modal-position" style="color: #f1f5f9; font-weight: 700;">LONG 1.85 BTCUSDT @ $94,820.00</div>
+      <div id="modal-audit" style="color: var(--neon-cyan); font-size: 10px; margin-top: 2px;">Cadeia SHA-256 AuditLedger: Verified</div>
     </div>
     <div style="display: flex; gap: 8px;">
-      <button class="ctrl-btn active" style="flex: 1; justify-content: center;" onclick="focusSelectedTrader()">🎯 Focar Câmera no Robô</button>
-      <button class="ctrl-btn" style="flex: 1; justify-content: center;" onclick="closeTelemetry()">✕ Fechar Detalhes</button>
+      <button class="ctrl-btn active" style="flex: 1; justify-content: center;" onclick="focusSelectedTraderOTS()">🎯 Over-The-Shoulder</button>
+      <button class="ctrl-btn" style="flex: 1; justify-content: center;" onclick="closeTelemetry()">← Voltar ao Salão</button>
     </div>
   </div>
 
   <script>
     /* =========================================================================
-       CORRETORA QUÂNTICA — 3D METAVERSE DIORAMA ENGINE
-       Directly replicating data/metaverse_diorama.jpg with High-End Three.js PBR,
-       Cinematic Camera Tour, Interactive Raycasting & Native Web Audio API
+       QUANTUM CORPORATE TOWER · 3D ENGINE
+       Unified Architecture:
+       - Floor 1: Quantum Core Vault (0.0m) with Cryostat & IMAX Wall (+34.2% PnL)
+       - Floor 2: Cyber-Wall Street Corporate Floor (16.0m) with Tron Slate & Binance (+28.4% PnL)
+       - Floor 3: Luxury Penthouse Floor (32.0m) with Chrome Robots & HFT Mega-Wall (+41.8% PnL)
+       - Panoramic Glass Elevator (travels 0m -> 46m)
+       - Zero-GC Procedural Avatar Animation Engine (Typing, Breathing, Gaze, Cheers)
+       - Native Web Audio API Procedural Spatial Engine
        ========================================================================= */
 
-    // 1. DATASET CANÔNICO DOS 16 OPERADORES EM 4 PODS DE 2x2 + 1 CRO SOVEREIGN EM PÉ
-    const TRADERS_ROSTER = [
-      // POD ALPHA (NOROESTE): MESAS 1 A 4
-      {
-        id: 1,
-        name: "AlexP",
-        title: "Senior Quant Strategist",
-        role: "Arbitragem Estatística (StatArb Cointegration)",
-        pod: "Pod Alpha (NO)",
-        deskNum: 1,
-        symbol: "BTCUSD",
-        pnl: 19.5,
-        pnlUsd: 24375,
-        winRate: 76.8,
-        sharpe: 2.45,
-        drawdown: -0.85,
-        tradesCount: 142,
-        plumbobColor: 0x00e676,
-        gender: "male",
-        hairStyle: "pompadour",
-        suitColor: 0x0f172a,
-        hairColor: 0x18181b,
-        skinColor: 0xf1c27d,
-        tieColor: 0x00f0ff,
-        pos: { col: -7.65, row: -6.8 },
-        facing: Math.PI,
-        workerKey: "BTCUSDT"
-      },
-      {
-        id: 2,
-        name: "SarahW",
-        title: "Microstructure HFT Trader",
-        role: "VPIN HFT (Flow Toxicity & Absorption)",
-        pod: "Pod Alpha (NO)",
-        deskNum: 2,
-        symbol: "ETHUSD",
-        pnl: 16.1,
-        pnlUsd: 17880,
-        winRate: 74.2,
-        sharpe: 2.28,
-        drawdown: -1.10,
-        tradesCount: 218,
-        plumbobColor: 0x00e676,
-        gender: "female",
-        hairStyle: "bob",
-        suitColor: 0x1e293b,
-        hairColor: 0xd4a373,
-        skinColor: 0xffdbac,
-        tieColor: 0x10b981,
-        pos: { col: -4.75, row: -6.8 },
-        facing: Math.PI,
-        workerKey: "ETHUSDT"
-      },
-      {
-        id: 3,
-        name: "JasonL",
-        title: "Electronic Market Maker",
-        role: "Market Making (Avellaneda-Stoikov L2)",
-        pod: "Pod Alpha (NO)",
-        deskNum: 3,
-        symbol: "SOLUSD",
-        pnl: -4.2,
-        pnlUsd: -4200,
-        winRate: 54.0,
-        sharpe: 1.15,
-        drawdown: -4.20,
-        tradesCount: 96,
-        plumbobColor: 0xff1744,
-        gender: "male",
-        hairStyle: "fade",
-        suitColor: 0x172554,
-        hairColor: 0x27272a,
-        skinColor: 0xc68642,
-        tieColor: 0xff1744,
-        pos: { col: -7.65, row: -4.8 },
-        facing: 0,
-        workerKey: "SOLUSDT"
-      },
-      {
-        id: 4,
-        name: "DavidK",
-        title: "Ultra-Low Latency Scalper",
-        role: "Spread Scalper (Sub-bps Micro-Scalp)",
-        pod: "Pod Alpha (NO)",
-        deskNum: 4,
-        symbol: "XRPUSD",
-        pnl: 7.8,
-        pnlUsd: 8450,
-        winRate: 68.5,
-        sharpe: 2.10,
-        drawdown: -0.95,
-        tradesCount: 184,
-        plumbobColor: 0x00e676,
-        gender: "male",
-        hairStyle: "sidepart",
-        suitColor: 0x131f37,
-        hairColor: 0x09090b,
-        skinColor: 0xd29a67,
-        tieColor: 0x06b6d4,
-        pos: { col: -4.75, row: -4.8 },
-        facing: 0,
-        workerKey: "XRPUSDT"
-      },
-
-      // POD BETA (NORDESTE): MESAS 5 A 8
-      {
-        id: 5,
-        name: "MarcusV",
-        title: "Senior Momentum Specialist",
-        role: "Trend Momentum (Multi-Timeframe Trend)",
-        pod: "Pod Beta (NE)",
-        deskNum: 5,
-        symbol: "BTCUSD",
-        pnl: 12.4,
-        pnlUsd: 14100,
-        winRate: 69.2,
-        sharpe: 2.05,
-        drawdown: -1.20,
-        tradesCount: 112,
-        plumbobColor: 0x00e676,
-        gender: "male",
-        hairStyle: "sidepart",
-        suitColor: 0x18181b,
-        hairColor: 0x1c1917,
-        skinColor: 0xe0ac69,
-        tieColor: 0xec4899,
-        pos: { col: 4.75, row: -6.8 },
-        facing: Math.PI,
-        workerKey: "BTCUSDT"
-      },
-      {
-        id: 6,
-        name: "EmmaC",
-        title: "Execution Algorist",
-        role: "VWAP Breakout (Institutional VWAP Bands)",
-        pod: "Pod Beta (NE)",
-        deskNum: 6,
-        symbol: "ETHUSD",
-        pnl: 9.6,
-        pnlUsd: 10850,
-        winRate: 65.4,
-        sharpe: 1.88,
-        drawdown: -1.45,
-        tradesCount: 88,
-        plumbobColor: 0x00e676,
-        gender: "female",
-        hairStyle: "ponytail",
-        suitColor: 0x1e1b18,
-        hairColor: 0x4a2e18,
-        skinColor: 0xffdbac,
-        tieColor: 0x8b5cf6,
-        pos: { col: 7.65, row: -6.8 },
-        facing: Math.PI,
-        workerKey: "ETHUSDT"
-      },
-      {
-        id: 7,
-        name: "LucasT",
-        title: "Quantitative Grid Architect",
-        role: "Grid Scalper (Geometric Volatility Mesh)",
-        pod: "Pod Beta (NE)",
-        deskNum: 7,
-        symbol: "DOGEUSD",
-        pnl: -2.1,
-        pnlUsd: -2340,
-        winRate: 56.2,
-        sharpe: 1.22,
-        drawdown: -3.10,
-        tradesCount: 310,
-        plumbobColor: 0xff1744,
-        gender: "male",
-        hairStyle: "pompadour",
-        suitColor: 0x0f172a,
-        hairColor: 0xd97706,
-        skinColor: 0xf1c27d,
-        tieColor: 0xff1744,
-        pos: { col: 4.75, row: -4.8 },
-        facing: 0,
-        workerKey: "DOGEUSDT"
-      },
-      {
-        id: 8,
-        name: "CarlosM",
-        title: "Cross-Venue Arbitrageur",
-        role: "Cross-Exchange L2 (Lead-Lag L2 Speed)",
-        pod: "Pod Beta (NE)",
-        deskNum: 8,
-        symbol: "BTCUSD",
-        pnl: 14.3,
-        pnlUsd: 15900,
-        winRate: 73.0,
-        sharpe: 2.35,
-        drawdown: -0.75,
-        tradesCount: 165,
-        plumbobColor: 0x00e676,
-        gender: "male",
-        hairStyle: "fade",
-        suitColor: 0x111e38,
-        hairColor: 0x27272a,
-        skinColor: 0x8d5524,
-        tieColor: 0x14b8a6,
-        pos: { col: 7.65, row: -4.8 },
-        facing: 0,
-        workerKey: "BTCUSDT"
-      },
-
-      // POD GAMMA (SUDOESTE): MESAS 9 A 12
-      {
-        id: 9,
-        name: "ElenaR",
-        title: "Yield Harvester Specialist",
-        role: "Carry Trade (Delta-Neutral Cash & Carry)",
-        pod: "Pod Gamma (SO)",
-        deskNum: 9,
-        symbol: "XRPUSD",
-        pnl: 11.4,
-        pnlUsd: 12660,
-        winRate: 98.4,
-        sharpe: 3.10,
-        drawdown: -0.15,
-        tradesCount: 74,
-        plumbobColor: 0x00e676,
-        gender: "female",
-        hairStyle: "ponytail",
-        suitColor: 0x1e1b18,
-        hairColor: 0x4a2e18,
-        skinColor: 0xe0ac69,
-        tieColor: 0xf59e0b,
-        pos: { col: -7.65, row: 4.8 },
-        facing: Math.PI,
-        workerKey: "XRPUSDT"
-      },
-      {
-        id: 10,
-        name: "OliverB",
-        title: "Synthetic Basis Engineer",
-        role: "Basis Funding (Perp/Spot Premium)",
-        pod: "Pod Gamma (SO)",
-        deskNum: 10,
-        symbol: "BTCUSD",
-        pnl: 8.9,
-        pnlUsd: 9780,
-        winRate: 91.0,
-        sharpe: 2.75,
-        drawdown: -0.40,
-        tradesCount: 52,
-        plumbobColor: 0x00e676,
-        gender: "male",
-        hairStyle: "sidepart",
-        suitColor: 0x172554,
-        hairColor: 0x18181b,
-        skinColor: 0xc68642,
-        tieColor: 0x38bdf8,
-        pos: { col: -4.75, row: 4.8 },
-        facing: Math.PI,
-        workerKey: "BTCUSDT"
-      },
-      {
-        id: 11,
-        name: "LiamS",
-        title: "Queue Dynamics Scalper",
-        role: "Liquidity Imbalance (Order Flow OFI)",
-        pod: "Pod Gamma (SO)",
-        deskNum: 11,
-        symbol: "SOLUSD",
-        pnl: -3.5,
-        pnlUsd: -3850,
-        winRate: 52.8,
-        sharpe: 0.95,
-        drawdown: -4.80,
-        tradesCount: 145,
-        plumbobColor: 0xff1744,
-        gender: "male",
-        hairStyle: "fade",
-        suitColor: 0x1e293b,
-        hairColor: 0x27272a,
-        skinColor: 0xd29a67,
-        tieColor: 0xff1744,
-        pos: { col: -7.65, row: 6.8 },
-        facing: 0,
-        workerKey: "SOLUSDT"
-      },
-      {
-        id: 12,
-        name: "ChloeD",
-        title: "Dynamic Asset Allocator",
-        role: "Order Flow Heatmap (L2 Bookmap Core)",
-        pod: "Pod Gamma (SO)",
-        deskNum: 12,
-        symbol: "ETHUSD",
-        pnl: 8.5,
-        pnlUsd: 9440,
-        winRate: 72.0,
-        sharpe: 1.95,
-        drawdown: -1.30,
-        tradesCount: 118,
-        plumbobColor: 0x00e676,
-        gender: "female",
-        hairStyle: "bob",
-        suitColor: 0x1f2937,
-        hairColor: 0x1c1917,
-        skinColor: 0xc68642,
-        tieColor: 0x8b5cf6,
-        pos: { col: -4.75, row: 6.8 },
-        facing: 0,
-        workerKey: "ETHUSDT"
-      },
-
-      // POD DELTA (SUDESTE): MESAS 13 A 16
-      {
-        id: 13,
-        name: "SophieK",
-        title: "NLP Alpha Signal Strategist",
-        role: "Sentiment NLP (Cortex FinGPT Sentinel)",
-        pod: "Pod Delta (SE)",
-        deskNum: 13,
-        symbol: "BTCUSD",
-        pnl: 10.2,
-        pnlUsd: 11320,
-        winRate: 71.5,
-        sharpe: 2.15,
-        drawdown: -1.05,
-        tradesCount: 64,
-        plumbobColor: 0x00e676,
-        gender: "female",
-        hairStyle: "bob",
-        suitColor: 0x18181b,
-        hairColor: 0xd4a373,
-        skinColor: 0xffdbac,
-        tieColor: 0x06b6d4,
-        pos: { col: 4.75, row: 4.8 },
-        facing: Math.PI,
-        workerKey: "BTCUSDT"
-      },
-      {
-        id: 14,
-        name: "ViktorN",
-        title: "Whale Flow Tracker",
-        role: "On-Chain Whales (Liquidation Vacuum)",
-        pod: "Pod Delta (SE)",
-        deskNum: 14,
-        symbol: "BTCUSD",
-        pnl: 9.2,
-        pnlUsd: 10220,
-        winRate: 68.9,
-        sharpe: 2.05,
-        drawdown: -1.20,
-        tradesCount: 130,
-        plumbobColor: 0x00e676,
-        gender: "male",
-        hairStyle: "pompadour",
-        suitColor: 0x0f172a,
-        hairColor: 0x09090b,
-        skinColor: 0xe0ac69,
-        tieColor: 0xec4899,
-        pos: { col: 7.65, row: 4.8 },
-        facing: Math.PI,
-        workerKey: "BTCUSDT"
-      },
-      {
-        id: 15,
-        name: "NoahH",
-        title: "Derivatives Hedging Sentinel",
-        role: "Dynamic Hedge (Gamma/Delta Neutral)",
-        pod: "Pod Delta (SE)",
-        deskNum: 15,
-        symbol: "SOLUSD",
-        pnl: -1.8,
-        pnlUsd: -1980,
-        winRate: 58.0,
-        sharpe: 1.30,
-        drawdown: -2.60,
-        tradesCount: 84,
-        plumbobColor: 0xff1744,
-        gender: "male",
-        hairStyle: "sidepart",
-        suitColor: 0x1e293b,
-        hairColor: 0x27272a,
-        skinColor: 0xf1c27d,
-        tieColor: 0xff1744,
-        pos: { col: 4.75, row: 6.8 },
-        facing: 0,
-        workerKey: "SOLUSDT"
-      },
-      {
-        id: 16,
-        name: "MayaZ",
-        title: "Volatility Surface Quant",
-        role: "Volatility Arbitrage (Surface Dispersion)",
-        pod: "Pod Delta (SE)",
-        deskNum: 16,
-        symbol: "ETHUSD",
-        pnl: 13.7,
-        pnlUsd: 15200,
-        winRate: 75.5,
-        sharpe: 2.40,
-        drawdown: -0.80,
-        tradesCount: 172,
-        plumbobColor: 0x00e676,
-        gender: "female",
-        hairStyle: "ponytail",
-        suitColor: 0x111e38,
-        hairColor: 0x18181b,
-        skinColor: 0xd29a67,
-        tieColor: 0x10b981,
-        pos: { col: 7.65, row: 6.8 },
-        facing: 0,
-        workerKey: "ETHUSDT"
-      },
-
-      // CENTRAL OVERSEER (RISK GOVERNANCE): ESTAÇÃO 17
-      {
-        id: 17,
-        name: "Chief Risk Officer Sovereign",
-        title: "Executive Real-Time Auditor",
-        role: "Chief Risk Officer Sovereign (Kill Switch & SHA-256)",
-        pod: "Overseer Central",
-        deskNum: 17,
-        symbol: "PORTFOLIO",
-        pnl: 10.0,
-        pnlUsd: 11114.1,
-        winRate: 100,
-        sharpe: 3.50,
-        drawdown: 0.00,
-        tradesCount: 17610,
-        plumbobColor: 0x00f0ff,
-        gender: "male",
-        hairStyle: "sidepart",
-        suitColor: 0x09090b,
-        hairColor: 0x18181b,
-        skinColor: 0xe0ac69,
-        tieColor: 0xef4444,
-        pos: { col: 0.0, row: 0.0 },
-        facing: -Math.PI / 4,
-        isStanding: true
-      }
+    // 1. DATASET CANÔNICO DOS OPERADORES E ROBÔS
+    const ROSTER_FLOOR_1 = [
+      { id: 101, name: "Dr. Zhang · Cryo Quant", role: "Quantum L2 Imbalance", pnl: "+34.2%", winRate: "82.4%", sharpe: 3.45, asset: "BTC/USDT", isRobot: false, speed: 1.1 },
+      { id: 102, name: "Elena Rostova", role: "Dilution Stage Sniper", pnl: "+31.8%", winRate: "79.1%", sharpe: 3.20, asset: "ETH/USDT", isRobot: false, speed: 1.0 },
+      { id: 103, name: "Kenji Sato", role: "Microwave Vacuum Arbitrage", pnl: "+29.5%", winRate: "77.6%", sharpe: 3.12, asset: "SOL/USDT", isRobot: false, speed: 1.2 },
+      { id: 104, name: "Maya Lin", role: "Sub-Kelvin Order Flow", pnl: "+33.1%", winRate: "80.5%", sharpe: 3.38, asset: "BTC/USDT", isRobot: false, speed: 0.95 },
+      { id: 105, name: "Liam O'Connor", role: "Thermal Noise Filter", pnl: "+27.4%", winRate: "75.8%", sharpe: 2.95, asset: "NEAR/USDT", isRobot: false, speed: 1.15 },
+      { id: 106, name: "Sofia Mendes", role: "Superconducting Lead-Lag", pnl: "+35.6%", winRate: "83.2%", sharpe: 3.52, asset: "SUI/USDT", isRobot: false, speed: 1.05 },
+      { id: 107, name: "Vikram Patel", role: "Quantum Entropy Scanner", pnl: "+28.9%", winRate: "76.4%", sharpe: 3.05, asset: "BTC/USDT", isRobot: false, speed: 1.1 },
+      { id: 108, name: "Aria Vance", role: "Cryo Qubit Gatekeeper", pnl: "+30.7%", winRate: "78.2%", sharpe: 3.18, asset: "ETH/USDT", isRobot: false, speed: 1.0 },
+      { id: 109, name: "Lucas Meyer", role: "Zero-Point Volatility", pnl: "+26.8%", winRate: "74.9%", sharpe: 2.88, asset: "SOL/USDT", isRobot: false, speed: 1.25 },
+      { id: 110, name: "Clara Moreau", role: "Flux Pinning Execution", pnl: "+32.4%", winRate: "81.0%", sharpe: 3.30, asset: "BTC/USDT", isRobot: false, speed: 0.9 },
+      { id: 111, name: "Hiroshi Tanaka", role: "Josephson Junction Tick", pnl: "+29.1%", winRate: "77.1%", sharpe: 3.08, asset: "XRP/USDT", isRobot: false, speed: 1.15 },
+      { id: 112, name: "Fatima Al-Mansoor", role: "Deep Cryo Liquidity", pnl: "+33.9%", winRate: "81.8%", sharpe: 3.40, asset: "ETH/USDT", isRobot: false, speed: 1.05 },
     ];
 
-    // SVG AVATARS FOTORREALISTAS PARA O LEADERBOARD E MODAL
-    function getAvatarSvg(trader, size = 30) {
-      const isGreen = trader.pnl >= 0;
-      const strokeColor = isGreen ? "#00f0ff" : "#ff1744";
-      const gradId = `avGrad_${trader.id}_${size}`;
-      
-      let faceSvg = `<circle cx="20" cy="15" r="7" fill="${trader.id % 2 === 0 ? '#ffdbac' : '#f1c27d'}"/>`;
-      let hairSvg = `<path d="M12,15 Q20,8 28,15 Q26,10 20,9 Q14,10 12,15 Z" fill="${trader.id % 2 === 0 ? '#d4a373' : '#18181b'}"/>`;
-      let bodySvg = `<path d="M8,36 C9,26 14,24 20,24 C26,24 31,26 32,36 Z" fill="${trader.id === 1 ? '#0f172a' : (trader.id === 2 ? '#1e293b' : '#172554')}"/>`;
-      let tieSvg = `<polygon points="20,24 18,29 20,34 22,29" fill="${isGreen ? '#00e676' : '#ff1744'}"/>`;
+    const ROSTER_FLOOR_2 = [
+      { id: 1, name: "AlexP · Lead Quant", role: "HFT L2 Orderbook Sniper", pnl: "+28.4%", winRate: "78.5%", sharpe: 3.12, asset: "BTC/USDT", isRobot: false, speed: 1.1 },
+      { id: 2, name: "SarahC · Senior Dev", role: "Cross-Exchange Arbitrage", pnl: "+24.2%", winRate: "74.8%", sharpe: 2.85, asset: "ETH/USDT", isRobot: false, speed: 1.0 },
+      { id: 3, name: "MarcusV · Risk Quant", role: "Microstructure Toxic Flow", pnl: "+22.8%", winRate: "72.4%", sharpe: 2.65, asset: "SOL/USDT", isRobot: false, speed: 0.95 },
+      { id: 4, name: "ElenaR · Alpha Hunter", role: "Basis & Cash-and-Carry", pnl: "+26.1%", winRate: "76.2%", sharpe: 2.92, asset: "BTC/USDT", isRobot: false, speed: 1.2 },
+      { id: 5, name: "DavidK · ML Architect", role: "Adaptive Spread Capture", pnl: "+21.5%", winRate: "71.0%", sharpe: 2.50, asset: "NEAR/USDT", isRobot: false, speed: 1.05 },
+      { id: 6, name: "ChloeM · Quant Trader", role: "Orderbook Imbalance", pnl: "+23.7%", winRate: "73.9%", sharpe: 2.78, asset: "SUI/USDT", isRobot: false, speed: 1.15 },
+      { id: 7, name: "KenjiT · Low-Latency", role: "Sub-millisecond MM", pnl: "+27.9%", winRate: "77.8%", sharpe: 3.05, asset: "BTC/USDT", isRobot: false, speed: 1.3 },
+      { id: 8, name: "JessicaW · Volatility", role: "Gamma Scalping", pnl: "+20.4%", winRate: "69.5%", sharpe: 2.42, asset: "ETH/USDT", isRobot: false, speed: 0.9 },
+      { id: 9, name: "GabrielS · Quant Dev", role: "Statistical Arbitrage", pnl: "+25.3%", winRate: "75.1%", sharpe: 2.88, asset: "SOL/USDT", isRobot: false, speed: 1.1 },
+      { id: 10, name: "AmiraN · Delta Analyst", role: "Funding Rate Arbitrage", pnl: "+22.1%", winRate: "71.8%", sharpe: 2.60, asset: "BTC/USDT", isRobot: false, speed: 1.0 },
+      { id: 11, name: "LucasB · Execution Eng", role: "TWAP/VWAP Smart Routing", pnl: "+19.8%", winRate: "68.9%", sharpe: 2.35, asset: "ETH/USDT", isRobot: false, speed: 1.2 },
+      { id: 12, name: "ZoeH · Deep Learning", role: "Transformer Alpha Signals", pnl: "+26.8%", winRate: "76.9%", sharpe: 2.98, asset: "BTC/USDT", isRobot: false, speed: 1.0 },
+      { id: 13, name: "MateoR · Microstructure", role: "Liquidity Drain Sniping", pnl: "+24.5%", winRate: "74.2%", sharpe: 2.82, asset: "SOL/USDT", isRobot: false, speed: 1.1 },
+      { id: 14, name: "YukiM · Quant Trader", role: "Multi-Asset Cointegration", pnl: "+21.2%", winRate: "70.5%", sharpe: 2.48, asset: "NEAR/USDT", isRobot: false, speed: 0.95 },
+      { id: 15, name: "ViktorP · Risk Officer", role: "Circuit Breaker Sentinel", pnl: "+18.9%", winRate: "67.4%", sharpe: 2.25, asset: "BTC/USDT", isRobot: false, speed: 1.05 },
+      { id: 16, name: "IsabellaF · Lead Trader", role: "High-Beta Trend Capture", pnl: "+27.2%", winRate: "77.1%", sharpe: 3.02, asset: "ETH/USDT", isRobot: false, speed: 1.15 },
+    ];
 
-      return `
-        <svg viewBox="0 0 40 40" width="${size}" height="${size}">
-          <defs>
-            <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#0284c7"/>
-              <stop offset="100%" stop-color="#0f172a"/>
-            </linearGradient>
-          </defs>
-          <circle cx="20" cy="20" r="19" fill="url(#${gradId})" stroke="${strokeColor}" stroke-width="1.5"/>
-          ${bodySvg}
-          ${faceSvg}
-          ${hairSvg}
-          ${tieSvg}
-          <path d="M11,18 Q20,11 29,18" fill="none" stroke="#64748b" stroke-width="1.8"/>
-        </svg>
-      `;
-    }
+    const ROSTER_FLOOR_3 = [
+      { id: 201, name: "ALPHA-9 · Autonomous Robot", role: "Nanosecond HFT Core", pnl: "+41.8%", winRate: "88.2%", sharpe: 3.82, asset: "BTC/USDT", isRobot: true, speed: 1.4 },
+      { id: 202, name: "NEXUS-7 · Chrome Sentinel", role: "Cross-Market Co-location", pnl: "+39.4%", winRate: "86.1%", sharpe: 3.65, asset: "ETH/USDT", isRobot: true, speed: 1.35 },
+      { id: 203, name: "VORTEX-X · Servo Quant", role: "Microsecond Dark Pool", pnl: "+42.5%", winRate: "89.0%", sharpe: 3.90, asset: "SOL/USDT", isRobot: true, speed: 1.5 },
+      { id: 204, name: "AEON-4 · Robotic Strategist", role: "Neural Delta Shield", pnl: "+38.7%", winRate: "85.4%", sharpe: 3.58, asset: "BTC/USDT", isRobot: true, speed: 1.3 },
+      { id: 205, name: "TITAN-0 · Synthetic Quant", role: "Atomic Liquidity Fabric", pnl: "+43.1%", winRate: "89.8%", sharpe: 3.95, asset: "NEAR/USDT", isRobot: true, speed: 1.45 },
+      { id: 206, name: "CYBER-1 · Autonomous Chief", role: "Multi-Exchange Arbiter", pnl: "+40.6%", winRate: "87.3%", sharpe: 3.74, asset: "SUI/USDT", isRobot: true, speed: 1.4 },
+    ];
 
-    // Miniatura 3D Plumbob para o Leaderboard (Sims Diamond Facetado)
-    function getPlumbobDiamondSvg(colorType) {
-      let topColor = "#00e676";
-      let botColor = "#00b248";
-      let centerLine = "#b9f6ca";
-      let glow = "rgba(0, 230, 118, 0.6)";
+    const ALL_TRADERS = [...ROSTER_FLOOR_1, ...ROSTER_FLOOR_2, ...ROSTER_FLOOR_3];
 
-      if (colorType === "cyan") {
-        topColor = "#00f0ff"; botColor = "#0284c7"; centerLine = "#e0f2fe"; glow = "rgba(0, 240, 255, 0.6)";
-      } else if (!colorType) {
-        topColor = "#ff8a80"; botColor = "#d50000"; centerLine = "#ffcdd2"; glow = "rgba(255, 23, 68, 0.6)";
-      }
-
-      return `
-        <svg class="plumbob-diamond-svg" viewBox="0 0 16 26" width="13" height="21" style="filter: drop-shadow(0 0 5px ${glow});">
-          <polygon points="8,1 15,13 8,11 1,13" fill="${topColor}" />
-          <polygon points="8,11 15,13 8,25 1,13" fill="${botColor}" />
-          <line x1="8" y1="1" x2="8" y2="25" stroke="${centerLine}" stroke-width="0.8" opacity="0.85" />
-        </svg>
-      `;
-    }
-
-    // Popula o Leaderboard na UI idêntico ao Diorama com todos os 16 traders + CRO
+    // Popula Leaderboard UI
     function renderLeaderboard() {
       const container = document.getElementById("leaderboard-container");
       if (!container) return;
       container.innerHTML = "";
-
-      const sorted = [...TRADERS_ROSTER].sort((a, b) => {
-        if (a.isStanding) return 1;
-        if (b.isStanding) return -1;
-        return b.pnl - a.pnl;
-      });
-
-      sorted.forEach((t, i) => {
+      ALL_TRADERS.slice(0, 10).forEach(t => {
         const item = document.createElement("div");
         item.className = "leaderboard-item";
-        item.id = `leaderboard-item-${t.id}`;
-        item.onclick = () => selectTrader(t.id);
-        const pnlSign = t.pnl >= 0 ? "+" : "";
-        const pnlColor = t.plumbobColor === 0x00f0ff ? "var(--neon-cyan)" : (t.pnl >= 0 ? "var(--neon-green)" : "var(--neon-red)");
-        const dotColor = t.plumbobColor === 0x00f0ff ? "#00f0ff" : (t.pnl >= 0 ? "#00e676" : "#ff1744");
-        const plumbobType = t.plumbobColor === 0x00f0ff ? "cyan" : (t.pnl >= 0);
-
+        item.onclick = () => selectTraderById(t.id);
         item.innerHTML = `
-          <div class="trader-info">
-            <span class="rank-number">${t.isStanding ? '★' : (i + 1) + '.'}</span>
-            <div class="avatar-wrapper">
-              ${getAvatarSvg(t, 28)}
+          <div class="trader-info-group">
+            <div class="trader-avatar-circle" style="border-color: ${t.isRobot ? '#a855f7' : (t.id > 100 ? '#06b6d4' : '#38bdf8')}">
+              ${t.isRobot ? '🤖' : (t.id > 100 ? '❄️' : '👨‍💼')}
             </div>
-            <div class="trader-name-tag">
-              <span class="trader-name">${t.name}</span>
-              <span class="trader-strategy">${t.pod || ''} · M#${String(t.deskNum || t.id).padStart(2, '0')}</span>
+            <div class="trader-name-role">
+              <span class="trader-name">${t.name.split('·')[0].trim()}</span>
+              <span class="trader-role">${t.asset} · ${t.role.slice(0, 16)}</span>
             </div>
           </div>
-          <div class="trader-pnl-group">
-            <span style="color: ${pnlColor}; font-weight: 700;">${pnlSign}${t.pnl.toFixed(1)}%</span>
-            <span class="pnl-dot" style="background-color: ${dotColor}; box-shadow: 0 0 6px ${dotColor};"></span>
-            ${getPlumbobDiamondSvg(plumbobType)}
-          </div>
+          <span class="trader-pnl">${t.pnl}</span>
         `;
         container.appendChild(item);
       });
     }
     renderLeaderboard();
 
-    // Live UTC Clock updater
-    function updateClock() {
-      const now = new Date();
-      const hours = String(now.getUTCHours()).padStart(2, '0');
-      const minutes = String(now.getUTCMinutes()).padStart(2, '0');
-      const seconds = String(now.getUTCSeconds()).padStart(2, '0');
-      const timeStr = `${hours}:${minutes} UTC`;
-      const fullTimeStr = `${hours}:${minutes}:${seconds} UTC`;
-
-      const elBar = document.getElementById("header-bar-clock");
-      if (elBar) elBar.textContent = timeStr;
-      const elClock = document.getElementById("utc-clock");
-      if (elClock) elClock.textContent = fullTimeStr;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
     // 2. CONFIGURAÇÃO THREE.JS DE ALTA FIDELIDADE
     const container = document.getElementById("webgl-container");
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#050811");
-    scene.fog = new THREE.FogExp2(0x050811, 0.018);
+    scene.fog = new THREE.FogExp2(0x050811, 0.012);
 
-    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 250);
-    const CAMERA_PRESETS = {
-      canonical: { pos: new THREE.Vector3(18.5, 17.5, 18.5), target: new THREE.Vector3(0, 1.2, 0) },
-      leader: { pos: new THREE.Vector3(-5.2, 3.4, -4.5), target: new THREE.Vector3(-7.65, 1.3, -6.8) },
-      podAlpha: { pos: new THREE.Vector3(-3.2, 5.2, -2.8), target: new THREE.Vector3(-6.2, 1.2, -5.8) },
-      podBeta: { pos: new THREE.Vector3(3.2, 5.2, -2.8), target: new THREE.Vector3(6.2, 1.2, -5.8) },
-      podGamma: { pos: new THREE.Vector3(-3.2, 5.2, 2.8), target: new THREE.Vector3(-6.2, 1.2, 5.8) },
-      podDelta: { pos: new THREE.Vector3(3.2, 5.2, 2.8), target: new THREE.Vector3(6.2, 1.2, 5.8) },
-      cro: { pos: new THREE.Vector3(2.8, 2.6, 2.8), target: new THREE.Vector3(0, 1.4, 0) },
-      mezzanine: { pos: new THREE.Vector3(14.0, 22.0, 24.0), target: new THREE.Vector3(0, 0, 0) },
-      desk: { pos: new THREE.Vector3(-5.2, 2.2, -4.8), target: new THREE.Vector3(-7.65, 1.3, -6.8) }
-    };
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 350);
 
     const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: "high-performance" });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -1958,1247 +887,699 @@
     renderer.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(renderer.domElement);
 
-    // Estado reativo da câmera e ponteiros
-    let cameraMode = 'canonical';
-    let targetCamPos = CAMERA_PRESETS.canonical.pos.clone();
-    let targetCamLook = CAMERA_PRESETS.canonical.target.clone();
-    let selectedTraderId = 1;
+    // Sistema de Câmera Reativa
+    let currentFloor = 2;
+    let cameraMode = "canonical";
+    let targetCamPos = new THREE.Vector3(26, 28, 28);
+    let targetCamLook = new THREE.Vector3(0, 17.5, 0);
+    let currentLookAt = new THREE.Vector3(0, 17.5, 0);
+    let selectedTrader = ALL_TRADERS[12]; // Default to Lead Quant
 
     let isDragging = false;
-    let previousPointerX = 0;
-    let previousPointerY = 0;
-    let dragTotalDistance = 0;
+    let prevPointerX = 0;
+    let prevPointerY = 0;
+    let dragDist = 0;
     let sphericalTheta = Math.PI / 4;
-    let sphericalPhi = Math.PI / 3.2;
-    const initAspect = window.innerWidth / window.innerHeight;
-    let cameraDistance = initAspect < 1.0 ? 31.5 * Math.max(1.15, 1.45 / Math.pow(initAspect, 0.95)) : 31.5;
+    let sphericalPhi = Math.PI / 3.4;
+    let cameraDistance = 32.0;
 
     const activePointers = new Map();
     let initialPinchDist = null;
     let initialCameraDist = cameraDistance;
 
     let isDirectorMode = false;
-    let directorShotIndex = 0;
     let directorTimer = 0;
-    const SHOT_DURATION = 9.0;
+    let directorStep = 0;
 
     function updateResponsiveFraming() {
       const aspect = window.innerWidth / window.innerHeight;
       camera.aspect = aspect;
-
-      // Auto-enquadramento em função do aspect ratio:
-      // Em desktop/telas horizontais (aspect >= 1.0), mantém o plano canônico com raio de 31.5m.
-      // Em smartphones/telas verticais (aspect < 1.0), recua dinamicamente a câmera para que o cubo diorama
-      // de 32m x 32m com as 16 mesas e mezanino caiba com 100% de visibilidade sem cortes laterais.
-      const canonicalDir = new THREE.Vector3(18.5, 17.5, 18.5).normalize();
-      const baseDist = 31.5;
-      const mobileScale = aspect < 1.0 ? Math.max(1.15, 1.45 / Math.pow(aspect, 0.95)) : 1.0;
-      const targetDist = baseDist * mobileScale;
-
-      CAMERA_PRESETS.canonical.pos.copy(canonicalDir).multiplyScalar(targetDist);
-      CAMERA_PRESETS.canonical.pos.y = Math.max(17.5, targetDist * 0.54);
-
-      if (cameraMode === 'canonical') {
-        targetCamPos.copy(CAMERA_PRESETS.canonical.pos);
-        targetCamLook.copy(CAMERA_PRESETS.canonical.target);
-        cameraDistance = targetDist;
-        sphericalTheta = Math.PI / 4;
-        sphericalPhi = Math.acos(CAMERA_PRESETS.canonical.pos.y / targetDist);
-      }
-
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     }
+    window.addEventListener("resize", updateResponsiveFraming);
     updateResponsiveFraming();
 
-    camera.position.copy(CAMERA_PRESETS.canonical.pos);
-    const cameraTarget = CAMERA_PRESETS.canonical.target.clone();
-    camera.lookAt(cameraTarget);
+    camera.position.set(26, 28, 28);
+    camera.lookAt(0, 17.5, 0);
 
-    // 3. ILUMINAÇÃO ULTRA-LEVE PBR
-    const ambientLight = new THREE.AmbientLight(0x1e293b, 1.2);
+    // 3. ILUMINAÇÃO MULTI-NÍVEL PBR
+    const ambientLight = new THREE.AmbientLight(0x0f172a, 1.4);
     scene.add(ambientLight);
 
-    const keySun = new THREE.DirectionalLight(0xfff7ed, 2.0);
-    keySun.position.set(16, 26, 18);
+    const keySun = new THREE.DirectionalLight(0xfff7ed, 1.8);
+    keySun.position.set(20, 48, 24);
     keySun.castShadow = true;
     keySun.shadow.mapSize.width = 1024;
     keySun.shadow.mapSize.height = 1024;
-    keySun.shadow.camera.near = 5;
-    keySun.shadow.camera.far = 70;
-    const d = 20;
-    keySun.shadow.camera.left = -d;
-    keySun.shadow.camera.right = d;
-    keySun.shadow.camera.top = d;
-    keySun.shadow.camera.bottom = -d;
     scene.add(keySun);
 
-    const cyanRim = new THREE.DirectionalLight(0x00f0ff, 0.85);
-    cyanRim.position.set(-20, 15, -20);
+    const cyanRim = new THREE.DirectionalLight(0x00f0ff, 0.9);
+    cyanRim.position.set(-22, 26, -22);
     scene.add(cyanRim);
 
-    // 4. PISO MODULAR COM CONDUTOS DE NEON CIANO E GUARDA-CORPOS
-    function createModularFloor() {
-      const group = new THREE.Group();
+    // 4. MATERIAIS THREE.JS PBR COMPARTILHADOS (Zero Garbage Collection)
+    const MAT = {
+      cryoGold: new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.95, roughness: 0.15 }),
+      cryoCopper: new THREE.MeshStandardMaterial({ color: 0xc87d55, metalness: 0.92, roughness: 0.2 }),
+      mirrorChrome: new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.98, roughness: 0.05 }),
+      brushedSteel: new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.88, roughness: 0.28 }),
+      darkTitanium: new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.92, roughness: 0.22 }),
+      borosilicateGlass: new THREE.MeshPhysicalMaterial({
+        color: 0xe0f2fe, transparent: true, opacity: 0.28, roughness: 0.04, metalness: 0.1, transmission: 0.92
+      }),
+      elevatorGlass: new THREE.MeshPhysicalMaterial({
+        color: 0x0284c7, transparent: true, opacity: 0.35, roughness: 0.05, metalness: 0.2, transmission: 0.90
+      }),
+      obsidianFloor: new THREE.MeshStandardMaterial({ color: 0x060911, metalness: 0.7, roughness: 0.12 }),
+      slateTileFloor: new THREE.MeshStandardMaterial({ color: 0x0a0e1a, metalness: 0.4, roughness: 0.45 }),
+      walnutWood: new THREE.MeshStandardMaterial({ color: 0x3d271d, roughness: 0.38, metalness: 0.08 }),
+      concreteColumn: new THREE.MeshStandardMaterial({ color: 0x1e222d, roughness: 0.85, metalness: 0.15 }),
+      laserCyanBeam: new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending }),
+      tronCyanChannel: new THREE.MeshBasicMaterial({ color: 0x00f0ff }),
+      deskTopDark: new THREE.MeshStandardMaterial({ color: 0x0d131f, roughness: 0.35, metalness: 0.4 }),
+      chairMeshMat: new THREE.MeshStandardMaterial({ color: 0x1a2233, roughness: 0.7 }),
+      suitDark: new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.8 }),
+      shirtWhite: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.6 }),
+      skinPeach: new THREE.MeshStandardMaterial({ color: 0xd4a373, roughness: 0.55 }),
+      hairDark: new THREE.MeshStandardMaterial({ color: 0x171717, roughness: 0.9 }),
+      visorCyan: new THREE.MeshBasicMaterial({ color: 0x38bdf8 }),
+      monitorFrame: new THREE.MeshStandardMaterial({ color: 0x080c14, metalness: 0.85, roughness: 0.2 }),
+    };
 
-      const canvas = document.createElement("canvas");
-      canvas.width = 512;
-      canvas.height = 512;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#070b14";
-      ctx.fillRect(0, 0, 512, 512);
+    // Arrays para animação e interatividade
+    const ALL_AVATAR_RIGS = [];
+    const SELECTABLE_OBJECTS = [];
+    let cryoLaserMesh = null;
 
-      // Micro-grão de ardósia polida
-      ctx.fillStyle = "rgba(255, 255, 255, 0.02)";
-      for (let i = 0; i < 3500; i++) {
-        ctx.fillRect((i * 127) % 512, (i * 181) % 512, 2, 2);
+    // 5. TELÕES MONUMENTAIS CANVAS DINÂMICOS
+    // Telão Floor 1: IMAX Criogênico
+    const imaxCanvas = document.createElement("canvas");
+    imaxCanvas.width = 1024; imaxCanvas.height = 384;
+    const imaxCtx = imaxCanvas.getContext("2d");
+    const imaxTex = new THREE.CanvasTexture(imaxCanvas);
+    if (THREE.SRGBColorSpace) imaxTex.colorSpace = THREE.SRGBColorSpace;
+
+    function renderImaxScreen() {
+      imaxCtx.fillStyle = "#020617";
+      imaxCtx.fillRect(0, 0, 1024, 384);
+      imaxCtx.strokeStyle = "#06b6d4";
+      imaxCtx.lineWidth = 4;
+      imaxCtx.strokeRect(4, 4, 1016, 376);
+
+      imaxCtx.fillStyle = "#06b6d4";
+      imaxCtx.font = "bold 22px 'JetBrains Mono', monospace";
+      imaxCtx.fillText("QUANTUM CORE VAULT · 10mK CRYO-STAGE ACTIVE", 24, 40);
+
+      imaxCtx.fillStyle = "#94a3b8";
+      imaxCtx.font = "14px 'JetBrains Mono', monospace";
+      imaxCtx.fillText("ORDER FLOW IMBALANCE · L2 DEPTH HEATMAP · LEAD-LAG SNIPER", 24, 64);
+
+      imaxCtx.fillStyle = "#10b981";
+      imaxCtx.font = "bold 56px 'JetBrains Mono', monospace";
+      imaxCtx.fillText("+34.2% PnL", 720, 58);
+
+      // Heatmap Grid
+      for (let r = 0; r < 12; r++) {
+        for (let c = 0; c < 28; c++) {
+          const x = 24 + c * 24;
+          const y = 92 + r * 22;
+          const heat = Math.sin(r * 0.8 + c * 0.4 + Date.now() * 0.002) * 0.5 + 0.5;
+          imaxCtx.fillStyle = heat > 0.7 ? "rgba(239, 68, 68, 0.75)" : (heat > 0.4 ? "rgba(16, 185, 129, 0.65)" : "rgba(6, 182, 212, 0.25)");
+          imaxCtx.fillRect(x, y, 20, 18);
+        }
       }
-      ctx.fillStyle = "rgba(56, 189, 248, 0.015)";
-      for (let i = 0; i < 1500; i++) {
-        ctx.fillRect((i * 97) % 512, (i * 223) % 512, 1, 1);
-      }
 
-      // Rejunte chanfrado escuro
-      ctx.strokeStyle = "rgba(30, 41, 59, 0.85)";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(2, 2, 508, 508);
-      ctx.strokeRect(256, 2, 254, 508);
-      ctx.strokeRect(2, 256, 508, 254);
+      imaxCtx.fillStyle = "rgba(15, 23, 42, 0.9)";
+      imaxCtx.fillRect(720, 92, 280, 268);
+      imaxCtx.strokeStyle = "#38bdf8";
+      imaxCtx.strokeRect(720, 92, 280, 268);
 
-      // Micro-chanfro sutil nos ladrilhos
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.15)";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(5, 5, 246, 246);
-      ctx.strokeRect(261, 5, 246, 246);
-      ctx.strokeRect(5, 261, 246, 246);
-      ctx.strokeRect(261, 261, 246, 246);
-
-      const floorTex = new THREE.CanvasTexture(canvas);
-      floorTex.wrapS = THREE.RepeatWrapping;
-      floorTex.wrapT = THREE.RepeatWrapping;
-      floorTex.repeat.set(12, 12);
-      floorTex.colorSpace = THREE.SRGBColorSpace;
-
-      const floorGeo = new THREE.BoxGeometry(32, 0.4, 32);
-      const floorMat = new THREE.MeshStandardMaterial({
-        map: floorTex,
-        roughness: 0.18,
-        metalness: 0.65,
-      });
-      const floor = new THREE.Mesh(floorGeo, floorMat);
-      floor.position.y = -0.2;
-      floor.receiveShadow = true;
-      group.add(floor);
-
-      // Condutos de LED Neon Ciano embutidos no piso escuro de ardósia polida
-      const conduitMat = new THREE.MeshStandardMaterial({
-        color: 0x00f0ff,
-        emissive: 0x00f0ff,
-        emissiveIntensity: 2.8,
-        roughness: 0.2
-      });
-      const conduitGlowMat = new THREE.MeshBasicMaterial({
-        color: 0x00f0ff,
-        transparent: true,
-        opacity: 0.35
-      });
-
-      const conduitCoords = [
-        // Corredores centrais em cruz (Eixos X=0 e Z=0)
-        { x: 0, z: -8.0, w: 0.12, d: 10.0 },
-        { x: 0, z: 8.0, w: 0.12, d: 10.0 },
-        { x: -8.0, z: 0, w: 10.0, d: 0.12 },
-        { x: 8.0, z: 0, w: 10.0, d: 0.12 },
-
-        // Quadrado central ao redor do Chief Risk Officer
-        { x: -1.8, z: 0, w: 0.12, d: 3.6 },
-        { x: 1.8, z: 0, w: 0.12, d: 3.6 },
-        { x: 0, z: -1.8, w: 3.6, d: 0.12 },
-        { x: 0, z: 1.8, w: 3.6, d: 0.12 },
-
-        // Circuitos perimétricos dos 4 Pods (Tron-style Neon Grid)
-        // Pod Alpha (NO)
-        { x: -6.2, z: -9.2, w: 8.0, d: 0.12 },
-        { x: -6.2, z: -2.4, w: 8.0, d: 0.12 },
-        { x: -10.2, z: -5.8, w: 0.12, d: 6.8 },
-        { x: -2.2, z: -5.8, w: 0.12, d: 6.8 },
-
-        // Pod Beta (NE)
-        { x: 6.2, z: -9.2, w: 8.0, d: 0.12 },
-        { x: 6.2, z: -2.4, w: 8.0, d: 0.12 },
-        { x: 2.2, z: -5.8, w: 0.12, d: 6.8 },
-        { x: 10.2, z: -5.8, w: 0.12, d: 6.8 },
-
-        // Pod Gamma (SO)
-        { x: -6.2, z: 2.4, w: 8.0, d: 0.12 },
-        { x: -6.2, z: 9.2, w: 8.0, d: 0.12 },
-        { x: -10.2, z: 5.8, w: 0.12, d: 6.8 },
-        { x: -2.2, z: 5.8, w: 0.12, d: 6.8 },
-
-        // Pod Delta (SE)
-        { x: 6.2, z: 2.4, w: 8.0, d: 0.12 },
-        { x: 6.2, z: 9.2, w: 8.0, d: 0.12 },
-        { x: 2.2, z: 5.8, w: 0.12, d: 6.8 },
-        { x: 10.2, z: 5.8, w: 0.12, d: 6.8 }
+      imaxCtx.fillStyle = "#f8fafc";
+      imaxCtx.font = "bold 16px 'JetBrains Mono', monospace";
+      imaxCtx.fillText("L2 TAPE TICKER", 736, 122);
+      const ticks = [
+        "BTCUSDT 94,820.50 +$420K BID",
+        "ETHUSDT  3,450.10 +$180K BID",
+        "SOLUSDT    198.40 -$95K  ASK",
+        "SUIUSDT      3.42 +$88K  BID",
+        "NEARUSDT     6.78 +$45K  BID",
       ];
-
-      conduitCoords.forEach(c => {
-        const conduit = new THREE.Mesh(new THREE.BoxGeometry(c.w, 0.02, c.d), conduitMat);
-        conduit.position.set(c.x, 0.01, c.z);
-        const glow = new THREE.Mesh(new THREE.BoxGeometry(c.w > 1 ? c.w : c.w + 0.14, 0.005, c.d > 1 ? c.d : c.d + 0.14), conduitGlowMat);
-        glow.position.set(c.x, 0.005, c.z);
-        group.add(conduit, glow);
+      ticks.forEach((tick, idx) => {
+        imaxCtx.fillStyle = tick.includes("BID") ? "#34d399" : "#f87171";
+        imaxCtx.font = "13px 'JetBrains Mono', monospace";
+        imaxCtx.fillText(tick, 736, 156 + idx * 32);
       });
-
-      // BASE ESTRUTURAL DO DIORAMA (CORTE ARQUITETÔNICO EM CONCRETO E VIGAS I-BEAMS)
-      const concreteMat = new THREE.MeshStandardMaterial({
-        color: 0x111622,
-        roughness: 0.88,
-        metalness: 0.15
-      });
-      const foundationSlab = new THREE.Mesh(new THREE.BoxGeometry(32.0, 1.8, 32.0), concreteMat);
-      foundationSlab.position.y = -1.3;
-      foundationSlab.receiveShadow = true;
-      group.add(foundationSlab);
-
-      // Perfis I-Beam de aço estrutural e vigas cruzadas (X-bracing) no corte lateral visível
-      const beamSteelMat = new THREE.MeshStandardMaterial({
-        color: 0x090d16,
-        metalness: 0.92,
-        roughness: 0.25
-      });
-      const beamFlangeMat = new THREE.MeshStandardMaterial({
-        color: 0x151c2c,
-        metalness: 0.88,
-        roughness: 0.30
-      });
-
-      // Borda Sul (z = 16.08) e Borda Leste (x = 16.08) do corte arquitetônico
-      [
-        { axis: 'z', coord: 16.08, len: 32.2, rot: 0 },
-        { axis: 'x', coord: 16.08, len: 32.2, rot: Math.PI / 2 }
-      ].forEach(edge => {
-        const edgeGroup = new THREE.Group();
-        if (edge.axis === 'z') {
-          edgeGroup.position.set(0, 0, edge.coord);
-        } else {
-          edgeGroup.position.set(edge.coord, 0, 0);
-          edgeGroup.rotation.y = edge.rot;
-        }
-
-        const flangeTop = new THREE.Mesh(new THREE.BoxGeometry(edge.len, 0.14, 0.24), beamFlangeMat);
-        flangeTop.position.y = -0.47;
-
-        const flangeBot = new THREE.Mesh(new THREE.BoxGeometry(edge.len, 0.14, 0.24), beamFlangeMat);
-        flangeBot.position.y = -2.13;
-
-        const webMid = new THREE.Mesh(new THREE.BoxGeometry(edge.len, 0.10, 0.18), beamSteelMat);
-        webMid.position.y = -1.30;
-        edgeGroup.add(flangeTop, flangeBot, webMid);
-
-        const colGeo = new THREE.BoxGeometry(0.28, 1.80, 0.26);
-        for (let pos = -16.0; pos <= 16.0; pos += 8.0) {
-          const col = new THREE.Mesh(colGeo, beamSteelMat);
-          col.position.set(pos, -1.30, 0.02);
-          edgeGroup.add(col);
-        }
-
-        const xBeamGeo = new THREE.BoxGeometry(0.12, 2.36, 0.10);
-        for (let bay = -12.0; bay <= 12.0; bay += 8.0) {
-          const braceA = new THREE.Mesh(xBeamGeo, beamSteelMat);
-          braceA.position.set(bay, -1.30, 0.04);
-          braceA.rotation.z = 0.38;
-          const braceB = new THREE.Mesh(xBeamGeo, beamSteelMat);
-          braceB.position.set(bay, -1.30, 0.04);
-          braceB.rotation.z = -0.38;
-          edgeGroup.add(braceA, braceB);
-        }
-
-        const chaseGlow = new THREE.Mesh(
-          new THREE.BoxGeometry(edge.len, 0.03, 0.04),
-          new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.70 })
-        );
-        chaseGlow.position.set(0, -1.30, 0.11);
-        edgeGroup.add(chaseGlow);
-
-        group.add(edgeGroup);
-      });
-
-      // Moldura chanfrada de aço escovado do diorama
-      const rimMat = new THREE.MeshStandardMaterial({ color: 0x0a0f1d, metalness: 0.9, roughness: 0.3 });
-      const rimNorth = new THREE.Mesh(new THREE.BoxGeometry(32.4, 0.6, 0.4), rimMat);
-      rimNorth.position.set(0, -0.1, -16.2);
-      const rimSouth = rimNorth.clone();
-      rimSouth.position.z = 16.2;
-      const rimEast = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.6, 32.4), rimMat);
-      rimEast.position.set(16.2, -0.1, 0);
-      const rimWest = rimEast.clone();
-      rimWest.position.x = -16.2;
-      group.add(rimNorth, rimSouth, rimEast, rimWest);
-
-      // Guarda-corpos perimétricos de vidro temperado nas bordas expostas do diorama
-      const railGlassMat = new THREE.MeshPhysicalMaterial({
-        color: 0x0f2942,
-        transparent: true,
-        opacity: 0.35,
-        roughness: 0.05,
-        metalness: 0.9,
-        clearcoat: 1.0
-      });
-      const railSteelMat = new THREE.MeshStandardMaterial({ color: 0x0a0e17, metalness: 0.9, roughness: 0.2 });
-
-      const railGlassSouth = new THREE.Mesh(new THREE.BoxGeometry(30, 1.1, 0.05), railGlassMat);
-      railGlassSouth.position.set(0, 0.55, 15.8);
-      const railTopSouth = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 30, 10), railSteelMat);
-      railTopSouth.rotation.z = Math.PI / 2;
-      railTopSouth.position.set(0, 1.12, 15.8);
-      group.add(railGlassSouth, railTopSouth);
-
-      const railGlassEast = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.1, 30), railGlassMat);
-      railGlassEast.position.set(15.8, 0.55, 0);
-      const railTopEast = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 30, 10), railSteelMat);
-      railTopEast.rotation.x = Math.PI / 2;
-      railTopEast.position.set(15.8, 1.12, 0);
-      group.add(railGlassEast, railTopEast);
-
-      return group;
+      imaxTex.needsUpdate = true;
     }
-    scene.add(createModularFloor());
 
-    // 5. PAREDES DE VIDRO TEMPERADO, MEZANINO L-SHAPED (3000K) E BIOFILIA
-    function createArchitecture() {
+    // Telão Floor 2: Wall Street Candlesticks
+    const wallStCanvas = document.createElement("canvas");
+    wallStCanvas.width = 1024; wallStCanvas.height = 384;
+    const wallStCtx = wallStCanvas.getContext("2d");
+    const wallStTex = new THREE.CanvasTexture(wallStCanvas);
+    if (THREE.SRGBColorSpace) wallStTex.colorSpace = THREE.SRGBColorSpace;
+
+    function renderWallStScreen() {
+      wallStCtx.fillStyle = "#030712";
+      wallStCtx.fillRect(0, 0, 1024, 384);
+      wallStCtx.strokeStyle = "#38bdf8";
+      wallStCtx.lineWidth = 4;
+      wallStCtx.strokeRect(4, 4, 1016, 376);
+
+      wallStCtx.fillStyle = "#f8fafc";
+      wallStCtx.font = "bold 24px 'JetBrains Mono', monospace";
+      wallStCtx.fillText("BINANCE SPOT & PERPETUAL TRADING DESK", 28, 42);
+
+      wallStCtx.fillStyle = "#10b981";
+      wallStCtx.font = "bold 52px 'JetBrains Mono', monospace";
+      wallStCtx.fillText("+28.4% NET PnL", 660, 56);
+
+      const pairs = ["BTC/USDT", "ETH/USDT", "SOL/USDT", "NEAR/USDT"];
+      pairs.forEach((pair, pIdx) => {
+        const cx = 28 + pIdx * 244;
+        const cy = 96;
+        wallStCtx.fillStyle = "rgba(15, 23, 42, 0.75)";
+        wallStCtx.fillRect(cx, cy, 224, 250);
+        wallStCtx.strokeStyle = "rgba(56, 189, 248, 0.3)";
+        wallStCtx.strokeRect(cx, cy, 224, 250);
+
+        wallStCtx.fillStyle = "#38bdf8";
+        wallStCtx.font = "bold 14px 'JetBrains Mono', monospace";
+        wallStCtx.fillText(pair, cx + 12, cy + 24);
+
+        for (let c = 0; c < 14; c++) {
+          const kx = cx + 16 + c * 14;
+          const seed = (pIdx * 17 + c * 11) % 40;
+          const isUp = (c + pIdx) % 3 !== 0;
+          const open = cy + 160 - seed * 2.2;
+          const close = isUp ? open - 18 : open + 14;
+          wallStCtx.strokeStyle = isUp ? "#10b981" : "#ef4444";
+          wallStCtx.beginPath();
+          wallStCtx.moveTo(kx + 4, Math.min(open, close) - 8);
+          wallStCtx.lineTo(kx + 4, Math.max(open, close) + 8);
+          wallStCtx.stroke();
+          wallStCtx.fillStyle = isUp ? "#10b981" : "#ef4444";
+          wallStCtx.fillRect(kx, Math.min(open, close), 8, Math.abs(close - open) || 4);
+        }
+      });
+      wallStTex.needsUpdate = true;
+    }
+
+    // Telão Floor 3: HFT Penthouse Mega-Wall
+    const penthouseCanvas = document.createElement("canvas");
+    penthouseCanvas.width = 1024; penthouseCanvas.height = 384;
+    const penthouseCtx = penthouseCanvas.getContext("2d");
+    const penthouseTex = new THREE.CanvasTexture(penthouseCanvas);
+    if (THREE.SRGBColorSpace) penthouseTex.colorSpace = THREE.SRGBColorSpace;
+
+    function renderPenthouseScreen() {
+      penthouseCtx.fillStyle = "#020617";
+      penthouseCtx.fillRect(0, 0, 1024, 384);
+      penthouseCtx.strokeStyle = "#10b981";
+      penthouseCtx.lineWidth = 4;
+      penthouseCtx.strokeRect(4, 4, 1016, 376);
+
+      penthouseCtx.fillStyle = "#38bdf8";
+      penthouseCtx.font = "bold 32px 'JetBrains Mono', monospace";
+      penthouseCtx.fillText("HFT SQUAD: ACTIVE", 32, 54);
+
+      penthouseCtx.fillStyle = "#10b981";
+      penthouseCtx.font = "bold 58px 'JetBrains Mono', monospace";
+      penthouseCtx.fillText("▲ +41.8% CUMULATIVE PnL", 32, 130);
+
+      penthouseCtx.fillStyle = "#94a3b8";
+      penthouseCtx.font = "14px 'JetBrains Mono', monospace";
+      penthouseCtx.fillText("EXECUTION ENGINE · LATENCY: 14.2 µs · SHARPE: 3.42 · MAX DD: 1.18%", 32, 168);
+
+      penthouseCtx.strokeStyle = "#10b981";
+      penthouseCtx.lineWidth = 4;
+      penthouseCtx.beginPath();
+      penthouseCtx.moveTo(32, 340);
+      for (let x = 32; x <= 980; x += 30) {
+        const prog = (x - 32) / 948;
+        const y = 340 - prog * 130 - Math.sin(prog * 12) * 16;
+        penthouseCtx.lineTo(x, y);
+      }
+      penthouseCtx.stroke();
+
+      const hubs = [
+        { name: "NY4 EQUINIX", ping: "1.2 ms" },
+        { name: "LD4 SLOUGH", ping: "8.4 ms" },
+        { name: "TY3 TOKYO", ping: "14.1 ms" },
+        { name: "SP1 B3 SAO PAULO", ping: "1.8 ms" },
+      ];
+      hubs.forEach((h, idx) => {
+        const hx = 640 + (idx % 2) * 170;
+        const hy = 210 + Math.floor(idx / 2) * 44;
+        penthouseCtx.fillStyle = "#38bdf8";
+        penthouseCtx.font = "bold 13px 'JetBrains Mono', monospace";
+        penthouseCtx.fillText(h.name, hx, hy);
+        penthouseCtx.fillStyle = "#10b981";
+        penthouseCtx.font = "11px 'JetBrains Mono', monospace";
+        penthouseCtx.fillText(`RTT: ${h.ping} · SYNCED`, hx, hy + 18);
+      });
+      penthouseTex.needsUpdate = true;
+    }
+
+    renderImaxScreen();
+    renderWallStScreen();
+    renderPenthouseScreen();
+
+    // 6. CONSTRUTOR DE AVATAR COM RIG PROCEDURAL ZERO-GC
+    function buildAvatarRig(trader, floorY) {
       const group = new THREE.Group();
+      group.userData.traderId = trader.id;
 
-      const glassMat = new THREE.MeshPhysicalMaterial({
-        color: 0x0f2942,
-        transparent: true,
-        opacity: 0.35,
-        roughness: 0.05,
-        metalness: 0.9,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.05
-      });
-
-      const steelFrameMat = new THREE.MeshStandardMaterial({
-        color: 0x0a0e17,
-        metalness: 0.85,
-        roughness: 0.25
-      });
-
-      // Parede de vidro Norte (fundo)
-      const glassWallNorth = new THREE.Mesh(new THREE.BoxGeometry(30, 8, 0.1), glassMat);
-      glassWallNorth.position.set(0, 4, -15);
-      group.add(glassWallNorth);
-
-      for (let x = -14; x <= 14; x += 3.5) {
-        const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.18, 8, 0.25), steelFrameMat);
-        mullion.position.set(x, 4, -14.95);
-        mullion.castShadow = true;
-        group.add(mullion);
-      }
-
-      // Parede de vidro Oeste (lateral esquerda)
-      const glassWallWest = new THREE.Mesh(new THREE.BoxGeometry(0.1, 8, 30), glassMat);
-      glassWallWest.position.set(-15, 4, 0);
-      group.add(glassWallWest);
-
-      for (let z = -14; z <= 14; z += 3.5) {
-        const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.25, 8, 0.18), steelFrameMat);
-        mullion.position.set(-14.95, 4, z);
-        mullion.castShadow = true;
-        group.add(mullion);
-      }
-
-      // Mezanino Superior em L (Norte + Oeste) com escritórios internos (3000K)
-      const mezFloorNorth = new THREE.Mesh(new THREE.BoxGeometry(30, 0.3, 4.5), steelFrameMat);
-      mezFloorNorth.position.set(0, 6.0, -12.8);
-      const mezFloorWest = new THREE.Mesh(new THREE.BoxGeometry(4.5, 0.3, 26), steelFrameMat);
-      mezFloorWest.position.set(-12.8, 6.0, 2);
-      group.add(mezFloorNorth, mezFloorWest);
-
-      // Guarda-corpo de vidro do Mezanino
-      const mezRailNorth = new THREE.Mesh(new THREE.BoxGeometry(26, 1.1, 0.05), glassMat);
-      mezRailNorth.position.set(2, 6.65, -10.5);
-      const mezRailTopNorth = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 26, 8), steelFrameMat);
-      mezRailTopNorth.rotation.z = Math.PI / 2;
-      mezRailTopNorth.position.set(2, 7.22, -10.5);
-
-      const mezRailWest = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.1, 24), glassMat);
-      mezRailWest.position.set(-10.5, 6.65, 3);
-      const mezRailTopWest = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 24, 8), steelFrameMat);
-      mezRailTopWest.rotation.x = Math.PI / 2;
-      mezRailTopWest.position.set(-10.5, 7.22, 3);
-      group.add(mezRailNorth, mezRailTopNorth, mezRailWest, mezRailTopWest);
-
-      // Escritórios internos do mezanino com iluminação quente (3000K)
-      const officeGlowMat = new THREE.MeshStandardMaterial({
-        color: 0x1f1710,
-        emissive: 0xffb74d,
-        emissiveIntensity: 0.95,
-        roughness: 0.5
-      });
-      const mezOfficeNorth = new THREE.Mesh(new THREE.BoxGeometry(28, 3.2, 3.2), officeGlowMat);
-      mezOfficeNorth.position.set(0, 7.8, -13.6);
-      const mezOfficeWest = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.2, 24), officeGlowMat);
-      mezOfficeWest.position.set(-13.6, 7.8, 2);
-      group.add(mezOfficeNorth, mezOfficeWest);
-
-      // Painéis decorativos de ripas de madeira acústica no fundo dos escritórios (Luxo Executivo)
-      const woodSlatMat = new THREE.MeshStandardMaterial({ color: 0x3e2723, roughness: 0.8 });
-      for (let x = -13; x <= 13; x += 1.2) {
-        const slat = new THREE.Mesh(new THREE.BoxGeometry(0.08, 3.0, 0.05), woodSlatMat);
-        slat.position.set(x, 7.8, -15.1);
-        group.add(slat);
-      }
-
-      // Iluminação de preenchimento âmbar 3000K nos escritórios do mezanino
-      const mezLight1 = new THREE.PointLight(0xffb74d, 1.8, 30);
-      mezLight1.position.set(0, 8.2, -13.0);
-      const mezLight2 = new THREE.PointLight(0xffb74d, 1.5, 30);
-      mezLight2.position.set(-13.0, 8.2, 2.0);
-      group.add(mezLight1, mezLight2);
-
-      // Vasos biofílicos executivos em cerâmica fosca com folhagens arquiteturais (Monstera / Ficus)
-      const potGeo = new THREE.CylinderGeometry(0.42, 0.35, 0.85, 14);
-      const potMat = new THREE.MeshStandardMaterial({ color: 0x181e2b, roughness: 0.6, metalness: 0.2 });
-      const soilGeo = new THREE.CylinderGeometry(0.40, 0.40, 0.08, 14);
-      const soilMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.9 });
-
-      const leafGeo = new THREE.PlaneGeometry(0.55, 0.72);
-      leafGeo.rotateX(-Math.PI / 4);
-      const leafMat = new THREE.MeshStandardMaterial({
-        color: 0x14532d,
-        roughness: 0.55,
-        metalness: 0.05,
+      // Base Halo de Telemetria sob a cadeira
+      const haloGeo = new THREE.RingGeometry(0.55, 0.65, 32);
+      const haloMat = new THREE.MeshBasicMaterial({
+        color: trader.isRobot ? 0xa855f7 : (trader.id > 100 ? 0x06b6d4 : 0x00f0ff),
         side: THREE.DoubleSide
       });
+      const halo = new THREE.Mesh(haloGeo, haloMat);
+      halo.rotation.x = -Math.PI / 2;
+      halo.position.y = 0.02;
+      group.add(halo);
 
-      const plantPositions = [
-        { x: -13.5, z: -13.5 },
-        { x: 13.5, z: -13.5 },
-        { x: -13.5, z: 13.5 },
-        { x: 13.5, z: 13.5 },
-        { x: 8.5, z: -4.5 },
-        { x: -8.5, z: 4.5 }
-      ];
+      // Cadeira Executiva
+      const chairBase = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.45, 12), MAT.darkTitanium);
+      chairBase.position.y = 0.225;
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.08, 0.65), MAT.chairMeshMat);
+      seat.position.y = 0.48;
+      const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.70, 0.06), MAT.chairMeshMat);
+      backrest.position.set(0, 0.82, 0.28);
+      backrest.rotation.x = 0.08;
+      group.add(chairBase, seat, backrest);
 
-      plantPositions.forEach(p => {
-        const pot = new THREE.Mesh(potGeo, potMat);
-        pot.position.set(p.x, 0.42, p.z);
-        pot.castShadow = true;
-        const soil = new THREE.Mesh(soilGeo, soilMat);
-        soil.position.set(p.x, 0.82, p.z);
-        group.add(pot, soil);
+      // Corpo Humano ou Robô
+      const chest = new THREE.Mesh(
+        new THREE.BoxGeometry(0.48, 0.52, 0.28),
+        trader.isRobot ? MAT.mirrorChrome : MAT.suitDark
+      );
+      chest.position.y = 0.74;
+      group.add(chest);
 
-        for (let i = 0; i < 6; i++) {
-          const leaf = new THREE.Mesh(leafGeo, leafMat);
-          const angle = (i * Math.PI) / 3;
-          leaf.position.set(
-            p.x + Math.cos(angle) * 0.18,
-            0.92 + (i % 2) * 0.12,
-            p.z + Math.sin(angle) * 0.18
-          );
-          leaf.rotation.y = angle;
-          leaf.rotation.z = (Math.random() - 0.5) * 0.2;
-          leaf.castShadow = true;
-          group.add(leaf);
-        }
+      const head = new THREE.Group();
+      head.position.set(0, 1.18, 0);
+
+      const skull = new THREE.Mesh(
+        new THREE.BoxGeometry(0.28, 0.32, 0.28),
+        trader.isRobot ? MAT.mirrorChrome : MAT.skinPeach
+      );
+      head.add(skull);
+
+      let visor = null;
+      if (trader.isRobot) {
+        visor = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.08, 0.04), MAT.visorCyan);
+        visor.position.set(0, 0.04, -0.145);
+        head.add(visor);
+      } else {
+        const hair = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.12, 0.30), MAT.hairDark);
+        hair.position.y = 0.14;
+        head.add(hair);
+      }
+      group.add(head);
+
+      // Braços e Mãos para Digitação
+      const armL = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.06, 0.05, 0.42, 8),
+        trader.isRobot ? MAT.mirrorChrome : MAT.suitDark
+      );
+      armL.position.set(-0.28, 0.68, -0.15);
+      armL.rotation.x = Math.PI / 3;
+
+      const armR = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.06, 0.05, 0.42, 8),
+        trader.isRobot ? MAT.mirrorChrome : MAT.suitDark
+      );
+      armR.position.set(0.28, 0.68, -0.15);
+      armR.rotation.x = Math.PI / 3;
+
+      group.add(armL, armR);
+
+      return {
+        id: trader.id,
+        trader: trader,
+        group: group,
+        chest: chest,
+        head: head,
+        armL: armL,
+        armR: armR,
+        halo: halo,
+        visor: visor,
+        isRobot: trader.isRobot,
+        floorY: floorY,
+        speedMultiplier: trader.speed || 1.0,
+        gazePhase: Math.random() * Math.PI * 2,
+        isWinning: true
+      };
+    }
+
+    // 7. CONSTRUTOR DE MESA DE TRADING COM 3 MONITORES
+    function buildDeskTripleMonitors(trader, floorMatScreen) {
+      const group = new THREE.Group();
+      group.userData.traderId = trader.id;
+
+      // Tampo da mesa
+      const table = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.08, 1.1), MAT.deskTopDark);
+      table.position.set(0, 0.74, 0);
+      table.castShadow = true;
+      group.add(table);
+
+      // Pernas de aço
+      [-1.1, 1.1].forEach(lx => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.74, 0.9), MAT.brushedSteel);
+        leg.position.set(lx, 0.37, 0);
+        group.add(leg);
       });
+
+      // Teclado e Mouse
+      const kb = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.02, 0.18), MAT.darkTitanium);
+      kb.position.set(0, 0.79, 0.22);
+      const mouse = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.02, 0.12), MAT.darkTitanium);
+      mouse.position.set(0.38, 0.79, 0.22);
+      group.add(kb, mouse);
+
+      // Suporte dos Monitores
+      const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.55, 8), MAT.brushedSteel);
+      stand.position.set(0, 1.05, -0.28);
+      group.add(stand);
+
+      // 3 Monitores Curvados
+      // Centro
+      const monCenter = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.58, 0.04), MAT.monitorFrame);
+      monCenter.position.set(0, 1.25, -0.25);
+      const scrCenter = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.54), floorMatScreen);
+      scrCenter.position.set(0, 0, 0.022);
+      monCenter.add(scrCenter);
+      group.add(monCenter);
+
+      // Esquerda (25° curvado para o trader)
+      const monLeft = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.58, 0.04), MAT.monitorFrame);
+      monLeft.position.set(-0.92, 1.25, -0.15);
+      monLeft.rotation.y = 0.42;
+      const scrLeft = new THREE.Mesh(new THREE.PlaneGeometry(0.71, 0.54), floorMatScreen);
+      scrLeft.position.set(0, 0, 0.022);
+      monLeft.add(scrLeft);
+      group.add(monLeft);
+
+      // Direita (-25° curvado para o trader)
+      const monRight = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.58, 0.04), MAT.monitorFrame);
+      monRight.position.set(0.92, 1.25, -0.15);
+      monRight.rotation.y = -0.42;
+      const scrRight = new THREE.Mesh(new THREE.PlaneGeometry(0.71, 0.54), floorMatScreen);
+      scrRight.position.set(0, 0, 0.022);
+      monRight.add(scrRight);
+      group.add(monRight);
+
+      // LED bias light ciano sob os monitores
+      const biasLight = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.02, 0.04), MAT.tronCyanChannel);
+      biasLight.position.set(0, 0.88, -0.2);
+      group.add(biasLight);
 
       return group;
     }
-    scene.add(createArchitecture());
 
-    // 6. MASTER DYNAMIC PROCEDURAL TEXTURES LIGADAS AOS DADOS REAIS DA BINANCE
-    const candleCanvas = document.createElement("canvas");
-    candleCanvas.width = 512;
-    candleCanvas.height = 256;
-    const candleCtx = candleCanvas.getContext("2d");
-    const masterCandleTex = new THREE.CanvasTexture(candleCanvas);
-    masterCandleTex.colorSpace = THREE.SRGBColorSpace;
-
-    const l2Canvas = document.createElement("canvas");
-    l2Canvas.width = 256;
-    l2Canvas.height = 256;
-    const l2Ctx = l2Canvas.getContext("2d");
-    const masterL2Tex = new THREE.CanvasTexture(l2Canvas);
-    masterL2Tex.colorSpace = THREE.SRGBColorSpace;
-
-    const telemetryCanvas = document.createElement("canvas");
-    telemetryCanvas.width = 256;
-    telemetryCanvas.height = 256;
-    const telemetryCtx = telemetryCanvas.getContext("2d");
-    const masterTelemetryTex = new THREE.CanvasTexture(telemetryCanvas);
-    masterTelemetryTex.colorSpace = THREE.SRGBColorSpace;
-
-    let realLiveBtcPrice = 69250.0;
-    let realPeriodChangePct = 3.1;
-    let realCandlesArray = [];
-    let realOrderbookData = { bids: [], asks: [] };
-    let realMicrostructureState = {
-      regime: "RANGE_SCALPING",
-      microPrice: 69250.72,
-      vpin: 0.64,
-      spreadBps: 0.02,
-      frames: 120375
-    };
-
-    function drawRealCandlesOnCanvas() {
-      candleCtx.fillStyle = "#020617";
-      candleCtx.fillRect(0, 0, 512, 256);
-
-      candleCtx.strokeStyle = "rgba(255, 255, 255, 0.05)";
-      candleCtx.lineWidth = 1;
-      for (let y = 30; y < 256; y += 40) {
-        candleCtx.beginPath();
-        candleCtx.moveTo(0, y);
-        candleCtx.lineTo(512, y);
-        candleCtx.stroke();
-      }
-      for (let x = 40; x < 512; x += 50) {
-        candleCtx.beginPath();
-        candleCtx.moveTo(x, 0);
-        candleCtx.lineTo(x, 256);
-        candleCtx.stroke();
-      }
-
-      candleCtx.font = "bold 13px 'JetBrains Mono', monospace";
-      candleCtx.fillStyle = "#38bdf8";
-      candleCtx.fillText(`BTC/USDT 15m · $${realLiveBtcPrice.toLocaleString('en-US', { minimumFractionDigits: 2 })}`, 12, 22);
-      candleCtx.font = "10px 'JetBrains Mono', monospace";
-      candleCtx.fillStyle = realPeriodChangePct >= 0 ? "#00e676" : "#ff1744";
-      candleCtx.fillText(`${realPeriodChangePct >= 0 ? '+' : ''}${realPeriodChangePct.toFixed(2)}% 24h`, 430, 22);
-
-      const count = 28;
-      const slotW = 512 / count;
-      let minP = Infinity, maxP = -Infinity;
-
-      if (realCandlesArray.length >= 10) {
-        const slice = realCandlesArray.slice(-count);
-        slice.forEach(c => {
-          if (c.l < minP) minP = c.l;
-          if (c.h > maxP) maxP = c.h;
-        });
-      } else {
-        minP = realLiveBtcPrice * 0.985;
-        maxP = realLiveBtcPrice * 1.015;
-      }
-      const range = Math.max(1, maxP - minP);
-
-      for (let i = 0; i < count; i++) {
-        let open, close, high, low;
-        if (realCandlesArray.length >= count) {
-          const c = realCandlesArray[realCandlesArray.length - count + i];
-          open = c.o; close = c.c; high = c.h; low = c.l;
-        } else {
-          const walk = Math.sin(i * 0.45) * 120 + (i * 12);
-          open = realLiveBtcPrice - 100 + walk;
-          close = open + ((i % 2 === 0 ? 1 : -1) * (15 + (i * 3)));
-          high = Math.max(open, close) + 25;
-          low = Math.min(open, close) - 25;
-        }
-
-        const isGreen = close >= open;
-        const color = isGreen ? "#00e676" : "#ff1744";
-        const x = i * slotW + slotW * 0.15;
-        const barW = Math.max(3, slotW * 0.7);
-
-        const yHigh = 220 - ((high - minP) / range) * 175;
-        const yLow = 220 - ((low - minP) / range) * 175;
-        const yOpen = 220 - ((open - minP) / range) * 175;
-        const yClose = 220 - ((close - minP) / range) * 175;
-
-        candleCtx.strokeStyle = color;
-        candleCtx.lineWidth = 1.4;
-        candleCtx.beginPath();
-        candleCtx.moveTo(x + barW / 2, yHigh);
-        candleCtx.lineTo(x + barW / 2, yLow);
-        candleCtx.stroke();
-
-        candleCtx.fillStyle = color;
-        const topY = Math.min(yOpen, yClose);
-        const h = Math.max(2, Math.abs(yClose - yOpen));
-        candleCtx.fillRect(x, topY, barW, h);
-      }
-
-      // Linha média móvel EMA (Ciano Neon)
-      candleCtx.strokeStyle = "rgba(0, 240, 255, 0.75)";
-      candleCtx.lineWidth = 1.8;
-      candleCtx.beginPath();
-      for (let i = 0; i < count; i++) {
-        const x = i * slotW + slotW / 2;
-        const y = 140 + Math.sin(i * 0.35) * 35;
-        if (i === 0) candleCtx.moveTo(x, y);
-        else candleCtx.lineTo(x, y);
-      }
-      candleCtx.stroke();
-
-      masterCandleTex.needsUpdate = true;
-    }
-
-    function drawRealL2OnCanvas() {
-      l2Ctx.fillStyle = "#020617";
-      l2Ctx.fillRect(0, 0, 256, 256);
-
-      l2Ctx.font = "bold 11px 'JetBrains Mono', monospace";
-      l2Ctx.fillStyle = "#38bdf8";
-      l2Ctx.fillText("BINANCE L2 ORDERBOOK", 10, 18);
-      l2Ctx.font = "9px 'JetBrains Mono', monospace";
-      l2Ctx.fillStyle = "#64748b";
-      l2Ctx.fillText("SIZE        PRICE", 10, 34);
-      l2Ctx.fillText("PRICE       SIZE", 140, 34);
-
-      // Asks (Venda em Vermelho)
-      const asks = realOrderbookData.asks.length >= 7 ? realOrderbookData.asks.slice(0, 7) : [
-        [realLiveBtcPrice + 12.5, 1.85],
-        [realLiveBtcPrice + 10.0, 3.20],
-        [realLiveBtcPrice + 7.5, 0.95],
-        [realLiveBtcPrice + 5.0, 4.10],
-        [realLiveBtcPrice + 3.0, 2.45],
-        [realLiveBtcPrice + 1.5, 5.80],
-        [realLiveBtcPrice + 0.5, 8.12]
-      ];
-
-      asks.forEach((item, idx) => {
-        const y = 50 + idx * 14;
-        const price = typeof item[0] === 'number' ? item[0] : parseFloat(item[0]);
-        const size = typeof item[1] === 'number' ? item[1] : parseFloat(item[1]);
-        const barW = Math.min(90, size * 10);
-        l2Ctx.fillStyle = "rgba(255, 23, 68, 0.18)";
-        l2Ctx.fillRect(256 - barW - 10, y - 10, barW, 12);
-        l2Ctx.font = "10px 'JetBrains Mono', monospace";
-        l2Ctx.fillStyle = "#ff5252";
-        l2Ctx.fillText(price.toFixed(1), 140, y);
-        l2Ctx.fillStyle = "#94a3b8";
-        l2Ctx.fillText(size.toFixed(2), 205, y);
-      });
-
-      // Spread divider
-      l2Ctx.fillStyle = "rgba(255, 255, 255, 0.1)";
-      l2Ctx.fillRect(10, 152, 236, 1);
-      l2Ctx.font = "bold 9px 'JetBrains Mono', monospace";
-      l2Ctx.fillStyle = "#38bdf8";
-      l2Ctx.fillText(`SPREAD: 0.02 bps (HFT OPTIMAL)`, 50, 162);
-
-      // Bids (Compra em Verde)
-      const bids = realOrderbookData.bids.length >= 7 ? realOrderbookData.bids.slice(0, 7) : [
-        [realLiveBtcPrice - 0.5, 9.40],
-        [realLiveBtcPrice - 2.0, 4.30],
-        [realLiveBtcPrice - 4.5, 6.15],
-        [realLiveBtcPrice - 7.0, 2.80],
-        [realLiveBtcPrice - 9.5, 5.50],
-        [realLiveBtcPrice - 12.0, 1.20],
-        [realLiveBtcPrice - 15.0, 8.70]
-      ];
-
-      bids.forEach((item, idx) => {
-        const y = 176 + idx * 11;
-        const price = typeof item[0] === 'number' ? item[0] : parseFloat(item[0]);
-        const size = typeof item[1] === 'number' ? item[1] : parseFloat(item[1]);
-        const barW = Math.min(80, size * 8);
-        l2Ctx.fillStyle = "rgba(0, 230, 118, 0.18)";
-        l2Ctx.fillRect(10, y - 9, barW, 10);
-        l2Ctx.font = "9px 'JetBrains Mono', monospace";
-        l2Ctx.fillStyle = "#94a3b8";
-        l2Ctx.fillText(size.toFixed(2), 10, y);
-        l2Ctx.fillStyle = "#00e676";
-        l2Ctx.fillText(price.toFixed(1), 60, y);
-      });
-
-      masterL2Tex.needsUpdate = true;
-    }
-
-    function drawRealTelemetryOnCanvas() {
-      telemetryCtx.fillStyle = "#020617";
-      telemetryCtx.fillRect(0, 0, 256, 256);
-
-      telemetryCtx.font = "bold 11px 'JetBrains Mono', monospace";
-      telemetryCtx.fillStyle = "#00f0ff";
-      telemetryCtx.fillText("QUANT CORE · HFT TELEMETRY", 10, 18);
-
-      telemetryCtx.font = "9px 'JetBrains Mono', monospace";
-      telemetryCtx.fillStyle = "#94a3b8";
-      telemetryCtx.fillText(`REGIME: ${realMicrostructureState.regime}`, 10, 42);
-      telemetryCtx.fillText(`VPIN TOXICITY: ${realMicrostructureState.vpin}`, 10, 60);
-      telemetryCtx.fillText(`MICRO-PRICE: $${realMicrostructureState.microPrice.toFixed(2)}`, 10, 78);
-      telemetryCtx.fillText(`QUEUE IMB: +0.42 (BIDS)`, 10, 96);
-      telemetryCtx.fillText(`FRAMES: ${realMicrostructureState.frames}`, 10, 114);
-      telemetryCtx.fillText(`KILL-SWITCH: ARMED (TRUE)`, 10, 132);
-
-      // Gauge Circular de Proteção de Risco
-      telemetryCtx.strokeStyle = "rgba(255, 255, 255, 0.1)";
-      telemetryCtx.lineWidth = 6;
-      telemetryCtx.beginPath();
-      telemetryCtx.arc(128, 195, 40, Math.PI * 0.8, Math.PI * 2.2);
-      telemetryCtx.stroke();
-
-      telemetryCtx.strokeStyle = "#00f0ff";
-      telemetryCtx.lineWidth = 6;
-      telemetryCtx.beginPath();
-      telemetryCtx.arc(128, 195, 40, Math.PI * 0.8, Math.PI * 1.8);
-      telemetryCtx.stroke();
-
-      telemetryCtx.font = "bold 11px 'JetBrains Mono', monospace";
-      telemetryCtx.fillStyle = "#00f0ff";
-      telemetryCtx.fillText("PROTECTION: 100% OK", 65, 198);
-
-      masterTelemetryTex.needsUpdate = true;
-    }
-
-    drawRealCandlesOnCanvas();
-    drawRealL2OnCanvas();
-    drawRealTelemetryOnCanvas();
-
-    // 7. POOLING E CACHE DE GEOMETRIAS E MATERIAIS COMPARTILHADOS (60 FPS / Zero GC)
-    const GEO_CACHE = {
-      deskTop: new THREE.BoxGeometry(2.6, 0.08, 1.4),
-      deskLeg: new THREE.BoxGeometry(0.08, 0.74, 1.2),
-      modesty: new THREE.BoxGeometry(2.4, 0.5, 0.04),
-      deskPad: new THREE.BoxGeometry(1.2, 0.01, 0.5),
-      kb: new THREE.BoxGeometry(0.7, 0.02, 0.22),
-      mouse: new THREE.BoxGeometry(0.08, 0.03, 0.12),
-      stand: new THREE.CylinderGeometry(0.025, 0.025, 0.85, 6),
-      monitorCenter: new THREE.BoxGeometry(1.22, 0.65, 0.04),
-      displayCenter: new THREE.PlaneGeometry(1.18, 0.61),
-      monitorSide: new THREE.BoxGeometry(0.86, 0.62, 0.04),
-      displaySide: new THREE.PlaneGeometry(0.82, 0.58),
-      monitorBiasGlow: new THREE.BoxGeometry(2.7, 0.012, 0.02),
-      cableGrommet: new THREE.CylinderGeometry(0.04, 0.04, 0.1, 8),
-
-      // Cadeira Executiva Ergonômica Herman Miller Aeron
-      chairHub: new THREE.CylinderGeometry(0.07, 0.07, 0.06, 10),
-      chairSpoke: new THREE.BoxGeometry(0.32, 0.035, 0.035),
-      chairCaster: new THREE.SphereGeometry(0.035, 6, 6),
-      chairPiston: new THREE.CylinderGeometry(0.032, 0.032, 0.32, 8),
-      chairTiltMech: new THREE.BoxGeometry(0.24, 0.08, 0.24),
-      chairSeatFrame: new THREE.BoxGeometry(0.54, 0.04, 0.52),
-      chairSeatMesh: new THREE.BoxGeometry(0.48, 0.025, 0.46),
-      chairBackFrame: new THREE.BoxGeometry(0.48, 0.64, 0.035),
-      chairBackMesh: new THREE.BoxGeometry(0.42, 0.58, 0.02),
-      chairLumbarPad: new THREE.BoxGeometry(0.32, 0.12, 0.035),
-      chairSpineRib: new THREE.CylinderGeometry(0.025, 0.025, 0.54, 6),
-      chairArmPost: new THREE.CylinderGeometry(0.02, 0.02, 0.24, 6),
-      chairArmPad: new THREE.BoxGeometry(0.09, 0.03, 0.25),
-
-      // Anatomia Humana Executiva (Alfaiataria Masculina e Feminina)
-      maleJacketChest: new THREE.BoxGeometry(0.44, 0.56, 0.30),
-      femaleJacketChest: new THREE.BoxGeometry(0.38, 0.52, 0.26),
-      humanWaistBelt: new THREE.BoxGeometry(0.42, 0.06, 0.28),
-      beltBuckle: new THREE.BoxGeometry(0.07, 0.05, 0.01),
-      shirtCollar: new THREE.CylinderGeometry(0.12, 0.13, 0.08, 8),
-      shirtV: new THREE.BoxGeometry(0.12, 0.22, 0.02),
-      tieKnot: new THREE.BoxGeometry(0.045, 0.045, 0.03),
-      tieBlade: new THREE.BoxGeometry(0.06, 0.26, 0.02),
-      sleeveUpper: new THREE.CylinderGeometry(0.07, 0.06, 0.28, 8),
-      sleeveFore: new THREE.CylinderGeometry(0.06, 0.05, 0.26, 8),
-      shirtCuff: new THREE.CylinderGeometry(0.058, 0.058, 0.04, 8),
-      humanHand: new THREE.BoxGeometry(0.06, 0.03, 0.11),
-      trouserThigh: new THREE.CylinderGeometry(0.095, 0.08, 0.44, 8),
-      trouserCalf: new THREE.CylinderGeometry(0.08, 0.07, 0.42, 8),
-      shoeSole: new THREE.BoxGeometry(0.10, 0.025, 0.26),
-      shoeHeel: new THREE.BoxGeometry(0.09, 0.03, 0.08),
-      shoeUpper: new THREE.BoxGeometry(0.095, 0.06, 0.22),
-      humanNeck: new THREE.CylinderGeometry(0.06, 0.065, 0.12, 8),
-      humanHead: new THREE.SphereGeometry(0.115, 12, 12),
-      humanHair: new THREE.SphereGeometry(0.122, 10, 10),
-      hairPompadour: new THREE.BoxGeometry(0.15, 0.08, 0.16),
-      hairBob: new THREE.SphereGeometry(0.13, 10, 10),
-      hairBobVolume: new THREE.CylinderGeometry(0.13, 0.15, 0.18, 8),
-      hairPonytail: new THREE.CylinderGeometry(0.03, 0.04, 0.22, 6),
-      standingJacket: new THREE.BoxGeometry(0.44, 0.68, 0.28),
-      standingTrouserLeg: new THREE.CylinderGeometry(0.095, 0.075, 0.74, 8),
-      tabletArm: new THREE.CylinderGeometry(0.065, 0.055, 0.42, 8),
-      tablet: new THREE.BoxGeometry(0.30, 0.015, 0.22),
-      headBand: new THREE.TorusGeometry(0.13, 0.008, 4, 10, Math.PI),
-      earPad: new THREE.CylinderGeometry(0.038, 0.038, 0.02, 8),
-      mic: new THREE.CylinderGeometry(0.005, 0.005, 0.13, 4),
-
-      // Diamante Plumbob 3D Facetado Cristalino (Sem o Cone Lampshade!)
-      plumbob: (() => {
-        const g = new THREE.OctahedronGeometry(0.24, 0);
-        g.scale(1.0, 1.85, 1.0);
-        return g;
-      })(),
-      plumbobRing: (() => {
-        const g = new THREE.TorusGeometry(0.36, 0.008, 4, 16);
-        g.rotateX(Math.PI / 2);
-        return g;
-      })()
-    };
-
-    const MAT_CACHE = {
-      deskTop: new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.35, metalness: 0.2 }),
-      deskLeg: new THREE.MeshStandardMaterial({ color: 0x09090b, metalness: 0.9, roughness: 0.4 }),
-      deskPad: new THREE.MeshStandardMaterial({ color: 0x030712, roughness: 0.9 }),
-      kb: new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x00f0ff, emissiveIntensity: 0.35 }),
-      mouse: new THREE.MeshStandardMaterial({ color: 0x1e293b }),
-      monitorCase: new THREE.MeshStandardMaterial({ color: 0x09090b, metalness: 0.85, roughness: 0.25 }),
-      biasGlowMat: new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.65 }),
-      underGlowMat: new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.30 }),
-      chrome: new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.95, roughness: 0.12 }),
-      chair: new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.75, metalness: 0.2 }),
-      shoe: new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.25, metalness: 0.4 }),
-      shirt: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 }),
-      headset: new THREE.MeshStandardMaterial({ color: 0x27272a, metalness: 0.7, roughness: 0.3 }),
-      tablet: new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 1.8, roughness: 0.2 }),
-      displayCenter: new THREE.MeshBasicMaterial({ map: masterCandleTex }),
-      displayL2: new THREE.MeshBasicMaterial({ map: masterL2Tex }),
-      displayTelemetry: new THREE.MeshBasicMaterial({ map: masterTelemetryTex })
-    };
-
-    // 8. MESAS DE TRADING MULTI-MONITOR PANORÂMICAS CURVADAS
-    const selectableObjects = [];
-    const tradersObjects = [];
-    const plumbobsArray = [];
-    const humanKinematics = [];
-
-    function buildWorkstationDesk(trader) {
-      const deskGroup = new THREE.Group();
-      deskGroup.userData.traderId = trader.id;
-
-      const top = new THREE.Mesh(GEO_CACHE.deskTop, MAT_CACHE.deskTop);
-      top.position.y = 0.74;
-      top.castShadow = true;
-      top.receiveShadow = true;
-      deskGroup.add(top);
-
-      [-1.2, 1.2].forEach(lx => {
-        const leg = new THREE.Mesh(GEO_CACHE.deskLeg, MAT_CACHE.deskLeg);
-        leg.position.set(lx, 0.37, 0);
-        leg.castShadow = true;
-        deskGroup.add(leg);
-      });
-
-      const modesty = new THREE.Mesh(GEO_CACHE.modesty, MAT_CACHE.deskLeg);
-      modesty.position.set(0, 0.45, -0.6);
-      const underGlow = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.01, 0.1), MAT_CACHE.underGlowMat);
-      underGlow.position.set(0, 0.08, -0.5);
-      deskGroup.add(modesty, underGlow);
-
-      const pad = new THREE.Mesh(GEO_CACHE.deskPad, MAT_CACHE.deskPad);
-      pad.position.set(0, 0.785, 0.1);
-      const kb = new THREE.Mesh(GEO_CACHE.kb, MAT_CACHE.kb);
-      kb.position.set(-0.1, 0.8, 0.1);
-      const mouse = new THREE.Mesh(GEO_CACHE.mouse, MAT_CACHE.mouse);
-      mouse.position.set(0.38, 0.8, 0.1);
-      deskGroup.add(pad, kb, mouse);
-
-      const stand = new THREE.Mesh(GEO_CACHE.stand, MAT_CACHE.deskLeg);
-      stand.position.set(0, 1.15, -0.4);
-      const grommet = new THREE.Mesh(GEO_CACHE.cableGrommet, MAT_CACHE.deskLeg);
-      grommet.position.set(0, 0.74, -0.4);
-      deskGroup.add(stand, grommet);
-
-      // 1. Monitor Central: Candlesticks Reais de 15m da Binance Spot
-      const centerMonitor = new THREE.Mesh(GEO_CACHE.monitorCenter, MAT_CACHE.monitorCase);
-      centerMonitor.position.set(0, 1.25, -0.32);
-      centerMonitor.rotation.x = -0.06;
-      const centerDisplay = new THREE.Mesh(GEO_CACHE.displayCenter, MAT_CACHE.displayCenter);
-      centerDisplay.position.set(0, 0, 0.022);
-      centerMonitor.add(centerDisplay);
-      centerMonitor.castShadow = true;
-      deskGroup.add(centerMonitor);
-
-      // 2. Monitor Esquerdo: Livro L2 Real curvado para o trader (26°)
-      const sideMonitorL = new THREE.Mesh(GEO_CACHE.monitorSide, MAT_CACHE.monitorCase);
-      sideMonitorL.position.set(-0.96, 1.25, -0.16);
-      sideMonitorL.rotation.y = 0.45;
-      const displayL = new THREE.Mesh(GEO_CACHE.displaySide, MAT_CACHE.displayL2);
-      displayL.position.set(0, 0, 0.022);
-      sideMonitorL.add(displayL);
-      deskGroup.add(sideMonitorL);
-
-      // 3. Monitor Direito: Telemetria Quant e Kill Switch curvado para o trader (-26°)
-      const sideMonitorR = new THREE.Mesh(GEO_CACHE.monitorSide, MAT_CACHE.monitorCase);
-      sideMonitorR.position.set(0.96, 1.25, -0.16);
-      sideMonitorR.rotation.y = -0.45;
-      const displayR = new THREE.Mesh(GEO_CACHE.displaySide, MAT_CACHE.displayTelemetry);
-      displayR.position.set(0, 0, 0.022);
-      sideMonitorR.add(displayR);
-      deskGroup.add(sideMonitorR);
-
-      // Fita de LED Cyan Bias Light sob os 3 monitores
-      const biasGlow = new THREE.Mesh(GEO_CACHE.monitorBiasGlow, MAT_CACHE.biasGlowMat);
-      biasGlow.position.set(0, 0.92, -0.22);
-      deskGroup.add(biasGlow);
-
-      // Cadeira Executiva Ergonômica Herman Miller Aeron
-      const chairGroup = new THREE.Group();
-      chairGroup.position.set(0, 0, 0.72);
-
-      const starHub = new THREE.Mesh(GEO_CACHE.chairHub, MAT_CACHE.chrome);
-      starHub.position.y = 0.08;
-      chairGroup.add(starHub);
-
-      for (let i = 0; i < 5; i++) {
-        const angle = (i * Math.PI * 2) / 5;
-        const spoke = new THREE.Mesh(GEO_CACHE.chairSpoke, MAT_CACHE.chrome);
-        spoke.position.set(Math.cos(angle) * 0.16, 0.08, Math.sin(angle) * 0.16);
-        spoke.rotation.y = -angle;
-        chairGroup.add(spoke);
-
-        const caster = new THREE.Mesh(GEO_CACHE.chairCaster, MAT_CACHE.deskLeg);
-        caster.position.set(Math.cos(angle) * 0.32, 0.035, Math.sin(angle) * 0.32);
-        chairGroup.add(caster);
-      }
-
-      const piston = new THREE.Mesh(GEO_CACHE.chairPiston, MAT_CACHE.chrome);
-      piston.position.y = 0.24;
-      const tiltMech = new THREE.Mesh(GEO_CACHE.chairTiltMech, MAT_CACHE.deskLeg);
-      tiltMech.position.set(0, 0.42, 0);
-      chairGroup.add(piston, tiltMech);
-
-      const seatFrame = new THREE.Mesh(GEO_CACHE.chairSeatFrame, MAT_CACHE.deskLeg);
-      seatFrame.position.set(0, 0.47, -0.02);
-      const seatMesh = new THREE.Mesh(GEO_CACHE.chairSeatMesh, MAT_CACHE.chair);
-      seatMesh.position.set(0, 0.485, -0.02);
-      chairGroup.add(seatFrame, seatMesh);
-
-      const backGroup = new THREE.Group();
-      backGroup.position.set(0, 0.50, 0.22);
-      backGroup.rotation.x = 0.12;
-
-      const backFrame = new THREE.Mesh(GEO_CACHE.chairBackFrame, MAT_CACHE.deskLeg);
-      backFrame.position.set(0, 0.40, 0);
-      const backMesh = new THREE.Mesh(GEO_CACHE.chairBackMesh, MAT_CACHE.chair);
-      backMesh.position.set(0, 0.40, 0.01);
-      const lumbarPad = new THREE.Mesh(GEO_CACHE.chairLumbarPad, MAT_CACHE.deskLeg);
-      lumbarPad.position.set(0, 0.26, 0.035);
-      const spineRib = new THREE.Mesh(GEO_CACHE.chairSpineRib, MAT_CACHE.deskLeg);
-      spineRib.position.set(0, 0.40, 0.038);
-
-      backGroup.add(backFrame, backMesh, lumbarPad, spineRib);
-      chairGroup.add(backGroup);
-
-      [-0.29, 0.29].forEach(ax => {
-        const post = new THREE.Mesh(GEO_CACHE.chairArmPost, MAT_CACHE.chrome);
-        post.position.set(ax, 0.58, 0.02);
-        const pad = new THREE.Mesh(GEO_CACHE.chairArmPad, MAT_CACHE.deskLeg);
-        pad.position.set(ax, 0.69, -0.04);
-        chairGroup.add(post, pad);
-      });
-
-      deskGroup.add(chairGroup);
-      return deskGroup;
-    }
-
-    // 9. AVATAR HUMANO PROCEDURAL (TERNOS ITALIANOS SOB MEDIDA)
-    function buildHumanTrader(trader, idx) {
-      const humanGroup = new THREE.Group();
-      humanGroup.userData.traderId = trader.id;
-
-      const suitMat = new THREE.MeshStandardMaterial({
-        color: trader.suitColor,
-        roughness: 0.52,
-        metalness: 0.15
-      });
-      const tieMat = new THREE.MeshStandardMaterial({
-        color: trader.tieColor,
-        roughness: 0.25,
-        metalness: 0.35
-      });
-      const skinMat = new THREE.MeshStandardMaterial({
-        color: trader.skinColor,
-        roughness: 0.68
-      });
-      const hairMat = new THREE.MeshStandardMaterial({
-        color: trader.hairColor,
-        roughness: 0.82
-      });
-
-      let torsoGroupRef = null;
-      let headGroupRef = null;
-      let armLRef = null;
-      let armRRef = null;
-
-      const isFemale = trader.gender === "female";
-
-      if (trader.isStanding) {
-        // SUPERVISOR EXECUTIVO GERAL (Chief Risk Officer Sovereign em Pé)
-        const legL = new THREE.Mesh(GEO_CACHE.standingTrouserLeg, suitMat);
-        legL.position.set(-0.14, 0.38, 0);
-        const legR = new THREE.Mesh(GEO_CACHE.standingTrouserLeg, suitMat);
-        legR.position.set(0.14, 0.38, 0);
-        humanGroup.add(legL, legR);
-
-        [-0.14, 0.14].forEach(sx => {
-          const sole = new THREE.Mesh(GEO_CACHE.shoeSole, MAT_CACHE.shoe);
-          sole.position.set(sx, 0.015, -0.04);
-          const heel = new THREE.Mesh(GEO_CACHE.shoeHeel, MAT_CACHE.shoe);
-          heel.position.set(sx, 0.025, 0.03);
-          const upper = new THREE.Mesh(GEO_CACHE.shoeUpper, MAT_CACHE.shoe);
-          upper.position.set(sx, 0.045, -0.05);
-          humanGroup.add(sole, heel, upper);
-        });
-
-        const torso = new THREE.Mesh(GEO_CACHE.standingJacket, suitMat);
-        torso.position.set(0, 1.12, 0);
-        humanGroup.add(torso);
-        torsoGroupRef = torso;
-
-        const collar = new THREE.Mesh(GEO_CACHE.shirtCollar, MAT_CACHE.shirt);
-        collar.position.set(0, 1.34, -0.03);
-        const shirtV = new THREE.Mesh(GEO_CACHE.shirtV, MAT_CACHE.shirt);
-        shirtV.position.set(0, 1.22, -0.10);
-        const tieK = new THREE.Mesh(GEO_CACHE.tieKnot, tieMat);
-        tieK.position.set(0, 1.30, -0.115);
-        const tieB = new THREE.Mesh(GEO_CACHE.tieBlade, tieMat);
-        tieB.position.set(0, 1.17, -0.118);
-        humanGroup.add(collar, shirtV, tieK, tieB);
-
-        const tabletArmL = new THREE.Mesh(GEO_CACHE.tabletArm, suitMat);
-        tabletArmL.position.set(-0.24, 1.05, -0.14);
-        tabletArmL.rotation.x = -Math.PI / 3;
-        const tabletArmR = new THREE.Mesh(GEO_CACHE.tabletArm, suitMat);
-        tabletArmR.position.set(0.24, 1.05, -0.14);
-        tabletArmR.rotation.x = -Math.PI / 3;
-        humanGroup.add(tabletArmL, tabletArmR);
-
-        const tablet = new THREE.Mesh(GEO_CACHE.tablet, MAT_CACHE.tablet);
-        tablet.position.set(0, 1.0, -0.28);
-        tablet.rotation.x = -Math.PI / 4;
-        humanGroup.add(tablet);
-
-        const headGroup = new THREE.Group();
-        headGroup.position.set(0, 1.52, 0);
-        const head = new THREE.Mesh(GEO_CACHE.humanHead, skinMat);
-        head.scale.set(0.92, 1.12, 1.05);
-        const hair = new THREE.Mesh(GEO_CACHE.humanHair, hairMat);
-        hair.scale.set(0.96, 0.75, 1.06);
-        hair.position.set(0, 0.05, 0.02);
-        headGroup.add(head, hair);
-        humanGroup.add(headGroup);
-        headGroupRef = headGroup;
-
-      } else {
-        // TRADERS SENTADOS NAS 16 ESTAÇÕES
-        const thighL = new THREE.Mesh(GEO_CACHE.trouserThigh, suitMat);
-        thighL.position.set(-0.11, 0.50, -0.18);
-        thighL.rotation.x = -Math.PI / 2;
-        const thighR = new THREE.Mesh(GEO_CACHE.trouserThigh, suitMat);
-        thighR.position.set(0.11, 0.50, -0.18);
-        thighR.rotation.x = -Math.PI / 2;
-
-        const calfL = new THREE.Mesh(GEO_CACHE.trouserCalf, suitMat);
-        calfL.position.set(-0.11, 0.22, -0.37);
-        const calfR = new THREE.Mesh(GEO_CACHE.trouserCalf, suitMat);
-        calfR.position.set(0.11, 0.22, -0.37);
-        humanGroup.add(thighL, thighR, calfL, calfR);
-
-        [-0.11, 0.11].forEach(sx => {
-          const sole = new THREE.Mesh(GEO_CACHE.shoeSole, MAT_CACHE.shoe);
-          sole.position.set(sx, 0.015, -0.40);
-          const heel = new THREE.Mesh(GEO_CACHE.shoeHeel, MAT_CACHE.shoe);
-          heel.position.set(sx, 0.025, -0.32);
-          const upper = new THREE.Mesh(GEO_CACHE.shoeUpper, MAT_CACHE.shoe);
-          upper.position.set(sx, 0.045, -0.41);
-          humanGroup.add(sole, heel, upper);
-        });
-
-        const torsoGroup = new THREE.Group();
-        torsoGroup.position.set(0, 0.60, 0);
-        humanGroup.add(torsoGroup);
-        torsoGroupRef = torsoGroup;
-
-        const chestGeo = isFemale ? GEO_CACHE.femaleJacketChest : GEO_CACHE.maleJacketChest;
-        const jacket = new THREE.Mesh(chestGeo, suitMat);
-        jacket.position.set(0, 0.22, 0);
-        torsoGroup.add(jacket);
-
-        const belt = new THREE.Mesh(GEO_CACHE.humanWaistBelt, MAT_CACHE.deskLeg);
-        belt.position.set(0, 0.04, 0);
-        const buckle = new THREE.Mesh(GEO_CACHE.beltBuckle, MAT_CACHE.chrome);
-        buckle.position.set(0, 0.04, -0.198);
-        torsoGroup.add(belt, buckle);
-
-        const collar = new THREE.Mesh(GEO_CACHE.shirtCollar, MAT_CACHE.shirt);
-        collar.position.set(0, 0.38, -0.04);
-        const shirtV = new THREE.Mesh(GEO_CACHE.shirtV, MAT_CACHE.shirt);
-        shirtV.position.set(0, 0.26, -0.10);
-        torsoGroup.add(collar, shirtV);
-
-        const tieK = new THREE.Mesh(GEO_CACHE.tieKnot, tieMat);
-        tieK.position.set(0, 0.34, -0.115);
-        const tieB = new THREE.Mesh(GEO_CACHE.tieBlade, tieMat);
-        tieB.position.set(0, 0.21, -0.118);
-        torsoGroup.add(tieK, tieB);
-
-        const armL = new THREE.Group();
-        armL.position.set(isFemale ? -0.21 : -0.24, 0.32, 0);
-        torsoGroup.add(armL);
-        armLRef = armL;
-
-        const upperArmL = new THREE.Mesh(GEO_CACHE.sleeveUpper, suitMat);
-        upperArmL.position.set(0, -0.10, -0.03);
-        upperArmL.rotation.x = -0.32;
-
-        const forearmL = new THREE.Mesh(GEO_CACHE.sleeveFore, suitMat);
-        forearmL.position.set(0, -0.18, -0.16);
-        forearmL.rotation.x = -Math.PI / 2.3;
-
-        const cuffL = new THREE.Mesh(GEO_CACHE.shirtCuff, MAT_CACHE.shirt);
-        cuffL.position.set(0, -0.21, -0.25);
-        cuffL.rotation.x = -Math.PI / 2.3;
-
-        const handL = new THREE.Mesh(GEO_CACHE.humanHand, skinMat);
-        handL.position.set(0, -0.22, -0.32);
-        armL.add(upperArmL, forearmL, cuffL, handL);
-
-        const armR = new THREE.Group();
-        armR.position.set(isFemale ? 0.21 : 0.24, 0.32, 0);
-        torsoGroup.add(armR);
-        armRRef = armR;
-
-        const upperArmR = new THREE.Mesh(GEO_CACHE.sleeveUpper, suitMat);
-        upperArmR.position.set(0, -0.10, -0.03);
-        upperArmR.rotation.x = -0.32;
-
-        const forearmR = new THREE.Mesh(GEO_CACHE.sleeveFore, suitMat);
-        forearmR.position.set(0, -0.18, -0.16);
-        forearmR.rotation.x = -Math.PI / 2.3;
-
-        const cuffR = new THREE.Mesh(GEO_CACHE.shirtCuff, MAT_CACHE.shirt);
-        cuffR.position.set(0, -0.21, -0.25);
-        cuffR.rotation.x = -Math.PI / 2.3;
-
-        const handR = new THREE.Mesh(GEO_CACHE.humanHand, skinMat);
-        handR.position.set(0, -0.22, -0.32);
-        armR.add(upperArmR, forearmR, cuffR, handR);
-
-        const neck = new THREE.Mesh(GEO_CACHE.humanNeck, skinMat);
-        neck.position.set(0, 0.44, -0.02);
-        torsoGroup.add(neck);
-
-        const headGroup = new THREE.Group();
-        headGroup.position.set(0, 0.58, -0.03);
-        torsoGroup.add(headGroup);
-        headGroupRef = headGroup;
-
-        const cranium = new THREE.Mesh(GEO_CACHE.humanHead, skinMat);
-        cranium.scale.set(0.92, 1.12, 1.05);
-        headGroup.add(cranium);
-
-        if (isFemale) {
-          if (trader.hairStyle === "bob") {
-            const bobBase = new THREE.Mesh(GEO_CACHE.hairBob, hairMat);
-            bobBase.scale.set(0.98, 0.85, 1.08);
-            bobBase.position.set(0, 0.04, 0.02);
-            const bobSides = new THREE.Mesh(GEO_CACHE.hairBobVolume, hairMat);
-            bobSides.position.set(0, -0.02, 0.02);
-            headGroup.add(bobBase, bobSides);
-          } else {
-            const ponyBase = new THREE.Mesh(GEO_CACHE.hairBob, hairMat);
-            ponyBase.scale.set(0.98, 0.80, 1.06);
-            ponyBase.position.set(0, 0.04, 0.02);
-            const ponytail = new THREE.Mesh(GEO_CACHE.hairPonytail, hairMat);
-            ponytail.position.set(0, 0.02, 0.14);
-            ponytail.rotation.x = 0.45;
-            headGroup.add(ponyBase, ponytail);
-          }
-        } else {
-          if (trader.hairStyle === "pompadour") {
-            const pompHair = new THREE.Mesh(GEO_CACHE.humanHair, hairMat);
-            pompHair.scale.set(0.96, 0.78, 1.06);
-            pompHair.position.set(0, 0.04, 0.02);
-            const pompCrest = new THREE.Mesh(GEO_CACHE.hairPompadour, hairMat);
-            pompCrest.position.set(0, 0.12, -0.02);
-            headGroup.add(pompHair, pompCrest);
-          } else {
-            const hair = new THREE.Mesh(GEO_CACHE.humanHair, hairMat);
-            hair.scale.set(0.96, 0.75, 1.06);
-            hair.position.set(0, 0.04, 0.02);
-            headGroup.add(hair);
-          }
-        }
-
-        const headBand = new THREE.Mesh(GEO_CACHE.headBand, MAT_CACHE.headset);
-        headBand.position.set(0, 0.04, 0);
-        const earPadL = new THREE.Mesh(GEO_CACHE.earPad, MAT_CACHE.headset);
-        earPadL.rotation.z = Math.PI / 2;
-        earPadL.position.set(-0.125, 0.005, 0);
-        const earPadR = new THREE.Mesh(GEO_CACHE.earPad, MAT_CACHE.headset);
-        earPadR.rotation.z = Math.PI / 2;
-        earPadR.position.set(0.125, 0.005, 0);
-        const mic = new THREE.Mesh(GEO_CACHE.mic, MAT_CACHE.headset);
-        mic.rotation.z = Math.PI / 3;
-        mic.rotation.y = Math.PI / 4;
-        mic.position.set(-0.11, -0.04, -0.06);
-        headGroup.add(headBand, earPadL, earPadR, mic);
-      }
-
-      // DIAMANTE PLUMBOB 3D FACETADO (Cristalino com Halo Emissivo - SEM CONE LAMPSHADE!)
-      const plumbobMat = new THREE.MeshStandardMaterial({
-        color: trader.plumbobColor,
-        emissive: trader.plumbobColor,
-        emissiveIntensity: 3.2,
-        roughness: 0.08,
-        metalness: 0.85,
-        flatShading: true
-      });
-      const plumbob = new THREE.Mesh(GEO_CACHE.plumbob, plumbobMat);
-      const baseY = trader.isStanding ? 2.32 : 1.95;
-      plumbob.position.set(0, baseY, 0);
-      plumbob.userData.baseY = baseY;
-      plumbob.userData.traderId = trader.id;
-      humanGroup.add(plumbob);
-      plumbobsArray.push(plumbob);
-
-      // Ponto de luz localizado sutil sob o plumbob iluminando ombros e mesa
-      const plumbobLight = new THREE.PointLight(trader.plumbobColor, 0.45, 2.5);
-      plumbobLight.position.set(0, baseY - 0.2, 0);
-      humanGroup.add(plumbobLight);
-
-      // Anel holográfico orbital sutil
-      const ringMat = new THREE.MeshBasicMaterial({
-        color: trader.plumbobColor,
-        transparent: true,
-        opacity: 0.40
-      });
-      const ring = new THREE.Mesh(GEO_CACHE.plumbobRing, ringMat);
-      ring.position.set(0, baseY, 0);
-      ring.userData.baseY = baseY;
-      humanGroup.add(ring);
-
-      humanKinematics.push({
-        torsoGroup: torsoGroupRef,
-        baseTorsoY: trader.isStanding ? 1.12 : 0.60,
-        headGroup: headGroupRef,
-        armL: armLRef,
-        armR: armRRef,
-        isStanding: !!trader.isStanding,
-        idx: idx
-      });
-
-      return humanGroup;
-    }
-
-    // SPAWNING DOS 4 PODS DE TRADING (16 MESAS) + ESTAÇÃO DO CRO SOVEREIGN
-    TRADERS_ROSTER.forEach((trader, idx) => {
-      const station = new THREE.Group();
-      station.position.set(trader.pos.col, 0, trader.pos.row);
-      station.rotation.y = trader.facing;
-
-      if (!trader.isStanding) {
-        const desk = buildWorkstationDesk(trader);
-        station.add(desk);
-      }
-
-      const human = buildHumanTrader(trader, idx);
-      if (!trader.isStanding) {
-        human.position.set(0, 0, 0.72);
-      }
-      station.add(human);
-
-      station.userData.traderId = trader.id;
-      scene.add(station);
-      tradersObjects.push(station);
-      selectableObjects.push(station);
+    // =========================================================================
+    // 8. CONSTRUÇÃO DO PISO 1: QUANTUM CORE VAULT (0.0m)
+    // =========================================================================
+    const floor1Group = new THREE.Group();
+    floor1Group.position.y = 0.0;
+
+    // Piso de obsidiana polida com anéis de luz
+    const f1Floor = new THREE.Mesh(new THREE.BoxGeometry(36, 0.4, 24), MAT.obsidianFloor);
+    f1Floor.position.y = -0.2;
+    floor1Group.add(f1Floor);
+
+    // Anéis concêntricos luminescentes ciano no piso ao redor do criostato
+    [4.5, 6.8, 9.2].forEach(r => {
+      const ring = new THREE.Mesh(new THREE.RingGeometry(r - 0.04, r + 0.04, 64), MAT.tronCyanChannel);
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = 0.01;
+      floor1Group.add(ring);
     });
 
-    // 10. SÍNTESE DE ÁUDIO NATIVA (WEB AUDIO API — AMBIÊNCIA HFT & CLIQUES)
+    // Criostato Quântico Monumental Central (Modelo 2)
+    const cryoBase = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.4, 0.8, 32), MAT.darkTitanium);
+    cryoBase.position.y = 0.4;
+    const cryoGlass = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.7, 8.8, 32, 1, true), MAT.borosilicateGlass);
+    cryoGlass.position.y = 5.2;
+
+    // Chandelier de ouro e cobre interno
+    const chandelierGroup = new THREE.Group();
+    [1.8, 3.6, 5.4, 7.2].forEach((fy, idx) => {
+      const fradius = [2.3, 1.9, 1.5, 1.1][idx];
+      const flange = new THREE.Mesh(new THREE.CylinderGeometry(fradius, fradius, 0.08, 24), MAT.cryoGold);
+      flange.position.y = fy;
+      chandelierGroup.add(flange);
+    });
+
+    // Laser ciano central com additive blending pulsante
+    const laserCore = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 8.4, 16), MAT.laserCyanBeam);
+    laserCore.position.y = 5.2;
+    cryoLaserMesh = laserCore;
+    chandelierGroup.add(laserCore);
+
+    // Luz pontual azul criogênica no núcleo
+    const cryoPointLight = new THREE.PointLight(0x00f0ff, 2.5, 18);
+    cryoPointLight.position.set(0, 5.0, 0);
+    floor1Group.add(cryoBase, cryoGlass, chandelierGroup, cryoPointLight);
+
+    // Telão Curvo IMAX Floor 1
+    const imaxMat = new THREE.MeshBasicMaterial({ map: imaxTex });
+    const imaxScreen = new THREE.Mesh(new THREE.CylinderGeometry(20, 20, 7.2, 32, 1, true, -0.65, 1.3), imaxMat);
+    imaxScreen.position.set(0, 6.8, -11.4);
+    floor1Group.add(imaxScreen);
+
+    // 12 Mesas Radiais circling the Cryostat at radius 7.5m
+    ROSTER_FLOOR_1.forEach((trader, i) => {
+      const angle = (i * Math.PI * 2) / 12;
+      const radius = 7.5;
+      const dx = Math.sin(angle) * radius;
+      const dz = Math.cos(angle) * radius;
+
+      const stationGroup = new THREE.Group();
+      stationGroup.position.set(dx, 0, dz);
+      stationGroup.rotation.y = angle + Math.PI;
+
+      const desk = buildDeskTripleMonitors(trader, imaxMat);
+      stationGroup.add(desk);
+
+      const rig = buildAvatarRig(trader, 0.0);
+      rig.group.position.set(0, 0, 0.65);
+      stationGroup.add(rig.group);
+      ALL_AVATAR_RIGS.push(rig);
+
+      stationGroup.userData.traderId = trader.id;
+      stationGroup.userData.floor = 1;
+      stationGroup.userData.deskPos = new THREE.Vector3(dx, 0, dz);
+      floor1Group.add(stationGroup);
+      SELECTABLE_OBJECTS.push(stationGroup);
+    });
+
+    scene.add(floor1Group);
+
+    // =========================================================================
+    // 9. CONSTRUÇÃO DO PISO 2: CYBER-WALL STREET CORPORATE FLOOR (16.0m)
+    // =========================================================================
+    const floor2Group = new THREE.Group();
+    floor2Group.position.y = 16.0;
+
+    // Laje estrutural de ardósia com canais Tron
+    const f2Floor = new THREE.Mesh(new THREE.BoxGeometry(36, 0.6, 24), MAT.slateTileFloor);
+    f2Floor.position.y = -0.3;
+    floor2Group.add(f2Floor);
+
+    // Canais Tron de Neon Ciano em malha no piso
+    for (let x = -14; x <= 14; x += 7) {
+      const gridLine = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.02, 22), MAT.tronCyanChannel);
+      gridLine.position.set(x, 0.01, 0);
+      floor2Group.add(gridLine);
+    }
+    for (let z = -9; z <= 9; z += 6) {
+      const gridLine = new THREE.Mesh(new THREE.BoxGeometry(30, 0.02, 0.12), MAT.tronCyanChannel);
+      gridLine.position.set(0, 0.01, z);
+      floor2Group.add(gridLine);
+    }
+
+    // Mezanino Lateral 3000K com guarda-corpo de vidro
+    const mezFloor = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.35, 22), MAT.brushedSteel);
+    mezFloor.position.set(-13.2, 4.8, 0);
+    const mezLight = new THREE.PointLight(0xffdf9e, 2.2, 16);
+    mezLight.position.set(-13.2, 6.2, 0);
+    floor2Group.add(mezFloor, mezLight);
+
+    // Telão Curvo Wall Street Floor 2
+    const wallStMat = new THREE.MeshBasicMaterial({ map: wallStTex });
+    const wallStScreen = new THREE.Mesh(new THREE.CylinderGeometry(22, 22, 7.0, 32, 1, true, -0.55, 1.1), wallStMat);
+    wallStScreen.position.set(0, 6.5, -11.4);
+    floor2Group.add(wallStScreen);
+
+    // 16 Mesas em 4 Pods 2x2
+    const POD_CENTERS = [
+      { x: -5.5, z: -5.0 },
+      { x: 5.5, z: -5.0 },
+      { x: -5.5, z: 5.0 },
+      { x: 5.5, z: 5.0 }
+    ];
+
+    ROSTER_FLOOR_2.forEach((trader, i) => {
+      const podIdx = Math.floor(i / 4);
+      const subIdx = i % 4;
+      const pod = POD_CENTERS[podIdx];
+      const ox = (subIdx % 2 === 0 ? -1.35 : 1.35);
+      const oz = (subIdx < 2 ? -1.2 : 1.2);
+
+      const dx = pod.x + ox;
+      const dz = pod.z + oz;
+
+      const stationGroup = new THREE.Group();
+      stationGroup.position.set(dx, 0, dz);
+      stationGroup.rotation.y = subIdx < 2 ? 0 : Math.PI;
+
+      const desk = buildDeskTripleMonitors(trader, wallStMat);
+      stationGroup.add(desk);
+
+      const rig = buildAvatarRig(trader, 16.0);
+      rig.group.position.set(0, 0, 0.65);
+      stationGroup.add(rig.group);
+      ALL_AVATAR_RIGS.push(rig);
+
+      stationGroup.userData.traderId = trader.id;
+      stationGroup.userData.floor = 2;
+      stationGroup.userData.deskPos = new THREE.Vector3(dx, 16.0, dz);
+      floor2Group.add(stationGroup);
+      SELECTABLE_OBJECTS.push(stationGroup);
+    });
+
+    scene.add(floor2Group);
+
+    // =========================================================================
+    // 10. CONSTRUÇÃO DO PISO 3: LUXURY PENTHOUSE FLOOR (32.0m)
+    // =========================================================================
+    const floor3Group = new THREE.Group();
+    floor3Group.position.y = 32.0;
+
+    // Piso nobre de madeira nogueira americana
+    const f3Floor = new THREE.Mesh(new THREE.BoxGeometry(36, 0.6, 24), MAT.walnutWood);
+    f3Floor.position.y = -0.3;
+    floor3Group.add(f3Floor);
+
+    // Pilares arquiteturais de concreto brutalista
+    [[-14, -9], [14, -9], [-14, 9], [14, 9]].forEach(([cx, cz]) => {
+      const col = new THREE.Mesh(new THREE.BoxGeometry(1.2, 10.0, 1.2), MAT.concreteColumn);
+      col.position.set(cx, 5.0, cz);
+      floor3Group.add(col);
+    });
+
+    // Parede de Vidro Panorâmica Floor-to-Ceiling com vista para o Skyline Noturno
+    const skylineGlass = new THREE.Mesh(new THREE.BoxGeometry(34, 9.8, 0.1), MAT.borosilicateGlass);
+    skylineGlass.position.set(0, 5.2, -11.8);
+    floor3Group.add(skylineGlass);
+
+    // Arranha-céus distantes 3D no horizonte (Skyline Noturno Cyberpunk)
+    const skylineGroup = new THREE.Group();
+    for (let k = 0; k < 18; k++) {
+      const bh = 14 + (k % 5) * 6;
+      const bgeo = new THREE.BoxGeometry(3.5, bh, 3.5);
+      const bmat = new THREE.MeshStandardMaterial({
+        color: 0x070c18,
+        roughness: 0.2,
+        metalness: 0.8
+      });
+      const bmesh = new THREE.Mesh(bgeo, bmat);
+      bmesh.position.set(-28 + k * 3.4, bh / 2 - 4, -28 - (k % 3) * 6);
+      skylineGroup.add(bmesh);
+    }
+    floor3Group.add(skylineGroup);
+
+    // Telão Mega-Wall LED Penthouse Floor 3
+    const penthouseMat = new THREE.MeshBasicMaterial({ map: penthouseTex });
+    const penthouseScreen = new THREE.Mesh(new THREE.PlaneGeometry(20, 6.2), penthouseMat);
+    penthouseScreen.position.set(0, 5.8, -10.8);
+    floor3Group.add(penthouseScreen);
+
+    // 6 Mesas Executivas com Robôs Humanóides Articulados
+    ROSTER_FLOOR_3.forEach((robot, i) => {
+      const rx = -10.0 + i * 4.0;
+      const rz = (i % 2 === 0 ? -2.5 : 2.5);
+
+      const stationGroup = new THREE.Group();
+      stationGroup.position.set(rx, 0, rz);
+
+      const desk = buildDeskTripleMonitors(robot, penthouseMat);
+      stationGroup.add(desk);
+
+      const rig = buildAvatarRig(robot, 32.0);
+      rig.group.position.set(0, 0, 0.65);
+      stationGroup.add(rig.group);
+      ALL_AVATAR_RIGS.push(rig);
+
+      stationGroup.userData.traderId = robot.id;
+      stationGroup.userData.floor = 3;
+      stationGroup.userData.deskPos = new THREE.Vector3(rx, 32.0, rz);
+      floor3Group.add(stationGroup);
+      SELECTABLE_OBJECTS.push(stationGroup);
+    });
+
+    scene.add(floor3Group);
+
+    // =========================================================================
+    // 11. ELEVADOR PANORÂMICO VERTICAL UNIFICADO (Eixo 0m -> 46m)
+    // =========================================================================
+    const elevatorShaft = new THREE.Group();
+    const ELEVATOR_X = 15.6;
+    const ELEVATOR_Z = 0.0;
+
+    // Poço de vidro estrutural externo (46m de altura total)
+    const shaftGlass = new THREE.Mesh(new THREE.BoxGeometry(3.2, 46.0, 3.2), MAT.elevatorGlass);
+    shaftGlass.position.set(ELEVATOR_X, 23.0, ELEVATOR_Z);
+    elevatorShaft.add(shaftGlass);
+
+    // 4 Trilhos Verticais de Aço
+    [[-1.4, -1.4], [1.4, -1.4], [-1.4, 1.4], [1.4, 1.4]].forEach(([rx, rz]) => {
+      const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 46.0, 8), MAT.brushedSteel);
+      rail.position.set(ELEVATOR_X + rx, 23.0, ELEVATOR_Z + rz);
+      elevatorShaft.add(rail);
+    });
+
+    // Cabine Móvel do Elevador
+    const elevatorCab = new THREE.Group();
+    const cabGlass = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.2, 2.6), MAT.borosilicateGlass);
+    const cabFloorPlate = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.14, 2.7), MAT.darkTitanium);
+    cabFloorPlate.position.y = -1.6;
+    const cabRoofPlate = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.14, 2.7), MAT.darkTitanium);
+    cabRoofPlate.position.y = 1.6;
+    const cabRimLight = new THREE.Mesh(new THREE.BoxGeometry(2.75, 0.05, 2.75), MAT.tronCyanChannel);
+    cabRimLight.position.y = 1.65;
+    const cabSpot = new THREE.PointLight(0x38bdf8, 2.5, 6.0);
+    cabSpot.position.set(0, 1.3, 0);
+
+    elevatorCab.add(cabGlass, cabFloorPlate, cabRoofPlate, cabRimLight, cabSpot);
+    elevatorCab.position.set(ELEVATOR_X, 17.6, ELEVATOR_Z);
+    elevatorShaft.add(elevatorCab);
+    scene.add(elevatorShaft);
+
+    // Controlador de Movimento do Elevador
+    const ELEVATOR_FLOOR_Y = [1.6, 17.6, 33.6];
+    let elevatorCurrentY = 17.6;
+    let elevatorTargetY = 17.6;
+    let elevatorIsMoving = false;
+
+    function moveElevatorToFloor(fNumber) {
+      if (fNumber < 1 || fNumber > 3) return;
+      elevatorTargetY = ELEVATOR_FLOOR_Y[fNumber - 1];
+      elevatorIsMoving = true;
+    }
+
+    // =========================================================================
+    // 12. MOTOR NATIVO DE ÁUDIO ESPACIAL (WEB AUDIO API — ZERO EXTERNAL FILES)
+    // =========================================================================
     let audioCtx = null;
     let isAudioActive = false;
-    let ambientHumGain = null;
+    let cryoDroneGain = null;
+    let cryoFilterNode = null;
 
     function initWebAudio() {
       if (audioCtx) return;
@@ -3206,155 +1587,197 @@
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AudioContext();
 
-        const osc = audioCtx.createOscillator();
-        const biquad = audioCtx.createBiquadFilter();
-        ambientHumGain = audioCtx.createGain();
+        // Nó Mestre
+        const masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
 
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(58, audioCtx.currentTime);
+        // 1. Zumbido Criogênico Sub-Kelvin (Andar 1: 55Hz + 58.2Hz batimento binaural)
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const subOsc = audioCtx.createOscillator();
+        cryoFilterNode = audioCtx.createBiquadFilter();
+        cryoDroneGain = audioCtx.createGain();
 
-        biquad.type = "lowpass";
-        biquad.frequency.setValueAtTime(140, audioCtx.currentTime);
+        osc1.type = "sine"; osc1.frequency.setValueAtTime(55.0, audioCtx.currentTime);
+        osc2.type = "sine"; osc2.frequency.setValueAtTime(58.2, audioCtx.currentTime);
+        subOsc.type = "triangle"; subOsc.frequency.setValueAtTime(27.5, audioCtx.currentTime);
 
-        ambientHumGain.gain.setValueAtTime(0.015, audioCtx.currentTime);
+        cryoFilterNode.type = "lowpass";
+        cryoFilterNode.frequency.setValueAtTime(140, audioCtx.currentTime);
+        cryoDroneGain.gain.setValueAtTime(0.0, audioCtx.currentTime);
 
-        osc.connect(biquad);
-        biquad.connect(ambientHumGain);
-        ambientHumGain.connect(audioCtx.destination);
-        osc.start();
+        osc1.connect(cryoFilterNode);
+        osc2.connect(cryoFilterNode);
+        subOsc.connect(cryoFilterNode);
+        cryoFilterNode.connect(cryoDroneGain);
+        cryoDroneGain.connect(masterGain);
 
-        // Camada de ruído rosa suave simulando fluxo de ar de datacenter
-        const bufferSize = audioCtx.sampleRate * 2;
-        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const output = noiseBuffer.getChannelData(0);
-        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-        for (let i = 0; i < bufferSize; i++) {
-          const white = Math.random() * 2 - 1;
-          b0 = 0.99886 * b0 + white * 0.0555179;
-          b1 = 0.99332 * b1 + white * 0.0750759;
-          b2 = 0.96900 * b2 + white * 0.1538520;
-          b3 = 0.86650 * b3 + white * 0.3104856;
-          b4 = 0.55000 * b4 + white * 0.5329522;
-          b5 = -0.7616 * b5 - white * 0.0168980;
-          output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.003;
-          b6 = white * 0.115926;
-        }
-        const whiteNoise = audioCtx.createBufferSource();
-        whiteNoise.buffer = noiseBuffer;
-        whiteNoise.loop = true;
-        const noiseFilter = audioCtx.createBiquadFilter();
-        noiseFilter.type = "bandpass";
-        noiseFilter.frequency.setValueAtTime(320, audioCtx.currentTime);
-        whiteNoise.connect(noiseFilter);
-        noiseFilter.connect(ambientHumGain);
-        whiteNoise.start();
-
-      } catch (err) {
-        console.warn("Web Audio indisponível:", err);
+        osc1.start(); osc2.start(); subOsc.start();
+      } catch (e) {
+        console.warn("Web Audio API:", e);
       }
     }
 
-    function playExecutionBeep(isPositive = true) {
+    function playTradeWinChime() {
       if (!audioCtx || !isAudioActive) return;
       try {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = "sine";
+        const freqs = [523.25, 659.25, 783.99, 1046.50];
+        const f = freqs[Math.floor(Math.random() * freqs.length)];
         const now = audioCtx.currentTime;
 
-        if (isPositive) {
-          osc.frequency.setValueAtTime(784, now);
-          osc.frequency.exponentialRampToValueAtTime(1046, now + 0.12);
-        } else {
-          osc.frequency.setValueAtTime(520, now);
-          osc.frequency.exponentialRampToValueAtTime(390, now + 0.14);
-        }
-
+        osc.frequency.setValueAtTime(f, now);
         gain.gain.setValueAtTime(0.04, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
 
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
-        osc.stop(now + 0.16);
+        osc.stop(now + 0.36);
       } catch (e) {}
     }
 
     function toggleAudioAmbience() {
       const btn = document.getElementById("btn-audio-toggle");
       if (!audioCtx) initWebAudio();
-
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
 
       isAudioActive = !isAudioActive;
-      if (ambientHumGain) {
-        ambientHumGain.gain.setTargetAtTime(isAudioActive ? 0.025 : 0.0001, audioCtx.currentTime, 0.1);
+      if (cryoDroneGain) {
+        const targetVol = isAudioActive ? (currentFloor === 1 ? 0.08 : (currentFloor === 2 ? 0.025 : 0.008)) : 0.0;
+        cryoDroneGain.gain.setTargetAtTime(targetVol, audioCtx.currentTime, 0.15);
       }
 
       if (btn) {
         btn.innerHTML = isAudioActive ? "🔊 Áudio: ON" : "🔇 Áudio: OFF";
         btn.classList.toggle("active", isAudioActive);
       }
-      playExecutionBeep(true);
+      playTradeWinChime();
     }
 
-    // 11. CINE-DIRECTOR TOUR PRESETS (MODO DIRETOR 360°)
-    const DIRECTOR_SHOTS = [
-      {
-        name: "PLANO 01 · VISÃO AÉREA PANORÂMICA",
-        pos: new THREE.Vector3(18.5, 17.5, 18.5),
-        target: new THREE.Vector3(0, 1.2, 0)
-      },
-      {
-        name: "PLANO 02 · POD ALPHA (NO) · ARBITRAGEM & VPIN",
-        pos: new THREE.Vector3(-3.2, 4.5, -2.8),
-        target: new THREE.Vector3(-6.2, 1.2, -5.8)
-      },
-      {
-        name: "PLANO 03 · POD BETA (NE) · MOMENTUM & CROSS-EXCHANGE",
-        pos: new THREE.Vector3(3.2, 4.5, -2.8),
-        target: new THREE.Vector3(6.2, 1.2, -5.8)
-      },
-      {
-        name: "PLANO 04 · POD GAMMA (SO) · CARRY TRADE & BASIS FUNDING",
-        pos: new THREE.Vector3(-3.2, 4.5, 2.8),
-        target: new THREE.Vector3(-6.2, 1.2, 5.8)
-      },
-      {
-        name: "PLANO 05 · POD DELTA (SE) · QUANT NLP & VOL ARBITRAGE",
-        pos: new THREE.Vector3(3.2, 4.5, 2.8),
-        target: new THREE.Vector3(6.2, 1.2, 5.8)
-      },
-      {
-        name: "PLANO 06 · SOVEREIGN CRO · AUDITORIA EM PÉ COM TABLET",
-        pos: new THREE.Vector3(2.6, 2.5, 2.6),
-        target: new THREE.Vector3(0, 1.4, 0)
-      },
-      {
-        name: "PLANO 07 · ÓRBITA 360° CINEMATOGRÁFICA",
-        isOrbit: true,
-        pos: new THREE.Vector3(16.0, 14.0, 16.0),
-        target: new THREE.Vector3(0, 1.5, 0)
+    // =========================================================================
+    // 13. NAVEGAÇÃO ENTRE PISOS & PRESETS DE CÂMERA
+    // =========================================================================
+    const FLOOR_PRESETS = {
+      1: { pos: new THREE.Vector3(0, 5.2, 16.5), target: new THREE.Vector3(0, 3.8, 0), alt: "+0.0m" },
+      2: { pos: new THREE.Vector3(26, 28, 28), target: new THREE.Vector3(0, 17.5, 0), alt: "+16.0m" },
+      3: { pos: new THREE.Vector3(0, 39.5, 15.5), target: new THREE.Vector3(0, 36.5, 0), alt: "+32.0m" }
+    };
+
+    function navigateToFloor(fNumber) {
+      if (fNumber < 1 || fNumber > 3) return;
+      currentFloor = fNumber;
+      cameraMode = "floor";
+
+      [1, 2, 3].forEach(fn => {
+        const b = document.getElementById(`btn-floor-${fn}`);
+        if (b) b.classList.toggle("active", fn === fNumber);
+      });
+
+      const preset = FLOOR_PRESETS[fNumber];
+      targetCamPos.copy(preset.pos);
+      targetCamLook.copy(preset.target);
+
+      const altBadge = document.getElementById("hud-altitude");
+      if (altBadge) altBadge.innerText = `ALTITUDE: ${preset.alt}`;
+
+      moveElevatorToFloor(fNumber);
+
+      if (audioCtx && isAudioActive && cryoDroneGain) {
+        const targetVol = (fNumber === 1 ? 0.08 : (fNumber === 2 ? 0.025 : 0.008));
+        cryoDroneGain.gain.setTargetAtTime(targetVol, audioCtx.currentTime, 0.2);
       }
-    ];
+    }
 
-    // Variáveis de controle de câmera e gestos unificados inicializadas na Seção 2
+    function rideElevator() {
+      cameraMode = "elevator";
+      targetCamPos.set(ELEVATOR_X + 2.8, elevatorCurrentY + 1.2, ELEVATOR_Z + 2.8);
+      targetCamLook.set(0, elevatorCurrentY + 1.0, 0);
+    }
 
-    // 12. GESTOS TOUCH UNIFICADOS & RAYCASTING INTERATIVO
+    function setCameraMode(mode) {
+      cameraMode = mode;
+      if (mode === "canonical") {
+        navigateToFloor(2);
+      }
+    }
+
+    function toggleDirectorMode() {
+      isDirectorMode = !isDirectorMode;
+      const btn = document.getElementById("btn-director");
+      if (btn) btn.classList.toggle("active", isDirectorMode);
+      if (isDirectorMode) {
+        directorTimer = 0;
+        directorStep = 0;
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // =========================================================================
+    // 14. MODO OVER-THE-SHOULDER (OTS) & RAYCASTING INTERATIVO
+    // =========================================================================
+    const raycaster = new THREE.Raycaster();
+    const mouseCoord = new THREE.Vector2();
+
+    function selectTraderById(id) {
+      const trader = ALL_TRADERS.find(t => t.id === id);
+      if (!trader) return;
+      selectedTrader = trader;
+
+      const modal = document.getElementById("telemetry-modal");
+      if (modal) {
+        modal.style.display = "flex";
+        document.getElementById("modal-name").innerText = trader.name;
+        document.getElementById("modal-role").innerText = `${trader.asset} · ${trader.role}`;
+        document.getElementById("modal-pnl").innerText = trader.pnl;
+        document.getElementById("modal-winrate").innerText = trader.winRate;
+        document.getElementById("modal-sharpe").innerText = trader.sharpe.toFixed(2);
+        document.getElementById("modal-avatar").innerText = trader.isRobot ? "🤖" : (trader.id > 100 ? "❄️" : "👨‍💼");
+      }
+    }
+
+    function focusSelectedTraderOTS() {
+      if (!selectedTrader) return;
+      cameraMode = "ots";
+
+      // Encontra estação 3D correspondente
+      const obj = SELECTABLE_OBJECTS.find(o => o.userData.traderId === selectedTrader.id);
+      if (obj && obj.userData.deskPos) {
+        const dp = obj.userData.deskPos;
+        // Posição 30cm atrás do ombro direito
+        targetCamPos.set(dp.x + 0.58, dp.y + 1.62, dp.z + 1.35);
+        targetCamLook.set(dp.x, dp.y + 1.25, dp.z - 0.25);
+      }
+    }
+
+    function closeTelemetry() {
+      const modal = document.getElementById("telemetry-modal");
+      if (modal) modal.style.display = "none";
+      if (cameraMode === "ots") {
+        navigateToFloor(currentFloor);
+      }
+    }
+
+    // Interações de Toque e Mouse
     container.addEventListener("pointerdown", (e) => {
       activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       container.setPointerCapture(e.pointerId);
-
       if (activePointers.size === 1) {
         isDragging = true;
-        previousPointerX = e.clientX;
-        previousPointerY = e.clientY;
-        dragTotalDistance = 0;
-        if (isDirectorMode) disableDirectorMode();
+        prevPointerX = e.clientX;
+        prevPointerY = e.clientY;
+        dragDist = 0;
       } else if (activePointers.size === 2) {
-        isDragging = false;
         const pts = Array.from(activePointers.values());
         initialPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         initialCameraDist = cameraDistance;
@@ -3362,470 +1785,207 @@
     });
 
     container.addEventListener("pointermove", (e) => {
-      if (activePointers.has(e.pointerId)) {
+      if (activePointers.size === 2) {
         activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      }
-
-      if (activePointers.size === 2 && initialPinchDist) {
         const pts = Array.from(activePointers.values());
-        const currentDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        const factor = initialPinchDist / Math.max(10, currentDist);
-        cameraDistance = Math.max(6.0, Math.min(100.0, initialCameraDist * factor));
+        const curDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (initialPinchDist) {
+          const ratio = curDist / initialPinchDist;
+          cameraDistance = Math.max(12.0, Math.min(55.0, initialCameraDist / ratio));
+        }
         return;
       }
 
-      if (!isDragging) {
-        handlePointerRaycastHover(e);
-        return;
+      if (isDragging && activePointers.size === 1) {
+        const dx = e.clientX - prevPointerX;
+        const dy = e.clientY - prevPointerY;
+        dragDist += Math.abs(dx) + Math.abs(dy);
+        sphericalTheta -= dx * 0.005;
+        sphericalPhi = Math.max(0.15, Math.min(Math.PI / 2.05, sphericalPhi + dy * 0.005));
+        prevPointerX = e.clientX;
+        prevPointerY = e.clientY;
       }
-
-      const deltaX = e.clientX - previousPointerX;
-      const deltaY = e.clientY - previousPointerY;
-      dragTotalDistance += Math.hypot(deltaX, deltaY);
-
-      sphericalTheta -= deltaX * 0.0055;
-      sphericalPhi -= deltaY * 0.0045;
-      sphericalPhi = Math.max(0.12, Math.min(Math.PI / 2.05, sphericalPhi));
-
-      previousPointerX = e.clientX;
-      previousPointerY = e.clientY;
-
-      targetCamPos.x = targetCamLook.x + cameraDistance * Math.sin(sphericalPhi) * Math.sin(sphericalTheta);
-      targetCamPos.y = targetCamLook.y + cameraDistance * Math.cos(sphericalPhi);
-      targetCamPos.z = targetCamLook.z + cameraDistance * Math.sin(sphericalPhi) * Math.cos(sphericalTheta);
     });
 
-    container.addEventListener("pointerup", handlePointerRelease);
-    container.addEventListener("pointercancel", handlePointerRelease);
+    container.addEventListener("pointerup", (e) => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size === 0) isDragging = false;
 
-    function handlePointerRelease(e) {
-      if (activePointers.has(e.pointerId)) {
-        activePointers.delete(e.pointerId);
-      }
+      // Toque Rápido / Clique para Raycast Selection
+      if (dragDist < 8) {
+        const rect = container.getBoundingClientRect();
+        mouseCoord.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        mouseCoord.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(mouseCoord, camera);
 
-      if (activePointers.size === 0) {
-        isDragging = false;
-        initialPinchDist = null;
-        try { container.releasePointerCapture(e.pointerId); } catch(err) {}
-
-        if (dragTotalDistance < 8) {
-          triggerRaycastSelection(e);
-        }
-      } else if (activePointers.size === 1) {
-        const remaining = Array.from(activePointers.values())[0];
-        previousPointerX = remaining.x;
-        previousPointerY = remaining.y;
-        isDragging = true;
-        initialPinchDist = null;
-      }
-    }
-
-    container.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      if (isDirectorMode) disableDirectorMode();
-      const zoomFactor = e.deltaY > 0 ? 1.08 : 0.92;
-      cameraDistance = Math.max(6.0, Math.min(100.0, cameraDistance * zoomFactor));
-    }, { passive: false });
-
-    // Raycasting para Tooltip e Seleção
-    const raycaster = new THREE.Raycaster();
-    const mousePos = new THREE.Vector2();
-    const hoverTooltip = document.getElementById("hover-tooltip");
-    const ttName = document.getElementById("tt-name");
-    const ttPnl = document.getElementById("tt-pnl");
-
-    function handlePointerRaycastHover(e) {
-      if (window.innerWidth <= 900) return;
-      const rect = renderer.domElement.getBoundingClientRect();
-      mousePos.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      mousePos.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-
-      raycaster.setFromCamera(mousePos, camera);
-      const intersects = raycaster.intersectObjects(selectableObjects, true);
-
-      if (intersects.length > 0) {
-        let obj = intersects[0].object;
-        while (obj && !obj.userData.traderId && obj.parent) {
-          obj = obj.parent;
-        }
-
-        if (obj && obj.userData.traderId) {
-          const trader = TRADERS_ROSTER.find(t => t.id === obj.userData.traderId);
-          if (trader) {
-            ttName.textContent = `${trader.name} (${trader.symbol})`;
-            ttPnl.textContent = `${trader.pnl >= 0 ? '+' : ''}${trader.pnl.toFixed(1)}%`;
-            ttPnl.style.color = trader.pnl >= 0 ? "var(--neon-green)" : "var(--neon-red)";
-            hoverTooltip.style.left = `${e.clientX}px`;
-            hoverTooltip.style.top = `${e.clientY}px`;
-            hoverTooltip.style.display = "block";
-            container.style.cursor = "pointer";
-            return;
+        const hits = raycaster.intersectObjects(SELECTABLE_OBJECTS, true);
+        if (hits.length > 0) {
+          let root = hits[0].object;
+          while (root && !root.userData.traderId && root.parent) {
+            root = root.parent;
+          }
+          if (root && root.userData.traderId) {
+            selectTraderById(root.userData.traderId);
+            focusSelectedTraderOTS();
           }
         }
       }
-      hoverTooltip.style.display = "none";
-      container.style.cursor = isDragging ? "grabbing" : "grab";
-    }
+    });
 
-    function triggerRaycastSelection(e) {
-      const rect = renderer.domElement.getBoundingClientRect();
-      mousePos.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      mousePos.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    // =========================================================================
+    // 15. RENDER LOOP ULTRA-LEVE 60 FPS (ZERO-GC PROCEDURAL ENGINE)
+    // =========================================================================
+    const clock = new THREE.Clock();
 
-      raycaster.setFromCamera(mousePos, camera);
-      const intersects = raycaster.intersectObjects(selectableObjects, true);
-
-      if (intersects.length > 0) {
-        let obj = intersects[0].object;
-        while (obj && !obj.userData.traderId && obj.parent) {
-          obj = obj.parent;
-        }
-        if (obj && obj.userData.traderId) {
-          selectTrader(obj.userData.traderId);
-        }
-      }
-    }
-
-    let isHudVisible = true;
-    function toggleMobileHud() {
-      isHudVisible = !isHudVisible;
-      const cards = document.querySelectorAll(".account-card, .live-feed-card, .market-data-card, .leaderboard-card");
-      cards.forEach(c => {
-        c.style.setProperty("display", isHudVisible ? "flex" : "none", "important");
-      });
-      const btn = document.getElementById("btn-mobile-hud");
-      if (btn) {
-        btn.innerHTML = isHudVisible ? "👁️ HUD: ON" : "👁️ HUD: OFF";
-      }
-    }
-
-    function setCameraMode(mode) {
-      if (isDirectorMode) {
-        disableDirectorMode();
-      }
-      cameraMode = mode;
-      updateControlsBtnState(mode);
-
-      if (CAMERA_PRESETS[mode]) {
-        targetCamPos.copy(CAMERA_PRESETS[mode].pos);
-        targetCamLook.copy(CAMERA_PRESETS[mode].target);
-
-        const diff = targetCamPos.clone().sub(targetCamLook);
-        cameraDistance = diff.length();
-        sphericalTheta = Math.atan2(diff.x, diff.z);
-        sphericalPhi = Math.acos(Math.max(-1, Math.min(1, diff.y / cameraDistance)));
-      }
-      playExecutionBeep(true);
-    }
-
-    function toggleDirectorMode() {
-      isDirectorMode = !isDirectorMode;
-      const btn = document.getElementById("btn-cam-director");
-      const banner = document.getElementById("director-mode-banner");
-
-      if (isDirectorMode) {
-        directorShotIndex = 0;
-        directorTimer = 0;
-        btn.classList.add("director-active");
-        banner.classList.remove("hidden");
-        applyDirectorShot(0);
-        playExecutionBeep(true);
-      } else {
-        btn.classList.remove("director-active");
-        banner.classList.add("hidden");
-        setCameraMode('canonical');
-      }
-    }
-
-    function disableDirectorMode() {
-      if (!isDirectorMode) return;
-      isDirectorMode = false;
-      document.getElementById("btn-cam-director").classList.remove("director-active");
-      document.getElementById("director-mode-banner").classList.add("hidden");
-    }
-
-    function applyDirectorShot(idx) {
-      const shot = DIRECTOR_SHOTS[idx];
-      if (!shot) return;
-      document.getElementById("director-shot-name").textContent = shot.name;
-
-      if (!shot.isOrbit) {
-        targetCamPos.copy(shot.pos);
-        targetCamLook.copy(shot.target);
-      } else {
-        targetCamLook.copy(shot.target);
-      }
-    }
-
-    function updateControlsBtnState(activeMode) {
-      document.querySelectorAll(".ctrl-btn").forEach(btn => {
-        if (btn.id === `btn-cam-${activeMode}`) btn.classList.add("active");
-        else if (btn.id !== "btn-cam-director" && btn.id !== "btn-audio-toggle" && btn.id !== "btn-fullscreen") {
-          btn.classList.remove("active");
-        }
-      });
-    }
-
-    // Modal / Gaveta Lateral de Telemetria Conectado aos Dados Reais
-    function selectTrader(id) {
-      selectedTraderId = id;
-      const trader = TRADERS_ROSTER.find(t => t.id === id);
-      if (!trader) return;
-
-      highlightPlumbob(id);
-
-      document.querySelectorAll(".leaderboard-item").forEach(item => item.classList.remove("selected"));
-      const selectedItem = document.getElementById(`leaderboard-item-${id}`);
-      if (selectedItem) selectedItem.classList.add("selected");
-
-      const modalAvatar = document.getElementById("modal-avatar");
-      if (modalAvatar) {
-        modalAvatar.innerHTML = getAvatarSvg(trader, 60);
-      }
-
-      document.getElementById("modal-name").textContent = `${trader.name} · ${trader.title}`;
-      document.getElementById("modal-role").textContent = `Mesa #${String(trader.deskNum || trader.id).padStart(2, '0')} · ${trader.role} [${trader.pod || 'Floor'}]`;
-      const pnlSign = trader.pnl >= 0 ? "+" : "";
-      const pnlColor = trader.plumbobColor === 0x00f0ff ? "var(--neon-cyan)" : (trader.pnl >= 0 ? "var(--neon-green)" : "var(--neon-red)");
-      document.getElementById("modal-pnl").textContent = `${pnlSign}${trader.pnl.toFixed(1)}% ($${Math.abs(trader.pnlUsd).toLocaleString()})`;
-      document.getElementById("modal-pnl").style.color = pnlColor;
-      document.getElementById("modal-winrate").textContent = `${trader.winRate.toFixed(1)}% (${trader.tradesCount} trades)`;
-      document.getElementById("modal-sharpe").textContent = trader.sharpe.toFixed(2);
-      document.getElementById("modal-drawdown").textContent = `${trader.drawdown.toFixed(2)}%`;
-
-      let posText = `LONG 1.85 ${trader.symbol} @ $${realLiveBtcPrice.toFixed(2)}`;
-      if (trader.isStanding) posText = "PORTFOLIO TOTAL: 16 ESTRATÉGIAS VIGENTES (KILL SWITCH: ARMED)";
-      document.getElementById("modal-position").textContent = posText;
-
-      document.getElementById("telemetry-modal").classList.add("visible");
-      playExecutionBeep(trader.pnl >= 0);
-    }
-
-    function closeTelemetry() {
-      document.getElementById("telemetry-modal").classList.remove("visible");
-      resetPlumbobsHighlight();
-    }
-
-    function focusSelectedTrader() {
-      const trader = TRADERS_ROSTER.find(t => t.id === selectedTraderId);
-      if (!trader) return;
-
-      if (isDirectorMode) disableDirectorMode();
-
-      const stationWorldPos = new THREE.Vector3(trader.pos.col, 1.2, trader.pos.row);
-      targetCamLook.copy(stationWorldPos);
-      targetCamPos.set(stationWorldPos.x + 3.0, stationWorldPos.y + 2.2, stationWorldPos.z + 3.0);
-
-      cameraMode = 'focus';
-      updateControlsBtnState('focus');
-      playExecutionBeep(true);
-    }
-
-    function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-        document.getElementById("btn-fullscreen").classList.add("active");
-      } else {
-        document.exitFullscreen().catch(() => {});
-        document.getElementById("btn-fullscreen").classList.remove("active");
-      }
-    }
-
-    function highlightPlumbob(traderId) {
-      plumbobsArray.forEach(p => {
-        if (p.userData.traderId === traderId) {
-          p.scale.set(1.4, 2.6, 1.4);
-          p.material.emissiveIntensity = 4.5;
-        } else {
-          p.scale.set(1.0, 1.85, 1.0);
-          p.material.emissiveIntensity = 3.2;
-        }
-      });
-    }
-
-    function resetPlumbobsHighlight() {
-      plumbobsArray.forEach(p => {
-        p.scale.set(1.0, 1.85, 1.0);
-        p.material.emissiveIntensity = 3.2;
-      });
-    }
-
-    // 13. RENDER LOOP ULTRA-LEVE 60 FPS (ZERO GC ALLOCATIONS)
-    let lastTime = performance.now();
-    let tickCounter = 0;
-
-    function animate(now) {
+    function animate() {
       requestAnimationFrame(animate);
+      const delta = clock.getDelta();
+      const t = clock.getElapsedTime();
 
-      const delta = Math.min(0.1, (now - lastTime) / 1000);
-      lastTime = now;
-      tickCounter++;
-
-      // Animação senoidal de respiração e rotação contínua dos Plumbobs
-      const timeSec = now * 0.001;
-      const floatY = Math.sin(timeSec * 2.2) * 0.05;
-      for (let i = 0; i < plumbobsArray.length; i++) {
-        const p = plumbobsArray[i];
-        p.position.y = p.userData.baseY + floatY;
-        p.rotation.y += 0.012;
-      }
-
-      // Micro-cinemática respiratória humana realista (ombros, tronco e braços)
-      for (let i = 0; i < humanKinematics.length; i++) {
-        const k = humanKinematics[i];
-        if (k.torsoGroup) {
-          const breath = Math.sin(timeSec * 1.5 + k.idx) * 0.006;
-          k.torsoGroup.position.y = k.baseTorsoY + breath;
-          if (k.headGroup) {
-            k.headGroup.rotation.y = Math.sin(timeSec * 0.5 + k.idx * 0.7) * 0.05;
-            k.headGroup.rotation.x = Math.sin(timeSec * 0.8 + k.idx) * 0.02;
-          }
-          if (k.armR && !k.isStanding) {
-            // Micro-movimento do mouse
-            k.armR.position.x = (k.idx % 2 === 0 ? 0.24 : 0.21) + Math.sin(timeSec * 3.0 + k.idx) * 0.005;
-          }
+      // 1. Atualização do Elevador Panorâmico
+      if (elevatorIsMoving) {
+        const dist = elevatorTargetY - elevatorCurrentY;
+        if (Math.abs(dist) < 0.08) {
+          elevatorCurrentY = elevatorTargetY;
+          elevatorIsMoving = false;
+        } else {
+          elevatorCurrentY += Math.sign(dist) * Math.min(Math.abs(dist), 7.0 * delta);
+        }
+        elevatorCab.position.y = elevatorCurrentY;
+        if (cameraMode === "elevator") {
+          targetCamPos.set(ELEVATOR_X + 2.8, elevatorCurrentY + 1.2, ELEVATOR_Z + 2.8);
+          targetCamLook.set(0, elevatorCurrentY + 1.0, 0);
         }
       }
 
-      // Modo Diretor: transições suaves entre câmeras cinematográficas
+      // 2. Pulsação do Laser Criogênico Floor 1
+      if (cryoLaserMesh) {
+        const laserPulse = 0.85 + Math.sin(t * 3.5) * 0.15;
+        cryoLaserMesh.scale.set(laserPulse, 1.0, laserPulse);
+      }
+
+      // 3. Atualização Procedural Zero-GC de Todos os Avatares & Robôs
+      const rigCount = ALL_AVATAR_RIGS.length;
+      for (let i = 0; i < rigCount; i++) {
+        const rig = ALL_AVATAR_RIGS[i];
+        const seed = i * 1.37;
+        const spd = rig.speedMultiplier;
+
+        if (rig.isRobot) {
+          // Robô Cromado: Cinemática angular de servo-motores em etapas quantizadas
+          const stepTime = t * 1.2 + seed;
+          const baseStep = Math.floor(stepTime);
+          const stepFrac = stepTime - baseStep;
+          const smooth = stepFrac * stepFrac * (3 - 2 * stepFrac);
+          const gaze = Math.sin(baseStep * 1.7) * 0.4 * (1 - smooth) + Math.sin((baseStep + 1) * 1.7) * 0.4 * smooth;
+          rig.head.rotation.y = gaze;
+          rig.head.rotation.x = -0.12 + Math.sin(t * 0.8 + seed) * 0.04;
+
+          const hft = Math.sin(t * 22.0 + seed) * 0.09;
+          rig.armL.rotation.x = Math.PI / 2.8 + hft;
+          rig.armR.rotation.x = Math.PI / 2.8 - hft;
+
+          if (rig.visor) {
+            rig.visor.material.opacity = 0.8 + Math.sin(t * 4.5 + seed) * 0.2;
+          }
+        } else {
+          // Quant Humano: Digitação assimétrica + respiração pulmonar + olhar dinâmico
+          const typingFreq = (13.5 + (i % 4) * 1.8) * spd;
+          const leftTap = Math.sin(t * typingFreq + seed) * 0.18;
+          const rightTap = Math.sin(t * typingFreq * 0.92 + seed + 1.2) * 0.16;
+
+          const breath = Math.sin(t * 1.45 + seed) * 0.024;
+          rig.chest.position.y = 0.74 + breath;
+
+          const gazeCycle = Math.sin(t * 0.65 + rig.gazePhase);
+          rig.head.rotation.y = gazeCycle * 0.32;
+          rig.head.rotation.x = Math.cos(t * 0.42 + seed) * 0.08 - 0.06;
+
+          rig.armL.rotation.x = Math.PI / 3 + leftTap;
+          rig.armR.rotation.x = Math.PI / 3 + rightTap;
+        }
+
+        if (rig.halo) {
+          rig.halo.rotation.z = t * 1.8 + seed;
+        }
+      }
+
+      // 4. Modo Diretor Cinemático Automático
       if (isDirectorMode) {
         directorTimer += delta;
-        if (directorTimer > SHOT_DURATION) {
+        if (directorTimer > 8.0) {
           directorTimer = 0;
-          directorShotIndex = (directorShotIndex + 1) % DIRECTOR_SHOTS.length;
-          applyDirectorShot(directorShotIndex);
-        }
-
-        const currentShot = DIRECTOR_SHOTS[directorShotIndex];
-        if (currentShot && currentShot.isOrbit) {
-          const orbitAngle = timeSec * 0.12;
-          const radius = 24.0;
-          targetCamPos.set(Math.cos(orbitAngle) * radius, 14.0, Math.sin(orbitAngle) * radius);
+          directorStep = (directorStep + 1) % 4;
+          if (directorStep === 0) navigateToFloor(1);
+          else if (directorStep === 1) navigateToFloor(2);
+          else if (directorStep === 2) navigateToFloor(3);
+          else if (directorStep === 3) rideElevator();
         }
       }
 
-      // Interpolação suave de Câmera (Damping / Lerp)
-      if (!isDragging) {
-        const lerpSpeed = Math.min(1.0, delta * 3.8);
-        camera.position.lerp(targetCamPos, lerpSpeed);
-        cameraTarget.lerp(targetCamLook, lerpSpeed);
-        camera.lookAt(cameraTarget);
+      // 5. Interpolação Suave da Câmera (Lerp)
+      if (cameraMode === "canonical" || cameraMode === "floor") {
+        const cosPhi = Math.cos(sphericalPhi);
+        const sinPhi = Math.sin(sphericalPhi);
+        const cosTheta = Math.cos(sphericalTheta);
+        const sinTheta = Math.sin(sphericalTheta);
+
+        const targetY = FLOOR_PRESETS[currentFloor].target.y;
+        targetCamPos.x = targetCamLook.x + cameraDistance * sinPhi * sinTheta;
+        targetCamPos.y = targetY + cameraDistance * cosPhi;
+        targetCamPos.z = targetCamLook.z + cameraDistance * sinPhi * cosTheta;
       }
 
-      // Atualização procedural periódica dos monitores a cada 30 frames
-      if (tickCounter % 30 === 0) {
-        drawRealCandlesOnCanvas();
-        drawRealL2OnCanvas();
-        drawRealTelemetryOnCanvas();
-      }
+      camera.position.lerp(targetCamPos, 0.055);
+      currentLookAt.lerp(targetCamLook, 0.055);
+      camera.lookAt(currentLookAt);
 
       renderer.render(scene, camera);
     }
-    requestAnimationFrame(animate);
+    animate();
 
-    // 14. DATA FEED BINANCE SPOT MULTI-REGION GATEWAY
-    const BINANCE_ENDPOINTS = [
-      "https://data-api.binance.vision",
-      "https://api.binance.us",
-      "https://api.binance.com"
-    ];
-    let currentEndpointIndex = 0;
-
-    async function fetchBinanceWithFailover(path) {
-      for (let attempt = 0; attempt < BINANCE_ENDPOINTS.length; attempt++) {
-        const base = BINANCE_ENDPOINTS[(currentEndpointIndex + attempt) % BINANCE_ENDPOINTS.length];
-        try {
-          const res = await fetch(`${base}${path}`, { cache: "no-store" });
-          if (res.ok) {
-            currentEndpointIndex = (currentEndpointIndex + attempt) % BINANCE_ENDPOINTS.length;
-            return await res.json();
-          }
-        } catch (err) {}
-      }
-      return null;
-    }
-
-    async function updateRealBinanceFeed() {
+    // 16. DATA FEED DA BINANCE SPOT COM FALLBACK ROBUSTO
+    async function fetchBinancePrices() {
       try {
-        const tickers = await fetchBinanceWithFailover("/api/v3/ticker/24hr?symbols=[%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22,%22XRPUSDT%22,%22DOGEUSDT%22]");
-        if (tickers && Array.isArray(tickers)) {
-          updateTickersFromList(tickers);
-        } else {
-          const btcSingle = await fetchBinanceWithFailover("/api/v3/ticker/24hr?symbol=BTCUSDT");
-          if (btcSingle && btcSingle.lastPrice) {
-            updateTickersFromList([btcSingle]);
+        const res = await fetch("https://api.binance.com/api/v3/ticker/24hr?symbols=[%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22]");
+        if (!res.ok) return;
+        const data = await res.json();
+        data.forEach(item => {
+          const price = parseFloat(item.lastPrice);
+          const pct = parseFloat(item.priceChangePercent);
+          if (item.symbol === "BTCUSDT") {
+            const elP = document.getElementById("price-btc");
+            const elPct = document.getElementById("pct-btc");
+            if (elP) elP.innerText = `$${price.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+            if (elPct) {
+              elPct.innerText = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+              elPct.className = `symbol-pct ${pct >= 0 ? 'pct-up' : 'pct-down'}`;
+            }
+          } else if (item.symbol === "ETHUSDT") {
+            const elP = document.getElementById("price-eth");
+            const elPct = document.getElementById("pct-eth");
+            if (elP) elP.innerText = `$${price.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+            if (elPct) {
+              elPct.innerText = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+              elPct.className = `symbol-pct ${pct >= 0 ? 'pct-up' : 'pct-down'}`;
+            }
+          } else if (item.symbol === "SOLUSDT") {
+            const elP = document.getElementById("price-sol");
+            const elPct = document.getElementById("pct-sol");
+            if (elP) elP.innerText = `$${price.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+            if (elPct) {
+              elPct.innerText = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+              elPct.className = `symbol-pct ${pct >= 0 ? 'pct-up' : 'pct-down'}`;
+            }
           }
-        }
-
-        const klines = await fetchBinanceWithFailover("/api/v3/klines?symbol=BTCUSDT&interval=15m&limit=30");
-        if (klines && Array.isArray(klines)) {
-          realCandlesArray = klines.map(k => ({
-            t: k[0],
-            o: parseFloat(k[1]),
-            h: parseFloat(k[2]),
-            l: parseFloat(k[3]),
-            c: parseFloat(k[4]),
-            v: parseFloat(k[5])
-          }));
-          drawRealCandlesOnCanvas();
-        }
-
-        const depth = await fetchBinanceWithFailover("/api/v3/depth?symbol=BTCUSDT&limit=10");
-        if (depth && depth.bids && depth.asks) {
-          realOrderbookData = depth;
-          drawRealL2OnCanvas();
-        }
-
-      } catch (err) {
-        console.warn("Telemetry fallback ativo:", err);
+        });
+        playTradeWinChime();
+      } catch (e) {
+        // Fallback silencioso mantendo últimos valores válidos
       }
     }
-
-    function updateTickersFromList(pricesList) {
-      pricesList.forEach(t => {
-        const price = parseFloat(t.lastPrice);
-        const change = parseFloat(t.priceChangePercent);
-        if (t.symbol === "BTCUSDT") {
-          realLiveBtcPrice = price;
-          realPeriodChangePct = change;
-          const elP = document.getElementById("price-btc");
-          const elC = document.getElementById("pct-btc");
-          if (elP) elP.textContent = `$${price.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-          if (elC) {
-            elC.textContent = `${change >= 0 ? '+' : ''}${change.toFixed(1)}%`;
-            elC.className = `symbol-pct ${change >= 0 ? 'pct-up' : 'pct-down'}`;
-          }
-          const elMicro = document.getElementById("hud-micro-price");
-          if (elMicro) elMicro.textContent = `$${(price + 0.72).toFixed(2)}`;
-        } else if (t.symbol === "ETHUSDT") {
-          const elP = document.getElementById("price-eth");
-          const elC = document.getElementById("pct-eth");
-          if (elP) elP.textContent = `$${price.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-          if (elC) {
-            elC.textContent = `${change >= 0 ? '+' : ''}${change.toFixed(1)}%`;
-            elC.className = `symbol-pct ${change >= 0 ? 'pct-up' : 'pct-down'}`;
-          }
-        } else if (t.symbol === "SOLUSDT") {
-          const elP = document.getElementById("price-sol");
-          const elC = document.getElementById("pct-sol");
-          if (elP) elP.textContent = `$${price.toFixed(2)}`;
-          if (elC) {
-            elC.textContent = `${change >= 0 ? '+' : ''}${change.toFixed(1)}%`;
-            elC.className = `symbol-pct ${change >= 0 ? 'pct-up' : 'pct-down'}`;
-          }
-        }
-      });
-      drawRealCandlesOnCanvas();
-    }
-
-    updateRealBinanceFeed();
-    setInterval(updateRealBinanceFeed, 4000);
-
-    // Redimensionamento de Janela
-    window.addEventListener("resize", () => {
-      updateResponsiveFraming();
-    });
-
+    setInterval(fetchBinancePrices, 4000);
+    fetchBinancePrices();
   </script>
 </body>
 </html>
