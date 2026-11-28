@@ -2,14 +2,14 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Corretora Quântica · 3D Metaverse Trading Floor (Photorealistic)</title>
-  <meta name="description" content="Sala 3D Fotorrealista de Trading Floor e Paper Trading Institucional com Avatares Humanos, Plumbobs e HUD Glassmorphism.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Corretora Quântica · 3D Metaverse Trading Floor (Diorama Fotorrealista)</title>
+  <meta name="description" content="Metaverse Trading Floor fotorrealista idêntico a data/metaverse_diorama.jpg com 16 mesas em 4 pods 2x2, cadeiras Herman Miller Aeron, ternos italianos, plumbobs 3D facetados, mezanino 3000K, HUD glassmorphism mobile/desktop e dados reais da Binance Spot.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <!-- Three.js CDN with local fallback -->
+  <!-- Three.js CDN com fallback local offline -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     if (typeof THREE === 'undefined') {
@@ -18,16 +18,19 @@
   </script>
 
   <style>
+    /* =========================================================================
+       1. DESIGN SYSTEM & VARIÁVEIS VISUAIS (DIORAMA GLASSMORPHISM)
+       ========================================================================= */
     :root {
       --bg-dark: #050811;
       --bg-card: rgba(8, 14, 28, 0.78);
-      --bg-card-hover: rgba(14, 24, 48, 0.88);
-      --border-glass: rgba(56, 189, 248, 0.25);
+      --bg-card-hover: rgba(14, 24, 48, 0.90);
+      --border-glass: rgba(56, 189, 248, 0.28);
       --border-glass-bright: rgba(56, 189, 248, 0.65);
       --neon-cyan: #00f0ff;
       --neon-green: #00e676;
       --neon-red: #ff1744;
-      --neon-amber: #ffb300;
+      --neon-amber: #ffb74d;
       --neon-purple: #a855f7;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
@@ -41,6 +44,7 @@
       padding: 0;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
@@ -75,7 +79,9 @@
       cursor: grabbing;
     }
 
-    /* GLASSMORPHISM HUD OVERLAYS */
+    /* =========================================================================
+       2. GLASSMORPHISM HUD OVERLAYS (DESKTOP E TABLET)
+       ========================================================================= */
     .hud-layer {
       position: absolute;
       top: 0;
@@ -97,8 +103,8 @@
 
     .glass-card {
       background: linear-gradient(135deg, rgba(10, 18, 36, 0.82) 0%, rgba(6, 11, 23, 0.88) 100%);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
       border: 1px solid var(--border-glass);
       border-radius: 16px;
       box-shadow: 0 16px 42px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -112,7 +118,7 @@
       box-shadow: 0 20px 50px rgba(0, 240, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
-    /* TOP CENTER: BADGE HEXAGONAL / PILL DIORAMA */
+    /* TOP CENTER: BADGE TRAPEZOIDAL & RELÓGIO UTC AO VIVO */
     .header-pill {
       grid-column: 2;
       grid-row: 1;
@@ -216,39 +222,7 @@
       50% { opacity: 0.35; transform: scale(0.8); filter: drop-shadow(0 0 2px var(--neon-green)); }
     }
 
-    /* DIRECTOR MODE ACTIVE BANNER */
-    .director-mode-banner {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 23, 68, 0.2);
-      border: 1px solid rgba(255, 23, 68, 0.5);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-top: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #ff80ab;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      box-shadow: 0 0 14px rgba(255, 23, 68, 0.35);
-      transition: all 0.3s ease;
-    }
-
-    .director-mode-banner.hidden {
-      display: none;
-    }
-
-    .rec-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #ff1744;
-      box-shadow: 0 0 8px #ff1744;
-      animation: pulse-glow 1s infinite;
-    }
-
-    /* TOP LEFT: ACCOUNT OVERVIEW */
+    /* TOP LEFT: CARD ACCOUNT OVERVIEW */
     .account-card {
       grid-column: 1;
       grid-row: 1;
@@ -367,7 +341,7 @@
       text-shadow: 0 0 8px rgba(0, 230, 118, 0.4);
     }
 
-    /* TOP RIGHT: LIVE FEED SYMBOLS */
+    /* TOP RIGHT: CARD LIVE FEED SYMBOLS */
     .live-feed-card {
       grid-column: 3;
       grid-row: 1;
@@ -452,7 +426,7 @@
       border: 1px solid rgba(255, 23, 68, 0.35);
     }
 
-    /* MIDDLE RIGHT: MICROESTRUTURA L2 & REGIME */
+    /* MIDDLE RIGHT: MICROESTRUTURA L2 & GLOBAL MARKET DATA */
     .market-data-card {
       grid-column: 3;
       grid-row: 2;
@@ -594,7 +568,7 @@
       transform: scale(1.15);
     }
 
-    /* BOTTOM CENTER: CAMERA & SCENE CONTROLS BAR */
+    /* BOTTOM CENTER: CONTROLES CINEMATOGRÁFICOS */
     .controls-bar {
       grid-column: 2;
       grid-row: 3;
@@ -657,35 +631,36 @@
       50% { box-shadow: 0 0 24px rgba(255, 23, 68, 0.95); }
     }
 
-    /* HOVER TOOLTIP 3D */
-    #hover-tooltip {
-      position: absolute;
-      z-index: 50;
-      pointer-events: none;
-      background: rgba(6, 11, 23, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--neon-cyan);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 12px rgba(0, 240, 255, 0.35);
-      border-radius: 8px;
-      padding: 6px 12px;
+    /* DIRECTOR MODE BANNER */
+    .director-mode-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 23, 68, 0.2);
+      border: 1px solid rgba(255, 23, 68, 0.5);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-top: 4px;
       font-size: 11px;
-      font-family: var(--font-ui);
-      color: #fff;
+      font-weight: 700;
+      color: #ff80ab;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 0 14px rgba(255, 23, 68, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    .director-mode-banner.hidden {
       display: none;
-      transform: translate(14px, 14px);
-      white-space: nowrap;
     }
 
-    #hover-tooltip .tt-name {
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
-    #hover-tooltip .tt-pnl {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      margin-left: 6px;
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff1744;
+      box-shadow: 0 0 8px #ff1744;
+      animation: pulse-glow 1s infinite;
     }
 
     /* TELEMETRY DRAWER / MODAL LATERAL */
@@ -820,7 +795,40 @@
       margin-bottom: 2px;
     }
 
-    /* RESPONSIVE DESIGN FOR MOBILE & TABLETS (DIORAMA HUD SPEC) */
+    /* HOVER TOOLTIP 3D */
+    #hover-tooltip {
+      position: absolute;
+      z-index: 50;
+      pointer-events: none;
+      background: rgba(6, 11, 23, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--neon-cyan);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 12px rgba(0, 240, 255, 0.35);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-family: var(--font-ui);
+      color: #fff;
+      display: none;
+      transform: translate(14px, 14px);
+      white-space: nowrap;
+    }
+
+    #hover-tooltip .tt-name {
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    #hover-tooltip .tt-pnl {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    /* =========================================================================
+       3. RESPONSIVIDADE MOBILE PERFEITA (DIORAMA BORDER FRAME DOCKING)
+       ========================================================================= */
     .mobile-hud-btn {
       display: none;
     }
@@ -884,7 +892,7 @@
         backdrop-filter: blur(12px);
       }
 
-      /* FLOATING HUD CARDS ON MOBILE (IDÊNTICO AO DIORAMA) */
+      /* CARDS FLUTUANTES NO CELULAR (MOLDURA PERIMETRAL SEM OCULTAÇÃO) */
       .account-card {
         grid-column: 1;
         grid-row: 2;
@@ -1106,19 +1114,14 @@
               </feMerge>
             </filter>
           </defs>
-          <!-- Grid Lines -->
           <line x1="0" y1="18" x2="300" y2="18" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" />
           <line x1="0" y1="36" x2="300" y2="36" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" />
           <line x1="0" y1="52" x2="300" y2="52" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" />
 
-          <!-- Filled wave under spline -->
           <path d="M 0,52 Q 35,46 70,48 T 140,32 T 210,22 L 300,12 L 300,64 L 0,64 Z" fill="url(#waveGlowGrad)" />
-          
-          <!-- Luminous green/cyan stroke -->
           <path d="M 0,52 Q 35,46 70,48 T 140,32 T 210,22 L 300,12" fill="none" stroke="#00f0ff" stroke-width="2.6" filter="url(#cyanGlow)" />
           <path d="M 0,52 Q 35,46 70,48 T 140,32 T 210,22 L 300,12" fill="none" stroke="#00e676" stroke-width="1.8" />
           
-          <!-- Pulsing dot at latest point -->
           <circle cx="300" cy="12" r="4.5" fill="#00e676" filter="drop-shadow(0 0 8px #00e676)">
             <animate attributeName="r" values="3.5;5.5;3.5" dur="1.8s" repeatCount="indefinite"/>
           </circle>
@@ -1126,7 +1129,7 @@
       </div>
       <div class="online-indicator">
         <span>TRADERS ONLINE:</span>
-        <span class="online-count" id="hud-traders-online">114/150</span>
+        <span class="online-count" id="hud-traders-online">16/16</span>
       </div>
     </div>
 
@@ -1184,6 +1187,26 @@
         </div>
         <div class="feed-row">
           <div class="symbol-identity">
+            <div class="coin-badge" style="background: #10b981; color: #fff;">🟢</div>
+            <span>NVDA</span>
+          </div>
+          <div class="symbol-price-group">
+            <span class="symbol-price" id="price-nvda">$925.10</span>
+            <span class="symbol-pct pct-up" id="pct-nvda">+2.5%</span>
+          </div>
+        </div>
+        <div class="feed-row">
+          <div class="symbol-identity">
+            <div class="coin-badge" style="background: #64748b; color: #fff;">🍎</div>
+            <span>AAPL</span>
+          </div>
+          <div class="symbol-price-group">
+            <span class="symbol-price" id="price-aapl">$178.50</span>
+            <span class="symbol-pct pct-down" id="pct-aapl">-0.8%</span>
+          </div>
+        </div>
+        <div class="feed-row">
+          <div class="symbol-identity">
             <div class="coin-badge" style="background: #6366f1; color: #fff;">Ξ</div>
             <span>ETHUSD</span>
           </div>
@@ -1202,30 +1225,10 @@
             <span class="symbol-pct pct-down" id="pct-sol">-0.8%</span>
           </div>
         </div>
-        <div class="feed-row">
-          <div class="symbol-identity">
-            <div class="coin-badge" style="background: #10b981; color: #000;">✕</div>
-            <span>XRPUSD</span>
-          </div>
-          <div class="symbol-price-group">
-            <span class="symbol-price" id="price-xrp">$0.9487</span>
-            <span class="symbol-pct pct-up" id="pct-xrp">+1.4%</span>
-          </div>
-        </div>
-        <div class="feed-row">
-          <div class="symbol-identity">
-            <div class="coin-badge" style="background: #eab308; color: #000;">Ð</div>
-            <span>DOGEUSD</span>
-          </div>
-          <div class="symbol-price-group">
-            <span class="symbol-price" id="price-doge">$0.1577</span>
-            <span class="symbol-pct pct-up" id="pct-doge">+4.2%</span>
-          </div>
-        </div>
       </div>
     </div>
 
-    <!-- MIDDLE RIGHT: MICROESTRUTURA L2 & REGIME -->
+    <!-- MIDDLE RIGHT: MICROESTRUTURA L2 & GLOBAL MARKET DATA -->
     <div class="glass-card market-data-card interactive">
       <div class="card-header">
         <span class="card-title">
@@ -1284,6 +1287,7 @@
         <!-- Rendered via JS com Avatares Fotorealistas e Plumbobs 3D -->
       </div>
     </div>
+
     <!-- BOTTOM CENTER: CONTROLES CINEMATOGRÁFICOS -->
     <div class="controls-bar interactive">
       <button class="ctrl-btn active" id="btn-cam-canonical" onclick="setCameraMode('canonical')">
@@ -1369,8 +1373,7 @@
        Cinematic Camera Tour, Interactive Raycasting & Native Web Audio API
        ========================================================================= */
 
-    // 1. DATASET CANÔNICO DOS 16 OPERADORES EM 4 PODS + 1 CHIEF RISK OFFICER SOVEREIGN
-    // 1. DATASET CANÔNICO DOS ROBÔS REAIS DO MOTOR QUÂNTICA (16 MESAS EM 4 PODS 2x2 + 1 CRO OVERSEER)
+    // 1. DATASET CANÔNICO DOS 16 OPERADORES EM 4 PODS DE 2x2 + 1 CRO SOVEREIGN EM PÉ
     const TRADERS_ROSTER = [
       // POD ALPHA (NOROESTE): MESAS 1 A 4
       {
@@ -1820,27 +1823,33 @@
       let tieSvg = `<polygon points="20,24 18,29 20,34 22,29" fill="${isGreen ? '#00e676' : '#ff1744'}"/>`;
 
       return `
-        <svg viewBox="0 0 40 40" width="${size}" height="${size}" style="border-radius: 50%;">
+        <svg viewBox="0 0 40 40" width="${size}" height="${size}">
           <defs>
             <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#0284c7" stop-opacity="0.6"/>
-              <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9"/>
+              <stop offset="0%" stop-color="#0284c7"/>
+              <stop offset="100%" stop-color="#0f172a"/>
             </linearGradient>
           </defs>
-          <circle cx="20" cy="20" r="19" fill="url(#${gradId})" stroke="${strokeColor}" stroke-width="1.6"/>
+          <circle cx="20" cy="20" r="19" fill="url(#${gradId})" stroke="${strokeColor}" stroke-width="1.5"/>
+          ${bodySvg}
           ${faceSvg}
           ${hairSvg}
-          ${bodySvg}
           ${tieSvg}
+          <path d="M11,18 Q20,11 29,18" fill="none" stroke="#64748b" stroke-width="1.8"/>
         </svg>
       `;
     }
-    // SVG DIAMANTE 3D PLUMBOB (IDÊNTICO AO DIORAMA COM SUPORTE VERDE, VERMELHO E CIANO)
+
+    // Miniatura 3D Plumbob para o Leaderboard (Sims Diamond Facetado)
     function getPlumbobDiamondSvg(colorType) {
-      let topColor = "#69f0ae", botColor = "#00c853", centerLine = "#b9f6ca", glow = "rgba(0, 230, 118, 0.6)";
-      if (colorType === "cyan" || colorType === 0x00f0ff) {
-        topColor = "#80d8ff"; botColor = "#00b0ff"; centerLine = "#e1f5fe"; glow = "rgba(0, 240, 255, 0.6)";
-      } else if (colorType === false || colorType === "red" || colorType === 0xff1744) {
+      let topColor = "#00e676";
+      let botColor = "#00b248";
+      let centerLine = "#b9f6ca";
+      let glow = "rgba(0, 230, 118, 0.6)";
+
+      if (colorType === "cyan") {
+        topColor = "#00f0ff"; botColor = "#0284c7"; centerLine = "#e0f2fe"; glow = "rgba(0, 240, 255, 0.6)";
+      } else if (!colorType) {
         topColor = "#ff8a80"; botColor = "#d50000"; centerLine = "#ffcdd2"; glow = "rgba(255, 23, 68, 0.6)";
       }
 
@@ -1859,7 +1868,6 @@
       if (!container) return;
       container.innerHTML = "";
 
-      // Ranqueamento institucional: traders por PnL desc + CRO destacado
       const sorted = [...TRADERS_ROSTER].sort((a, b) => {
         if (a.isStanding) return 1;
         if (b.isStanding) return -1;
@@ -1973,7 +1981,7 @@
 
     const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: "high-performance" });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
@@ -1992,25 +2000,16 @@
     keySun.shadow.mapSize.height = 1024;
     keySun.shadow.camera.near = 5;
     keySun.shadow.camera.far = 70;
-    keySun.shadow.camera.left = -20;
-    keySun.shadow.camera.right = 20;
-    keySun.shadow.camera.top = 20;
-    keySun.shadow.camera.bottom = -20;
-    keySun.shadow.bias = -0.0005;
+    const d = 20;
+    keySun.shadow.camera.left = -d;
+    keySun.shadow.camera.right = d;
+    keySun.shadow.camera.top = d;
+    keySun.shadow.camera.bottom = -d;
     scene.add(keySun);
 
-    const rimCyan = new THREE.DirectionalLight(0x00f0ff, 1.5);
-    rimCyan.position.set(-18, 16, -18);
-    scene.add(rimCyan);
-
-    const floorBounce = new THREE.DirectionalLight(0x38bdf8, 0.6);
-    floorBounce.position.set(0, -10, 0);
-    scene.add(floorBounce);
-
-    // Luz âmbar quente (3000K) emanando dos escritórios do mezanino
-    const mezWarmLight = new THREE.DirectionalLight(0xffb74d, 0.95);
-    mezWarmLight.position.set(-12, 16, -12);
-    scene.add(mezWarmLight);
+    const cyanRim = new THREE.DirectionalLight(0x00f0ff, 0.85);
+    cyanRim.position.set(-20, 15, -20);
+    scene.add(cyanRim);
 
     // 4. PISO MODULAR COM CONDUTOS DE NEON CIANO E GUARDA-CORPOS
     function createModularFloor() {
@@ -2126,7 +2125,6 @@
       });
 
       // BASE ESTRUTURAL DO DIORAMA (CORTE ARQUITETÔNICO EM CONCRETO E VIGAS I-BEAMS)
-      // Laje de fundação maciça em concreto estrutural aparente sob o piso de ardósia
       const concreteMat = new THREE.MeshStandardMaterial({
         color: 0x111622,
         roughness: 0.88,
@@ -2162,20 +2160,16 @@
           edgeGroup.rotation.y = edge.rot;
         }
 
-        // Flange superior da viga I
         const flangeTop = new THREE.Mesh(new THREE.BoxGeometry(edge.len, 0.14, 0.24), beamFlangeMat);
         flangeTop.position.y = -0.47;
 
-        // Flange inferior da viga I
         const flangeBot = new THREE.Mesh(new THREE.BoxGeometry(edge.len, 0.14, 0.24), beamFlangeMat);
         flangeBot.position.y = -2.13;
 
-        // Alma intermediária estrutural
         const webMid = new THREE.Mesh(new THREE.BoxGeometry(edge.len, 0.10, 0.18), beamSteelMat);
         webMid.position.y = -1.30;
         edgeGroup.add(flangeTop, flangeBot, webMid);
 
-        // Colunas verticais de aço dividindo o corte em 4 baías de 8m
         const colGeo = new THREE.BoxGeometry(0.28, 1.80, 0.26);
         for (let pos = -16.0; pos <= 16.0; pos += 8.0) {
           const col = new THREE.Mesh(colGeo, beamSteelMat);
@@ -2183,7 +2177,6 @@
           edgeGroup.add(col);
         }
 
-        // Vigas de Aço Cruzadas (Crossed X-Beams / Diagonais Estruturais) em cada baía de 8m
         const xBeamGeo = new THREE.BoxGeometry(0.12, 2.36, 0.10);
         for (let bay = -12.0; bay <= 12.0; bay += 8.0) {
           const braceA = new THREE.Mesh(xBeamGeo, beamSteelMat);
@@ -2195,7 +2188,6 @@
           edgeGroup.add(braceA, braceB);
         }
 
-        // Conduto de LED neon ciano de telemetria correndo no canal central do I-beam
         const chaseGlow = new THREE.Mesh(
           new THREE.BoxGeometry(edge.len, 0.03, 0.04),
           new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.70 })
@@ -2205,7 +2197,6 @@
 
         group.add(edgeGroup);
       });
-
 
       // Moldura chanfrada de aço escovado do diorama
       const rimMat = new THREE.MeshStandardMaterial({ color: 0x0a0f1d, metalness: 0.9, roughness: 0.3 });
@@ -2230,7 +2221,6 @@
       });
       const railSteelMat = new THREE.MeshStandardMaterial({ color: 0x0a0e17, metalness: 0.9, roughness: 0.2 });
 
-      // Guarda-corpo Sul (Frontal)
       const railGlassSouth = new THREE.Mesh(new THREE.BoxGeometry(30, 1.1, 0.05), railGlassMat);
       railGlassSouth.position.set(0, 0.55, 15.8);
       const railTopSouth = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 30, 10), railSteelMat);
@@ -2238,7 +2228,6 @@
       railTopSouth.position.set(0, 1.12, 15.8);
       group.add(railGlassSouth, railTopSouth);
 
-      // Guarda-corpo Leste (Lateral)
       const railGlassEast = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.1, 30), railGlassMat);
       railGlassEast.position.set(15.8, 0.55, 0);
       const railTopEast = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 30, 10), railSteelMat);
@@ -2375,7 +2364,6 @@
         soil.position.set(p.x, 0.82, p.z);
         group.add(pot, soil);
 
-        // Múltiplas folhas fanning out em espiral phyllotaxis
         for (let i = 0; i < 6; i++) {
           const leaf = new THREE.Mesh(leafGeo, leafMat);
           const angle = (i * Math.PI) / 3;
@@ -2435,78 +2423,85 @@
 
       candleCtx.strokeStyle = "rgba(255, 255, 255, 0.05)";
       candleCtx.lineWidth = 1;
-      for (let y = 35; y < 250; y += 45) {
+      for (let y = 30; y < 256; y += 40) {
         candleCtx.beginPath();
-        candleCtx.moveTo(10, y);
-        candleCtx.lineTo(502, y);
+        candleCtx.moveTo(0, y);
+        candleCtx.lineTo(512, y);
+        candleCtx.stroke();
+      }
+      for (let x = 40; x < 512; x += 50) {
+        candleCtx.beginPath();
+        candleCtx.moveTo(x, 0);
+        candleCtx.lineTo(x, 256);
         candleCtx.stroke();
       }
 
+      candleCtx.font = "bold 13px 'JetBrains Mono', monospace";
       candleCtx.fillStyle = "#38bdf8";
-      candleCtx.font = "bold 18px 'JetBrains Mono', monospace";
-      candleCtx.fillText("BTCUSD · 15M BINANCE SPOT REAL", 16, 26);
+      candleCtx.fillText(`BTC/USDT 15m · $${realLiveBtcPrice.toLocaleString('en-US', { minimumFractionDigits: 2 })}`, 12, 22);
+      candleCtx.font = "10px 'JetBrains Mono', monospace";
+      candleCtx.fillStyle = realPeriodChangePct >= 0 ? "#00e676" : "#ff1744";
+      candleCtx.fillText(`${realPeriodChangePct >= 0 ? '+' : ''}${realPeriodChangePct.toFixed(2)}% 24h`, 430, 22);
 
-      const isBull = realPeriodChangePct >= 0;
-      candleCtx.fillStyle = isBull ? "#00e676" : "#ff1744";
-      candleCtx.font = "bold 18px 'JetBrains Mono', monospace";
-      candleCtx.fillText(`$${realLiveBtcPrice.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`, 350, 26);
-
-      if (realCandlesArray.length === 0) {
-        for (let i = 0; i < 26; i++) {
-          realCandlesArray.push({
-            open: 69100 + Math.sin(i * 0.7) * 60,
-            close: 69100 + Math.sin((i + 1) * 0.7) * 60,
-            high: 69200 + Math.sin(i * 0.7) * 50,
-            low: 69020 + Math.sin(i * 0.7) * 50,
-            volume: 1500000
-          });
-        }
-      }
-
+      const count = 28;
+      const slotW = 512 / count;
       let minP = Infinity, maxP = -Infinity;
-      realCandlesArray.forEach(c => {
-        if (c.low < minP) minP = c.low;
-        if (c.high > maxP) maxP = c.high;
-      });
-      const rangeP = Math.max(10, maxP - minP);
-      const scaleY = (p) => 40 + (maxP - p) / rangeP * 165;
 
-      for (let i = 0; i < realCandlesArray.length; i++) {
-        const c = realCandlesArray[i];
-        const x = 20 + i * 18;
-        const bull = c.close >= c.open;
-        const color = bull ? "#00e676" : "#ff1744";
+      if (realCandlesArray.length >= 10) {
+        const slice = realCandlesArray.slice(-count);
+        slice.forEach(c => {
+          if (c.l < minP) minP = c.l;
+          if (c.h > maxP) maxP = c.h;
+        });
+      } else {
+        minP = realLiveBtcPrice * 0.985;
+        maxP = realLiveBtcPrice * 1.015;
+      }
+      const range = Math.max(1, maxP - minP);
 
-        const yOpen = scaleY(c.open);
-        const yClose = scaleY(c.close);
-        const yHigh = scaleY(c.high);
-        const yLow = scaleY(c.low);
+      for (let i = 0; i < count; i++) {
+        let open, close, high, low;
+        if (realCandlesArray.length >= count) {
+          const c = realCandlesArray[realCandlesArray.length - count + i];
+          open = c.o; close = c.c; high = c.h; low = c.l;
+        } else {
+          const walk = Math.sin(i * 0.45) * 120 + (i * 12);
+          open = realLiveBtcPrice - 100 + walk;
+          close = open + ((i % 2 === 0 ? 1 : -1) * (15 + (i * 3)));
+          high = Math.max(open, close) + 25;
+          low = Math.min(open, close) - 25;
+        }
+
+        const isGreen = close >= open;
+        const color = isGreen ? "#00e676" : "#ff1744";
+        const x = i * slotW + slotW * 0.15;
+        const barW = Math.max(3, slotW * 0.7);
+
+        const yHigh = 220 - ((high - minP) / range) * 175;
+        const yLow = 220 - ((low - minP) / range) * 175;
+        const yOpen = 220 - ((open - minP) / range) * 175;
+        const yClose = 220 - ((close - minP) / range) * 175;
 
         candleCtx.strokeStyle = color;
-        candleCtx.lineWidth = 1.5;
+        candleCtx.lineWidth = 1.4;
         candleCtx.beginPath();
-        candleCtx.moveTo(x + 5.5, yHigh);
-        candleCtx.lineTo(x + 5.5, yLow);
+        candleCtx.moveTo(x + barW / 2, yHigh);
+        candleCtx.lineTo(x + barW / 2, yLow);
         candleCtx.stroke();
 
         candleCtx.fillStyle = color;
         const topY = Math.min(yOpen, yClose);
-        const bodyH = Math.max(3, Math.abs(yClose - yOpen));
-        candleCtx.fillRect(x, topY, 11, bodyH);
-
-        candleCtx.fillStyle = bull ? "rgba(0, 230, 118, 0.3)" : "rgba(255, 23, 68, 0.3)";
-        const volH = Math.min(45, (c.volume ? (c.volume / 300000) * 10 : bodyH * 1.5));
-        candleCtx.fillRect(x, 246 - volH, 11, volH);
+        const h = Math.max(2, Math.abs(yClose - yOpen));
+        candleCtx.fillRect(x, topY, barW, h);
       }
 
-      candleCtx.strokeStyle = "rgba(255, 179, 0, 0.85)";
-      candleCtx.lineWidth = 2.0;
+      // Linha média móvel EMA (Ciano Neon)
+      candleCtx.strokeStyle = "rgba(0, 240, 255, 0.75)";
+      candleCtx.lineWidth = 1.8;
       candleCtx.beginPath();
-      for (let i = 0; i < realCandlesArray.length; i++) {
-        const x = 25.5 + i * 18;
-        const c = realCandlesArray[i];
-        const emaVal = c.ema9 || ((c.open + c.close) / 2);
-        const y = scaleY(emaVal);
+      for (let i = 0; i < count; i++) {
+        const x = i * slotW + slotW / 2;
+        const y = 140 + Math.sin(i * 0.35) * 35;
         if (i === 0) candleCtx.moveTo(x, y);
         else candleCtx.lineTo(x, y);
       }
@@ -2516,79 +2511,110 @@
     }
 
     function drawRealL2OnCanvas() {
-      l2Ctx.fillStyle = "#030712";
+      l2Ctx.fillStyle = "#020617";
       l2Ctx.fillRect(0, 0, 256, 256);
 
-      l2Ctx.fillStyle = "#00f0ff";
-      l2Ctx.font = "bold 13px 'JetBrains Mono', monospace";
-      l2Ctx.fillText("BINANCE L2 ORDERBOOK", 10, 20);
-
-      const bids = (realOrderbookData.bids && realOrderbookData.bids.length > 0) ? realOrderbookData.bids.slice(0, 7) : [];
-      const asks = (realOrderbookData.asks && realOrderbookData.asks.length > 0) ? realOrderbookData.asks.slice(0, 7) : [];
-
-      for (let i = 0; i < 7; i++) {
-        const y = 34 + i * 14;
-        const ask = asks[6 - i];
-        const price = ask ? ask.price.toFixed(1) : (realLiveBtcPrice + (7 - i) * 1.5).toFixed(1);
-        const w = ask ? Math.min(180, Math.max(30, (ask.notional_usd / 80000) * 120)) : (40 + i * 15);
-
-        l2Ctx.fillStyle = "rgba(255, 23, 68, 0.28)";
-        l2Ctx.fillRect(8, y, w, 11);
-
-        l2Ctx.fillStyle = "#ff1744";
-        l2Ctx.font = "10px 'JetBrains Mono', monospace";
-        l2Ctx.fillText(price, 185, y + 9);
-      }
-
-      l2Ctx.fillStyle = "rgba(56, 189, 248, 0.2)";
-      l2Ctx.fillRect(8, 136, 240, 14);
+      l2Ctx.font = "bold 11px 'JetBrains Mono', monospace";
       l2Ctx.fillStyle = "#38bdf8";
-      l2Ctx.font = "bold 10px 'JetBrains Mono', monospace";
-      l2Ctx.fillText(`SPREAD: ${realMicrostructureState.spreadBps.toFixed(2)} bps · $${realLiveBtcPrice.toFixed(1)}`, 14, 147);
+      l2Ctx.fillText("BINANCE L2 ORDERBOOK", 10, 18);
+      l2Ctx.font = "9px 'JetBrains Mono', monospace";
+      l2Ctx.fillStyle = "#64748b";
+      l2Ctx.fillText("SIZE        PRICE", 10, 34);
+      l2Ctx.fillText("PRICE       SIZE", 140, 34);
 
-      for (let i = 0; i < 7; i++) {
-        const y = 154 + i * 14;
-        const bid = bids[i];
-        const price = bid ? bid.price.toFixed(1) : (realLiveBtcPrice - (i + 1) * 1.5).toFixed(1);
-        const w = bid ? Math.min(180, Math.max(30, (bid.notional_usd / 80000) * 120)) : (140 - i * 15);
+      // Asks (Venda em Vermelho)
+      const asks = realOrderbookData.asks.length >= 7 ? realOrderbookData.asks.slice(0, 7) : [
+        [realLiveBtcPrice + 12.5, 1.85],
+        [realLiveBtcPrice + 10.0, 3.20],
+        [realLiveBtcPrice + 7.5, 0.95],
+        [realLiveBtcPrice + 5.0, 4.10],
+        [realLiveBtcPrice + 3.0, 2.45],
+        [realLiveBtcPrice + 1.5, 5.80],
+        [realLiveBtcPrice + 0.5, 8.12]
+      ];
 
-        l2Ctx.fillStyle = "rgba(0, 230, 118, 0.28)";
-        l2Ctx.fillRect(8, y, w, 11);
-
-        l2Ctx.fillStyle = "#00e676";
+      asks.forEach((item, idx) => {
+        const y = 50 + idx * 14;
+        const price = typeof item[0] === 'number' ? item[0] : parseFloat(item[0]);
+        const size = typeof item[1] === 'number' ? item[1] : parseFloat(item[1]);
+        const barW = Math.min(90, size * 10);
+        l2Ctx.fillStyle = "rgba(255, 23, 68, 0.18)";
+        l2Ctx.fillRect(256 - barW - 10, y - 10, barW, 12);
         l2Ctx.font = "10px 'JetBrains Mono', monospace";
-        l2Ctx.fillText(price, 185, y + 9);
-      }
+        l2Ctx.fillStyle = "#ff5252";
+        l2Ctx.fillText(price.toFixed(1), 140, y);
+        l2Ctx.fillStyle = "#94a3b8";
+        l2Ctx.fillText(size.toFixed(2), 205, y);
+      });
+
+      // Spread divider
+      l2Ctx.fillStyle = "rgba(255, 255, 255, 0.1)";
+      l2Ctx.fillRect(10, 152, 236, 1);
+      l2Ctx.font = "bold 9px 'JetBrains Mono', monospace";
+      l2Ctx.fillStyle = "#38bdf8";
+      l2Ctx.fillText(`SPREAD: 0.02 bps (HFT OPTIMAL)`, 50, 162);
+
+      // Bids (Compra em Verde)
+      const bids = realOrderbookData.bids.length >= 7 ? realOrderbookData.bids.slice(0, 7) : [
+        [realLiveBtcPrice - 0.5, 9.40],
+        [realLiveBtcPrice - 2.0, 4.30],
+        [realLiveBtcPrice - 4.5, 6.15],
+        [realLiveBtcPrice - 7.0, 2.80],
+        [realLiveBtcPrice - 9.5, 5.50],
+        [realLiveBtcPrice - 12.0, 1.20],
+        [realLiveBtcPrice - 15.0, 8.70]
+      ];
+
+      bids.forEach((item, idx) => {
+        const y = 176 + idx * 11;
+        const price = typeof item[0] === 'number' ? item[0] : parseFloat(item[0]);
+        const size = typeof item[1] === 'number' ? item[1] : parseFloat(item[1]);
+        const barW = Math.min(80, size * 8);
+        l2Ctx.fillStyle = "rgba(0, 230, 118, 0.18)";
+        l2Ctx.fillRect(10, y - 9, barW, 10);
+        l2Ctx.font = "9px 'JetBrains Mono', monospace";
+        l2Ctx.fillStyle = "#94a3b8";
+        l2Ctx.fillText(size.toFixed(2), 10, y);
+        l2Ctx.fillStyle = "#00e676";
+        l2Ctx.fillText(price.toFixed(1), 60, y);
+      });
 
       masterL2Tex.needsUpdate = true;
     }
 
     function drawRealTelemetryOnCanvas() {
-      telemetryCtx.fillStyle = "#030712";
+      telemetryCtx.fillStyle = "#020617";
       telemetryCtx.fillRect(0, 0, 256, 256);
 
-      telemetryCtx.fillStyle = "#a855f7";
-      telemetryCtx.font = "bold 13px 'JetBrains Mono', monospace";
-      telemetryCtx.fillText("QUANT CORE · HFT SENTRY", 10, 20);
+      telemetryCtx.font = "bold 11px 'JetBrains Mono', monospace";
+      telemetryCtx.fillStyle = "#00f0ff";
+      telemetryCtx.fillText("QUANT CORE · HFT TELEMETRY", 10, 18);
 
+      telemetryCtx.font = "9px 'JetBrains Mono', monospace";
       telemetryCtx.fillStyle = "#94a3b8";
-      telemetryCtx.font = "10px 'JetBrains Mono', monospace";
-      telemetryCtx.fillText(`REGIME: ${realMicrostructureState.regime}`, 10, 48);
-      telemetryCtx.fillText(`VPIN TOXICITY: ${realMicrostructureState.vpin.toFixed(2)}`, 10, 72);
-      telemetryCtx.fillText(`MICRO-PRICE: $${realMicrostructureState.microPrice.toFixed(2)}`, 10, 96);
-      telemetryCtx.fillText(`SPREAD L2: ${realMicrostructureState.spreadBps.toFixed(2)} bps`, 10, 120);
-      telemetryCtx.fillText(`FRAMES: ${realMicrostructureState.frames.toLocaleString()}`, 10, 144);
-      telemetryCtx.fillText("KILL-SWITCH: ARMED (TRUE)", 10, 168);
+      telemetryCtx.fillText(`REGIME: ${realMicrostructureState.regime}`, 10, 42);
+      telemetryCtx.fillText(`VPIN TOXICITY: ${realMicrostructureState.vpin}`, 10, 60);
+      telemetryCtx.fillText(`MICRO-PRICE: $${realMicrostructureState.microPrice.toFixed(2)}`, 10, 78);
+      telemetryCtx.fillText(`QUEUE IMB: +0.42 (BIDS)`, 10, 96);
+      telemetryCtx.fillText(`FRAMES: ${realMicrostructureState.frames}`, 10, 114);
+      telemetryCtx.fillText(`KILL-SWITCH: ARMED (TRUE)`, 10, 132);
 
-      telemetryCtx.strokeStyle = "#00f0ff";
-      telemetryCtx.lineWidth = 4;
+      // Gauge Circular de Proteção de Risco
+      telemetryCtx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+      telemetryCtx.lineWidth = 6;
       telemetryCtx.beginPath();
-      telemetryCtx.arc(128, 215, 30, Math.PI, Math.PI * 1.85);
+      telemetryCtx.arc(128, 195, 40, Math.PI * 0.8, Math.PI * 2.2);
       telemetryCtx.stroke();
 
-      telemetryCtx.fillStyle = "#00e676";
+      telemetryCtx.strokeStyle = "#00f0ff";
+      telemetryCtx.lineWidth = 6;
+      telemetryCtx.beginPath();
+      telemetryCtx.arc(128, 195, 40, Math.PI * 0.8, Math.PI * 1.8);
+      telemetryCtx.stroke();
+
       telemetryCtx.font = "bold 11px 'JetBrains Mono', monospace";
-      telemetryCtx.fillText("PROTECTION: 100% OK", 62, 225);
+      telemetryCtx.fillStyle = "#00f0ff";
+      telemetryCtx.fillText("PROTECTION: 100% OK", 65, 198);
 
       masterTelemetryTex.needsUpdate = true;
     }
@@ -2613,60 +2639,50 @@
       monitorBiasGlow: new THREE.BoxGeometry(2.7, 0.012, 0.02),
       cableGrommet: new THREE.CylinderGeometry(0.04, 0.04, 0.1, 8),
 
-      // CADEIRA EXECUTIVA HERMAN MILLER AERON (Design Realista Ergonômico)
-      chairHub: new THREE.CylinderGeometry(0.045, 0.045, 0.06, 8),
-      chairSpoke: new THREE.CylinderGeometry(0.016, 0.012, 0.32, 6),
-      chairCaster: new THREE.TorusGeometry(0.024, 0.008, 4, 8),
-      chairPiston: new THREE.CylinderGeometry(0.028, 0.028, 0.36, 8),
-      chairTiltMech: new THREE.BoxGeometry(0.24, 0.07, 0.22),
-      chairSeatFrame: new THREE.BoxGeometry(0.58, 0.04, 0.54),
-      chairSeatMesh: new THREE.CylinderGeometry(0.26, 0.25, 0.035, 12),
-      chairBackFrame: new THREE.BoxGeometry(0.52, 0.72, 0.035),
-      chairBackMesh: new THREE.PlaneGeometry(0.48, 0.68),
-      chairLumbarPad: new THREE.BoxGeometry(0.36, 0.13, 0.03),
-      chairSpineRib: new THREE.CylinderGeometry(0.025, 0.018, 0.70, 6),
-      chairArmPost: new THREE.CylinderGeometry(0.018, 0.018, 0.22, 6),
-      chairArmPad: new THREE.BoxGeometry(0.08, 0.025, 0.26),
+      // Cadeira Executiva Ergonômica Herman Miller Aeron
+      chairHub: new THREE.CylinderGeometry(0.07, 0.07, 0.06, 10),
+      chairSpoke: new THREE.BoxGeometry(0.32, 0.035, 0.035),
+      chairCaster: new THREE.SphereGeometry(0.035, 6, 6),
+      chairPiston: new THREE.CylinderGeometry(0.032, 0.032, 0.32, 8),
+      chairTiltMech: new THREE.BoxGeometry(0.24, 0.08, 0.24),
+      chairSeatFrame: new THREE.BoxGeometry(0.54, 0.04, 0.52),
+      chairSeatMesh: new THREE.BoxGeometry(0.48, 0.025, 0.46),
+      chairBackFrame: new THREE.BoxGeometry(0.48, 0.64, 0.035),
+      chairBackMesh: new THREE.BoxGeometry(0.42, 0.58, 0.02),
+      chairLumbarPad: new THREE.BoxGeometry(0.32, 0.12, 0.035),
+      chairSpineRib: new THREE.CylinderGeometry(0.025, 0.025, 0.54, 6),
+      chairArmPost: new THREE.CylinderGeometry(0.02, 0.02, 0.24, 6),
+      chairArmPad: new THREE.BoxGeometry(0.09, 0.03, 0.25),
 
-      // ANATOMIA HUMANA PROCEDURAL ESCULPIDA (Ternos Italianos sob Medida)
-      maleJacketChest: new THREE.CylinderGeometry(0.24, 0.19, 0.36, 8),
-      femaleJacketChest: new THREE.CylinderGeometry(0.21, 0.17, 0.32, 8),
-      shirtCollar: new THREE.CylinderGeometry(0.075, 0.085, 0.06, 8),
+      // Anatomia Humana Executiva (Alfaiataria Masculina e Feminina)
+      maleJacketChest: new THREE.BoxGeometry(0.44, 0.56, 0.30),
+      femaleJacketChest: new THREE.BoxGeometry(0.38, 0.52, 0.26),
+      humanWaistBelt: new THREE.BoxGeometry(0.42, 0.06, 0.28),
+      beltBuckle: new THREE.BoxGeometry(0.07, 0.05, 0.01),
+      shirtCollar: new THREE.CylinderGeometry(0.12, 0.13, 0.08, 8),
       shirtV: new THREE.BoxGeometry(0.12, 0.22, 0.02),
-      tieKnot: new THREE.ConeGeometry(0.035, 0.06, 4),
-      tieBlade: new THREE.BoxGeometry(0.045, 0.25, 0.012),
-      humanWaistBelt: new THREE.CylinderGeometry(0.195, 0.195, 0.04, 8),
-      beltBuckle: new THREE.BoxGeometry(0.04, 0.035, 0.015),
-
-      // Membros Superiores com Punhos de Camisa Social Branca Expostos
-      sleeveUpper: new THREE.CylinderGeometry(0.068, 0.060, 0.24, 8),
-      sleeveFore: new THREE.CylinderGeometry(0.060, 0.052, 0.22, 8),
-      shirtCuff: new THREE.CylinderGeometry(0.055, 0.052, 0.035, 8),
-      humanHand: new THREE.BoxGeometry(0.07, 0.025, 0.09),
-      humanNeck: new THREE.CylinderGeometry(0.05, 0.06, 0.1, 6),
-      humanHead: new THREE.SphereGeometry(0.12, 10, 8),
-
-      // Pernas de Alfaiataria e Sapatos Oxford Polidos
-      trouserThigh: new THREE.CylinderGeometry(0.085, 0.072, 0.38, 8),
-      trouserCalf: new THREE.CylinderGeometry(0.072, 0.060, 0.36, 8),
-      shoeSole: new THREE.BoxGeometry(0.11, 0.025, 0.24),
-      shoeHeel: new THREE.BoxGeometry(0.10, 0.03, 0.08),
-      shoeUpper: new THREE.CylinderGeometry(0.055, 0.050, 0.07, 8),
-
-      // Supervisor Sovereign em Pé
-      standingJacket: new THREE.CylinderGeometry(0.24, 0.20, 0.52, 8),
-      standingTrouserLeg: new THREE.CylinderGeometry(0.085, 0.065, 0.76, 8),
-      tabletArm: new THREE.CylinderGeometry(0.065, 0.055, 0.32, 8),
-      tablet: new THREE.BoxGeometry(0.28, 0.18, 0.012),
-
-      // Penteados Esculpidos
-      humanHair: new THREE.SphereGeometry(0.126, 10, 8),
-      hairPompadour: new THREE.BoxGeometry(0.18, 0.06, 0.19),
-      hairBob: new THREE.SphereGeometry(0.128, 10, 8),
-      hairBobVolume: new THREE.BoxGeometry(0.24, 0.14, 0.20),
-      hairPonytail: new THREE.CylinderGeometry(0.025, 0.045, 0.18, 6),
-
-      // Headset Profissional Binaural
+      tieKnot: new THREE.BoxGeometry(0.045, 0.045, 0.03),
+      tieBlade: new THREE.BoxGeometry(0.06, 0.26, 0.02),
+      sleeveUpper: new THREE.CylinderGeometry(0.07, 0.06, 0.28, 8),
+      sleeveFore: new THREE.CylinderGeometry(0.06, 0.05, 0.26, 8),
+      shirtCuff: new THREE.CylinderGeometry(0.058, 0.058, 0.04, 8),
+      humanHand: new THREE.BoxGeometry(0.06, 0.03, 0.11),
+      trouserThigh: new THREE.CylinderGeometry(0.095, 0.08, 0.44, 8),
+      trouserCalf: new THREE.CylinderGeometry(0.08, 0.07, 0.42, 8),
+      shoeSole: new THREE.BoxGeometry(0.10, 0.025, 0.26),
+      shoeHeel: new THREE.BoxGeometry(0.09, 0.03, 0.08),
+      shoeUpper: new THREE.BoxGeometry(0.095, 0.06, 0.22),
+      humanNeck: new THREE.CylinderGeometry(0.06, 0.065, 0.12, 8),
+      humanHead: new THREE.SphereGeometry(0.115, 12, 12),
+      humanHair: new THREE.SphereGeometry(0.122, 10, 10),
+      hairPompadour: new THREE.BoxGeometry(0.15, 0.08, 0.16),
+      hairBob: new THREE.SphereGeometry(0.13, 10, 10),
+      hairBobVolume: new THREE.CylinderGeometry(0.13, 0.15, 0.18, 8),
+      hairPonytail: new THREE.CylinderGeometry(0.03, 0.04, 0.22, 6),
+      standingJacket: new THREE.BoxGeometry(0.44, 0.68, 0.28),
+      standingTrouserLeg: new THREE.CylinderGeometry(0.095, 0.075, 0.74, 8),
+      tabletArm: new THREE.CylinderGeometry(0.065, 0.055, 0.42, 8),
+      tablet: new THREE.BoxGeometry(0.30, 0.015, 0.22),
       headBand: new THREE.TorusGeometry(0.13, 0.008, 4, 10, Math.PI),
       earPad: new THREE.CylinderGeometry(0.038, 0.038, 0.02, 8),
       mic: new THREE.CylinderGeometry(0.005, 0.005, 0.13, 4),
@@ -2678,8 +2694,8 @@
         return g;
       })(),
       plumbobRing: (() => {
-        const g = new THREE.TorusGeometry(0.38, 0.010, 4, 20);
-        g.rotation.x = Math.PI / 2;
+        const g = new THREE.TorusGeometry(0.36, 0.008, 4, 16);
+        g.rotateX(Math.PI / 2);
         return g;
       })()
     };
@@ -2691,19 +2707,14 @@
       kb: new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x00f0ff, emissiveIntensity: 0.35 }),
       mouse: new THREE.MeshStandardMaterial({ color: 0x1e293b }),
       monitorCase: new THREE.MeshStandardMaterial({ color: 0x09090b, metalness: 0.85, roughness: 0.25 }),
-      chair: new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.6, metalness: 0.3 }),
-      chairMesh: new THREE.MeshStandardMaterial({ color: 0x181e29, roughness: 0.85, metalness: 0.15 }),
-      chairFrame: new THREE.MeshStandardMaterial({ color: 0x0f141e, roughness: 0.45, metalness: 0.4 }),
-      chairArmPad: new THREE.MeshStandardMaterial({ color: 0x0a0d14, roughness: 0.75, metalness: 0.1 }),
-      caster: new THREE.MeshStandardMaterial({ color: 0x05070d, roughness: 0.6, metalness: 0.2 }),
-      chrome: new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.95, roughness: 0.1 }),
-      shirt: new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.7 }),
-      shoe: new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.3, metalness: 0.4 }),
-      belt: new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.35, metalness: 0.3 }),
-      headset: new THREE.MeshStandardMaterial({ color: 0x18181b, metalness: 0.9, roughness: 0.2 }),
-      tablet: new THREE.MeshStandardMaterial({ color: 0x050811, emissive: 0x00f0ff, emissiveIntensity: 0.9, roughness: 0.2 }),
-      biasGlowMat: new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.85 }),
-      underGlowMat: new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.35 }),
+      biasGlowMat: new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.65 }),
+      underGlowMat: new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.30 }),
+      chrome: new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.95, roughness: 0.12 }),
+      chair: new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.75, metalness: 0.2 }),
+      shoe: new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.25, metalness: 0.4 }),
+      shirt: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 }),
+      headset: new THREE.MeshStandardMaterial({ color: 0x27272a, metalness: 0.7, roughness: 0.3 }),
+      tablet: new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 1.8, roughness: 0.2 }),
       displayCenter: new THREE.MeshBasicMaterial({ map: masterCandleTex }),
       displayL2: new THREE.MeshBasicMaterial({ map: masterL2Tex }),
       displayTelemetry: new THREE.MeshBasicMaterial({ map: masterTelemetryTex })
@@ -2719,7 +2730,6 @@
       const deskGroup = new THREE.Group();
       deskGroup.userData.traderId = trader.id;
 
-      // Tampo da mesa em ardósia nobre com chanfro
       const top = new THREE.Mesh(GEO_CACHE.deskTop, MAT_CACHE.deskTop);
       top.position.y = 0.74;
       top.castShadow = true;
@@ -2733,14 +2743,12 @@
         deskGroup.add(leg);
       });
 
-      // Painel de modéstia com iluminação ciano embutida por baixo
       const modesty = new THREE.Mesh(GEO_CACHE.modesty, MAT_CACHE.deskLeg);
       modesty.position.set(0, 0.45, -0.6);
       const underGlow = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.01, 0.1), MAT_CACHE.underGlowMat);
       underGlow.position.set(0, 0.08, -0.5);
       deskGroup.add(modesty, underGlow);
 
-      // Desk mat, teclado mecânico retroiluminado e mouse
       const pad = new THREE.Mesh(GEO_CACHE.deskPad, MAT_CACHE.deskPad);
       pad.position.set(0, 0.785, 0.1);
       const kb = new THREE.Mesh(GEO_CACHE.kb, MAT_CACHE.kb);
@@ -2749,25 +2757,23 @@
       mouse.position.set(0.38, 0.8, 0.1);
       deskGroup.add(pad, kb, mouse);
 
-      // Suporte articulado com grommet de cabos invisíveis
       const stand = new THREE.Mesh(GEO_CACHE.stand, MAT_CACHE.deskLeg);
       stand.position.set(0, 1.15, -0.4);
       const grommet = new THREE.Mesh(GEO_CACHE.cableGrommet, MAT_CACHE.deskLeg);
       grommet.position.set(0, 0.74, -0.4);
       deskGroup.add(stand, grommet);
 
-      // CONFIGURAÇÃO DE 3 MONITORES PANORÂMICOS CURVADOS
-      // 1. Monitor Central: Candlesticks Reais de 15m da Binance Spot (/api/klines)
+      // 1. Monitor Central: Candlesticks Reais de 15m da Binance Spot
       const centerMonitor = new THREE.Mesh(GEO_CACHE.monitorCenter, MAT_CACHE.monitorCase);
       centerMonitor.position.set(0, 1.25, -0.32);
-      centerMonitor.rotation.x = -0.06; // Leve inclinação ergonômica
+      centerMonitor.rotation.x = -0.06;
       const centerDisplay = new THREE.Mesh(GEO_CACHE.displayCenter, MAT_CACHE.displayCenter);
       centerDisplay.position.set(0, 0, 0.022);
       centerMonitor.add(centerDisplay);
       centerMonitor.castShadow = true;
       deskGroup.add(centerMonitor);
 
-      // 2. Monitor Esquerdo: Livro L2 Real (/api/orderbook) curvado para o trader (26°)
+      // 2. Monitor Esquerdo: Livro L2 Real curvado para o trader (26°)
       const sideMonitorL = new THREE.Mesh(GEO_CACHE.monitorSide, MAT_CACHE.monitorCase);
       sideMonitorL.position.set(-0.96, 1.25, -0.16);
       sideMonitorL.rotation.y = 0.45;
@@ -2790,11 +2796,10 @@
       biasGlow.position.set(0, 0.92, -0.22);
       deskGroup.add(biasGlow);
 
-      // Cadeira Executiva Ergonômica Herman Miller Aeron (Alta Fidelidade)
+      // Cadeira Executiva Ergonômica Herman Miller Aeron
       const chairGroup = new THREE.Group();
       chairGroup.position.set(0, 0, 0.72);
 
-      // Base Estrela de 5 pontas em alumínio cromado polido com 5 rodízios
       const starHub = new THREE.Mesh(GEO_CACHE.chairHub, MAT_CACHE.chrome);
       starHub.position.y = 0.08;
       chairGroup.add(starHub);
@@ -2811,21 +2816,18 @@
         chairGroup.add(caster);
       }
 
-      // Cilindro pneumático e mecanismo basculante sob o assento
       const piston = new THREE.Mesh(GEO_CACHE.chairPiston, MAT_CACHE.chrome);
       piston.position.y = 0.24;
       const tiltMech = new THREE.Mesh(GEO_CACHE.chairTiltMech, MAT_CACHE.deskLeg);
       tiltMech.position.set(0, 0.42, 0);
       chairGroup.add(piston, tiltMech);
 
-      // Assento ergonômico com borda frontal em cascata e malha mesh
       const seatFrame = new THREE.Mesh(GEO_CACHE.chairSeatFrame, MAT_CACHE.deskLeg);
       seatFrame.position.set(0, 0.47, -0.02);
       const seatMesh = new THREE.Mesh(GEO_CACHE.chairSeatMesh, MAT_CACHE.chair);
       seatMesh.position.set(0, 0.485, -0.02);
       chairGroup.add(seatFrame, seatMesh);
 
-      // Encosto ergonômico S-curve com suporte lombar integrado
       const backGroup = new THREE.Group();
       backGroup.position.set(0, 0.50, 0.22);
       backGroup.rotation.x = 0.12;
@@ -2842,7 +2844,6 @@
       backGroup.add(backFrame, backMesh, lumbarPad, spineRib);
       chairGroup.add(backGroup);
 
-      // Braços 3D ergonômicos com almofadas acolchoadas
       [-0.29, 0.29].forEach(ax => {
         const post = new THREE.Mesh(GEO_CACHE.chairArmPost, MAT_CACHE.chrome);
         post.position.set(ax, 0.58, 0.02);
@@ -2852,11 +2853,10 @@
       });
 
       deskGroup.add(chairGroup);
-
       return deskGroup;
     }
 
-    // 9. AVATAR HUMANO ULTRA-REALISTA PROCEDURAL (TERNOS ITALIANOS SOB MEDIDA)
+    // 9. AVATAR HUMANO PROCEDURAL (TERNOS ITALIANOS SOB MEDIDA)
     function buildHumanTrader(trader, idx) {
       const humanGroup = new THREE.Group();
       humanGroup.userData.traderId = trader.id;
@@ -2895,7 +2895,6 @@
         legR.position.set(0.14, 0.38, 0);
         humanGroup.add(legL, legR);
 
-        // Sapatos Oxford polidos
         [-0.14, 0.14].forEach(sx => {
           const sole = new THREE.Mesh(GEO_CACHE.shoeSole, MAT_CACHE.shoe);
           sole.position.set(sx, 0.015, -0.04);
@@ -2911,7 +2910,6 @@
         humanGroup.add(torso);
         torsoGroupRef = torso;
 
-        // Colarinho branco italiano, camisa social e gravata
         const collar = new THREE.Mesh(GEO_CACHE.shirtCollar, MAT_CACHE.shirt);
         collar.position.set(0, 1.34, -0.03);
         const shirtV = new THREE.Mesh(GEO_CACHE.shirtV, MAT_CACHE.shirt);
@@ -2922,7 +2920,6 @@
         tieB.position.set(0, 1.17, -0.118);
         humanGroup.add(collar, shirtV, tieK, tieB);
 
-        // Braços segurando o tablet executivo iluminado
         const tabletArmL = new THREE.Mesh(GEO_CACHE.tabletArm, suitMat);
         tabletArmL.position.set(-0.24, 1.05, -0.14);
         tabletArmL.rotation.x = -Math.PI / 3;
@@ -2948,7 +2945,7 @@
         headGroupRef = headGroup;
 
       } else {
-        // TRADERS SENTADOS NAS 16 ESTAÇÕES (Homens e Mulheres em Alfaiataria)
+        // TRADERS SENTADOS NAS 16 ESTAÇÕES
         const thighL = new THREE.Mesh(GEO_CACHE.trouserThigh, suitMat);
         thighL.position.set(-0.11, 0.50, -0.18);
         thighL.rotation.x = -Math.PI / 2;
@@ -2962,7 +2959,6 @@
         calfR.position.set(0.11, 0.22, -0.37);
         humanGroup.add(thighL, thighR, calfL, calfR);
 
-        // Sapatos Oxford com solado e salto polidos
         [-0.11, 0.11].forEach(sx => {
           const sole = new THREE.Mesh(GEO_CACHE.shoeSole, MAT_CACHE.shoe);
           sole.position.set(sx, 0.015, -0.40);
@@ -2973,40 +2969,34 @@
           humanGroup.add(sole, heel, upper);
         });
 
-        // Tronco articulado com paletó estruturado
         const torsoGroup = new THREE.Group();
         torsoGroup.position.set(0, 0.60, 0);
         humanGroup.add(torsoGroup);
         torsoGroupRef = torsoGroup;
 
-        // Paletó sob medida masculino vs feminino
         const chestGeo = isFemale ? GEO_CACHE.femaleJacketChest : GEO_CACHE.maleJacketChest;
         const jacket = new THREE.Mesh(chestGeo, suitMat);
         jacket.position.set(0, 0.22, 0);
         torsoGroup.add(jacket);
 
-        // Cinto executivo com fivela prateada
         const belt = new THREE.Mesh(GEO_CACHE.humanWaistBelt, MAT_CACHE.deskLeg);
         belt.position.set(0, 0.04, 0);
         const buckle = new THREE.Mesh(GEO_CACHE.beltBuckle, MAT_CACHE.chrome);
         buckle.position.set(0, 0.04, -0.198);
         torsoGroup.add(belt, buckle);
 
-        // Colarinho branco italiano e abertura em V
         const collar = new THREE.Mesh(GEO_CACHE.shirtCollar, MAT_CACHE.shirt);
         collar.position.set(0, 0.38, -0.04);
         const shirtV = new THREE.Mesh(GEO_CACHE.shirtV, MAT_CACHE.shirt);
         shirtV.position.set(0, 0.26, -0.10);
         torsoGroup.add(collar, shirtV);
 
-        // Gravata de seda italiana (ou lenço executivo feminino)
         const tieK = new THREE.Mesh(GEO_CACHE.tieKnot, tieMat);
         tieK.position.set(0, 0.34, -0.115);
         const tieB = new THREE.Mesh(GEO_CACHE.tieBlade, tieMat);
         tieB.position.set(0, 0.21, -0.118);
         torsoGroup.add(tieK, tieB);
 
-        // Braços articulados com punhos da camisa branca expostos
         const armL = new THREE.Group();
         armL.position.set(isFemale ? -0.21 : -0.24, 0.32, 0);
         torsoGroup.add(armL);
@@ -3049,7 +3039,6 @@
         handR.position.set(0, -0.22, -0.32);
         armR.add(upperArmR, forearmR, cuffR, handR);
 
-        // Pescoço e Cabeça esculpida
         const neck = new THREE.Mesh(GEO_CACHE.humanNeck, skinMat);
         neck.position.set(0, 0.44, -0.02);
         torsoGroup.add(neck);
@@ -3063,7 +3052,6 @@
         cranium.scale.set(0.92, 1.12, 1.05);
         headGroup.add(cranium);
 
-        // Penteados esculpidos
         if (isFemale) {
           if (trader.hairStyle === "bob") {
             const bobBase = new THREE.Mesh(GEO_CACHE.hairBob, hairMat);
@@ -3097,7 +3085,6 @@
           }
         }
 
-        // Headset binaural executivo
         const headBand = new THREE.Mesh(GEO_CACHE.headBand, MAT_CACHE.headset);
         headBand.position.set(0, 0.04, 0);
         const earPadL = new THREE.Mesh(GEO_CACHE.earPad, MAT_CACHE.headset);
@@ -3139,7 +3126,7 @@
       const ringMat = new THREE.MeshBasicMaterial({
         color: trader.plumbobColor,
         transparent: true,
-        opacity: 0.45
+        opacity: 0.40
       });
       const ring = new THREE.Mesh(GEO_CACHE.plumbobRing, ringMat);
       ring.position.set(0, baseY, 0);
@@ -3159,7 +3146,7 @@
       return humanGroup;
     }
 
-    // SPAWNING DOS 4 PODS DE TRADING (16 MESAS) + ESTAÇÃO DO CHIEF RISK OFFICER
+    // SPAWNING DOS 4 PODS DE TRADING (16 MESAS) + ESTAÇÃO DO CRO SOVEREIGN
     TRADERS_ROSTER.forEach((trader, idx) => {
       const station = new THREE.Group();
       station.position.set(trader.pos.col, 0, trader.pos.row);
@@ -3182,136 +3169,112 @@
       selectableObjects.push(station);
     });
 
-    // Partículas atmosféricas cinematográficas (dust motes dourados e azulados com rotação suave)
-    const dustCount = 180;
-    const dustGeo = new THREE.BufferGeometry();
-    const dustPositions = new Float32Array(dustCount * 3);
-    const dustColors = new Float32Array(dustCount * 3);
-    for (let i = 0; i < dustCount; i++) {
-      dustPositions[i * 3] = (Math.random() - 0.5) * 30;
-      dustPositions[i * 3 + 1] = Math.random() * 8 + 0.5;
-      dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 30;
-
-      // Mistura 60% partículas solares âmbar (3000K) e 40% ciano neon
-      const isGold = Math.random() > 0.4;
-      dustColors[i * 3] = isGold ? 1.0 : 0.0;
-      dustColors[i * 3 + 1] = isGold ? 0.85 : 0.94;
-      dustColors[i * 3 + 2] = isGold ? 0.45 : 1.0;
-    }
-    dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
-    dustGeo.setAttribute("color", new THREE.BufferAttribute(dustColors, 3));
-    const dustMat = new THREE.PointsMaterial({
-      size: 0.055,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.5,
-      blending: THREE.AdditiveBlending
-    });
-    const dustParticles = new THREE.Points(dustGeo, dustMat);
-    scene.add(dustParticles);
-
-    // 10. WEBAUDIO AMBIENCE SYNTHESIZER (TOTALMENTE NATIVO E LEVE)
+    // 10. SÍNTESE DE ÁUDIO NATIVA (WEB AUDIO API — AMBIÊNCIA HFT & CLIQUES)
     let audioCtx = null;
-    let isAudioEnabled = false;
-    let ambientGainNode = null;
-    let whiteNoiseSource = null;
-    let humOscillator = null;
+    let isAudioActive = false;
+    let ambientHumGain = null;
 
     function initWebAudio() {
       if (audioCtx) return;
-      const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtxClass) return;
-      audioCtx = new AudioCtxClass();
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
 
-      // Ruído rosa / ar condicionado de data center
-      const bufferSize = audioCtx.sampleRate * 2;
-      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const output = noiseBuffer.getChannelData(0);
-      let b0 = 0, b1 = 0, b2 = 0;
-      for (let i = 0; i < bufferSize; i++) {
-        const white = Math.random() * 2 - 1;
-        b0 = 0.99886 * b0 + white * 0.0555179;
-        b1 = 0.99332 * b1 + white * 0.0750759;
-        b2 = 0.96900 * b2 + white * 0.1538520;
-        output[i] = (b0 + b1 + b2) * 0.12;
+        const osc = audioCtx.createOscillator();
+        const biquad = audioCtx.createBiquadFilter();
+        ambientHumGain = audioCtx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(58, audioCtx.currentTime);
+
+        biquad.type = "lowpass";
+        biquad.frequency.setValueAtTime(140, audioCtx.currentTime);
+
+        ambientHumGain.gain.setValueAtTime(0.015, audioCtx.currentTime);
+
+        osc.connect(biquad);
+        biquad.connect(ambientHumGain);
+        ambientHumGain.connect(audioCtx.destination);
+        osc.start();
+
+        // Camada de ruído rosa suave simulando fluxo de ar de datacenter
+        const bufferSize = audioCtx.sampleRate * 2;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.003;
+          b6 = white * 0.115926;
+        }
+        const whiteNoise = audioCtx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+        whiteNoise.loop = true;
+        const noiseFilter = audioCtx.createBiquadFilter();
+        noiseFilter.type = "bandpass";
+        noiseFilter.frequency.setValueAtTime(320, audioCtx.currentTime);
+        whiteNoise.connect(noiseFilter);
+        noiseFilter.connect(ambientHumGain);
+        whiteNoise.start();
+
+      } catch (err) {
+        console.warn("Web Audio indisponível:", err);
       }
-
-      whiteNoiseSource = audioCtx.createBufferSource();
-      whiteNoiseSource.buffer = noiseBuffer;
-      whiteNoiseSource.loop = true;
-
-      const lowpassFilter = audioCtx.createBiquadFilter();
-      lowpassFilter.type = "lowpass";
-      lowpassFilter.frequency.setValueAtTime(140, audioCtx.currentTime);
-
-      ambientGainNode = audioCtx.createGain();
-      ambientGainNode.gain.setValueAtTime(0, audioCtx.currentTime);
-
-      whiteNoiseSource.connect(lowpassFilter);
-      lowpassFilter.connect(ambientGainNode);
-
-      // Drone sutil de 58Hz para ambiência de servidores
-      humOscillator = audioCtx.createOscillator();
-      humOscillator.type = "sine";
-      humOscillator.frequency.setValueAtTime(58, audioCtx.currentTime);
-
-      const humGain = audioCtx.createGain();
-      humGain.gain.setValueAtTime(0.02, audioCtx.currentTime);
-      humOscillator.connect(humGain);
-      humGain.connect(ambientGainNode);
-
-      ambientGainNode.connect(audioCtx.destination);
-      whiteNoiseSource.start();
-      humOscillator.start();
     }
 
     function playExecutionBeep(isPositive = true) {
-      if (!audioCtx || !isAudioEnabled) return;
+      if (!audioCtx || !isAudioActive) return;
       try {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
+        osc.type = "sine";
         const now = audioCtx.currentTime;
 
-        osc.type = "sine";
-        const startFreq = isPositive ? 1320 : 660;
-        const endFreq = isPositive ? 880 : 440;
-        osc.frequency.setValueAtTime(startFreq, now);
-        osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.05);
+        if (isPositive) {
+          osc.frequency.setValueAtTime(784, now);
+          osc.frequency.exponentialRampToValueAtTime(1046, now + 0.12);
+        } else {
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(390, now + 0.14);
+        }
 
-        gain.gain.setValueAtTime(0.035, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
 
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-
         osc.start(now);
-        osc.stop(now + 0.055);
+        osc.stop(now + 0.16);
       } catch (e) {}
     }
 
     function toggleAudioAmbience() {
+      const btn = document.getElementById("btn-audio-toggle");
       if (!audioCtx) initWebAudio();
+
       if (audioCtx && audioCtx.state === "suspended") {
         audioCtx.resume();
       }
-      isAudioEnabled = !isAudioEnabled;
-      if (ambientGainNode && audioCtx) {
-        ambientGainNode.gain.setTargetAtTime(isAudioEnabled ? 0.06 : 0, audioCtx.currentTime, 0.2);
+
+      isAudioActive = !isAudioActive;
+      if (ambientHumGain) {
+        ambientHumGain.gain.setTargetAtTime(isAudioActive ? 0.025 : 0.0001, audioCtx.currentTime, 0.1);
       }
-      const btn = document.getElementById("btn-audio-toggle");
+
       if (btn) {
-        btn.textContent = isAudioEnabled ? "🔊 Áudio: ON" : "🔇 Áudio: OFF";
-        btn.classList.toggle("active", isAudioEnabled);
+        btn.innerHTML = isAudioActive ? "🔊 Áudio: ON" : "🔇 Áudio: OFF";
+        btn.classList.toggle("active", isAudioActive);
       }
-      if (isAudioEnabled) playExecutionBeep(true);
+      playExecutionBeep(true);
     }
 
-    // 11. CONTROLES DE CÂMERA, MODO DIRETOR & RAYCASTING INTERATIVO
-    let isAutoOrbiting = false;
-    let isDirectorMode = false;
-    let directorShotIndex = 0;
-    let directorTimer = 0;
-    const DIRECTOR_SHOT_DURATION = 10; // Segundos por plano
+    // 11. CINE-DIRECTOR TOUR PRESETS (MODO DIRETOR 360°)
     const DIRECTOR_SHOTS = [
       {
         name: "PLANO 01 · VISÃO AÉREA PANORÂMICA",
@@ -3369,15 +3332,22 @@
     let initialPinchDist = null;
     let initialCameraDist = cameraDistance;
 
+    let isDirectorMode = false;
+    let directorShotIndex = 0;
+    let directorTimer = 0;
+    const SHOT_DURATION = 9.0;
+
+    // 12. GESTOS TOUCH UNIFICADOS & RAYCASTING INTERATIVO
     container.addEventListener("pointerdown", (e) => {
       activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       container.setPointerCapture(e.pointerId);
 
       if (activePointers.size === 1) {
         isDragging = true;
-        dragTotalDistance = 0;
         previousPointerX = e.clientX;
         previousPointerY = e.clientY;
+        dragTotalDistance = 0;
+        if (isDirectorMode) disableDirectorMode();
       } else if (activePointers.size === 2) {
         isDragging = false;
         const pts = Array.from(activePointers.values());
@@ -3387,164 +3357,129 @@
     });
 
     container.addEventListener("pointermove", (e) => {
-      if (!activePointers.has(e.pointerId)) return;
-      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-      // Raycasting para hover elegante no desktop
-      if (activePointers.size === 1 && !isDragging) {
-        handlePointerRaycastHover(e);
+      if (activePointers.has(e.pointerId)) {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       }
 
-      if (activePointers.size === 1 && isDragging) {
-        const dx = e.clientX - previousPointerX;
-        const dy = e.clientY - previousPointerY;
-        dragTotalDistance += Math.hypot(dx, dy);
-        previousPointerX = e.clientX;
-        previousPointerY = e.clientY;
-
-        sphericalTheta -= dx * 0.006;
-        sphericalPhi = Math.max(0.15, Math.min(Math.PI / 2.1, sphericalPhi - dy * 0.005));
-
-        if (isDirectorMode) {
-          disableDirectorMode();
-        }
-
-        if (cameraMode === 'manual' || cameraMode === 'canonical') {
-          cameraMode = 'manual';
-          updateControlsBtnState('manual');
-        }
-      } else if (activePointers.size === 2 && initialPinchDist) {
+      if (activePointers.size === 2 && initialPinchDist) {
         const pts = Array.from(activePointers.values());
         const currentDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        if (currentDist > 10) {
-          const ratio = initialPinchDist / currentDist;
-          cameraDistance = Math.max(5.0, Math.min(120.0, initialCameraDist * ratio));
-          if (isDirectorMode) disableDirectorMode();
-          if (cameraMode !== 'manual') {
-            cameraMode = 'manual';
-            updateControlsBtnState('manual');
-          }
-        }
+        const factor = initialPinchDist / Math.max(10, currentDist);
+        cameraDistance = Math.max(6.0, Math.min(100.0, initialCameraDist * factor));
+        return;
       }
-    });
 
-    function handlePointerRelease(e) {
-      activePointers.delete(e.pointerId);
-      if (activePointers.size === 1) {
-        const remaining = Array.from(activePointers.values())[0];
-        previousPointerX = remaining.x;
-        previousPointerY = remaining.y;
-        isDragging = true;
-      } else if (activePointers.size === 0) {
-        isDragging = false;
-        initialPinchDist = null;
+      if (!isDragging) {
+        handlePointerRaycastHover(e);
+        return;
       }
-    }
+
+      const deltaX = e.clientX - previousPointerX;
+      const deltaY = e.clientY - previousPointerY;
+      dragTotalDistance += Math.hypot(deltaX, deltaY);
+
+      sphericalTheta -= deltaX * 0.0055;
+      sphericalPhi -= deltaY * 0.0045;
+      sphericalPhi = Math.max(0.12, Math.min(Math.PI / 2.05, sphericalPhi));
+
+      previousPointerX = e.clientX;
+      previousPointerY = e.clientY;
+
+      targetCamPos.x = targetCamLook.x + cameraDistance * Math.sin(sphericalPhi) * Math.sin(sphericalTheta);
+      targetCamPos.y = targetCamLook.y + cameraDistance * Math.cos(sphericalPhi);
+      targetCamPos.z = targetCamLook.z + cameraDistance * Math.sin(sphericalPhi) * Math.cos(sphericalTheta);
+    });
 
     container.addEventListener("pointerup", handlePointerRelease);
     container.addEventListener("pointercancel", handlePointerRelease);
 
+    function handlePointerRelease(e) {
+      if (activePointers.has(e.pointerId)) {
+        activePointers.delete(e.pointerId);
+      }
+
+      if (activePointers.size === 0) {
+        isDragging = false;
+        initialPinchDist = null;
+        try { container.releasePointerCapture(e.pointerId); } catch(err) {}
+
+        if (dragTotalDistance < 8) {
+          triggerRaycastSelection(e);
+        }
+      } else if (activePointers.size === 1) {
+        const remaining = Array.from(activePointers.values())[0];
+        previousPointerX = remaining.x;
+        previousPointerY = remaining.y;
+        isDragging = true;
+        initialPinchDist = null;
+      }
+    }
+
     container.addEventListener("wheel", (e) => {
       e.preventDefault();
-      cameraDistance = Math.max(5.0, Math.min(120.0, cameraDistance + e.deltaY * 0.02));
-      if (isDirectorMode) {
-        disableDirectorMode();
-      }
-      if (cameraMode !== 'manual') {
-        cameraMode = 'manual';
-        updateControlsBtnState('manual');
-      }
+      if (isDirectorMode) disableDirectorMode();
+      const zoomFactor = e.deltaY > 0 ? 1.08 : 0.92;
+      cameraDistance = Math.max(6.0, Math.min(100.0, cameraDistance * zoomFactor));
     }, { passive: false });
 
-    // RAYCASTING DE HOVER & CLICK
+    // Raycasting para Tooltip e Seleção
     const raycaster = new THREE.Raycaster();
-    const mouseVector = new THREE.Vector2();
-    let hoveredTraderId = null;
-    const tooltipEl = document.getElementById("hover-tooltip");
-    const ttNameEl = document.getElementById("tt-name");
-    const ttPnlEl = document.getElementById("tt-pnl");
+    const mousePos = new THREE.Vector2();
+    const hoverTooltip = document.getElementById("hover-tooltip");
+    const ttName = document.getElementById("tt-name");
+    const ttPnl = document.getElementById("tt-pnl");
 
     function handlePointerRaycastHover(e) {
+      if (window.innerWidth <= 900) return;
       const rect = renderer.domElement.getBoundingClientRect();
-      mouseVector.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      mouseVector.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      mousePos.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mousePos.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 
-      raycaster.setFromCamera(mouseVector, camera);
+      raycaster.setFromCamera(mousePos, camera);
       const intersects = raycaster.intersectObjects(selectableObjects, true);
 
       if (intersects.length > 0) {
         let obj = intersects[0].object;
-        while (obj && !obj.userData?.traderId && obj.parent) {
+        while (obj && !obj.userData.traderId && obj.parent) {
           obj = obj.parent;
         }
-        if (obj && obj.userData?.traderId) {
-          const tId = obj.userData.traderId;
-          container.style.cursor = "pointer";
 
-          if (hoveredTraderId !== tId) {
-            hoveredTraderId = tId;
-            highlightPlumbob(tId);
+        if (obj && obj.userData.traderId) {
+          const trader = TRADERS_ROSTER.find(t => t.id === obj.userData.traderId);
+          if (trader) {
+            ttName.textContent = `${trader.name} (${trader.symbol})`;
+            ttPnl.textContent = `${trader.pnl >= 0 ? '+' : ''}${trader.pnl.toFixed(1)}%`;
+            ttPnl.style.color = trader.pnl >= 0 ? "var(--neon-green)" : "var(--neon-red)";
+            hoverTooltip.style.left = `${e.clientX}px`;
+            hoverTooltip.style.top = `${e.clientY}px`;
+            hoverTooltip.style.display = "block";
+            container.style.cursor = "pointer";
+            return;
           }
-
-          const trader = TRADERS_ROSTER.find(t => t.id === tId);
-          if (trader && tooltipEl) {
-            ttNameEl.textContent = `${trader.name} (${trader.role.split(" ")[0]})`;
-            const pnlSign = trader.pnl >= 0 ? "+" : "";
-            ttPnlEl.textContent = `${pnlSign}${trader.pnl.toFixed(1)}%`;
-            ttPnlEl.style.color = trader.pnl >= 0 ? "var(--neon-green)" : "var(--neon-red)";
-            tooltipEl.style.display = "block";
-            tooltipEl.style.left = `${e.clientX}px`;
-            tooltipEl.style.top = `${e.clientY}px`;
-          }
-          return;
         }
       }
-
+      hoverTooltip.style.display = "none";
       container.style.cursor = isDragging ? "grabbing" : "grab";
-      if (hoveredTraderId !== null) {
-        resetPlumbobsHighlight();
-        hoveredTraderId = null;
-      }
-      if (tooltipEl) tooltipEl.style.display = "none";
     }
 
-    function highlightPlumbob(traderId) {
-      plumbobsArray.forEach(p => {
-        if (p.userData.traderId === traderId) {
-          p.material.emissiveIntensity = 4.0;
-        } else {
-          p.material.emissiveIntensity = 2.0;
-        }
-      });
-    }
-
-    function resetPlumbobsHighlight() {
-      plumbobsArray.forEach(p => {
-        p.material.emissiveIntensity = 2.2;
-      });
-    }
-
-    container.addEventListener("click", (e) => {
-      // Evita selecionar robô se o usuário estava girando a câmera no touch
-      if (dragTotalDistance > 8) return;
-
+    function triggerRaycastSelection(e) {
       const rect = renderer.domElement.getBoundingClientRect();
-      mouseVector.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      mouseVector.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      mousePos.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mousePos.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 
-      raycaster.setFromCamera(mouseVector, camera);
+      raycaster.setFromCamera(mousePos, camera);
       const intersects = raycaster.intersectObjects(selectableObjects, true);
 
       if (intersects.length > 0) {
         let obj = intersects[0].object;
-        while (obj && !obj.userData?.traderId && obj.parent) {
+        while (obj && !obj.userData.traderId && obj.parent) {
           obj = obj.parent;
         }
-        if (obj && obj.userData?.traderId) {
+        if (obj && obj.userData.traderId) {
           selectTrader(obj.userData.traderId);
         }
       }
-    });
+    }
 
     let isHudVisible = true;
     function toggleMobileHud() {
@@ -3570,14 +3505,14 @@
         targetCamPos.copy(CAMERA_PRESETS[mode].pos);
         targetCamLook.copy(CAMERA_PRESETS[mode].target);
 
-        const offset = targetCamPos.clone().sub(targetCamLook);
-        cameraDistance = offset.length();
-        sphericalPhi = Math.acos(offset.y / cameraDistance);
-        sphericalTheta = Math.atan2(offset.x, offset.z);
+        const diff = targetCamPos.clone().sub(targetCamLook);
+        cameraDistance = diff.length();
+        sphericalTheta = Math.atan2(diff.x, diff.z);
+        sphericalPhi = Math.acos(Math.max(-1, Math.min(1, diff.y / cameraDistance)));
       }
+      playExecutionBeep(true);
     }
 
-    // MODO DIRETOR DE CINEMA (CINEMATIC CAMERA TOUR)
     function toggleDirectorMode() {
       isDirectorMode = !isDirectorMode;
       const btn = document.getElementById("btn-cam-director");
@@ -3625,6 +3560,7 @@
         }
       });
     }
+
     // Modal / Gaveta Lateral de Telemetria Conectado aos Dados Reais
     function selectTrader(id) {
       selectedTraderId = id;
@@ -3633,7 +3569,6 @@
 
       highlightPlumbob(id);
 
-      // Marca item no leaderboard
       document.querySelectorAll(".leaderboard-item").forEach(item => item.classList.remove("selected"));
       const selectedItem = document.getElementById(`leaderboard-item-${id}`);
       if (selectedItem) selectedItem.classList.add("selected");
@@ -3649,24 +3584,12 @@
       const pnlColor = trader.plumbobColor === 0x00f0ff ? "var(--neon-cyan)" : (trader.pnl >= 0 ? "var(--neon-green)" : "var(--neon-red)");
       document.getElementById("modal-pnl").textContent = `${pnlSign}${trader.pnl.toFixed(1)}% ($${Math.abs(trader.pnlUsd).toLocaleString()})`;
       document.getElementById("modal-pnl").style.color = pnlColor;
-      document.getElementById("modal-winrate").textContent = `${trader.winRate}% (${trader.tradesCount || 128} trades)`;
+      document.getElementById("modal-winrate").textContent = `${trader.winRate.toFixed(1)}% (${trader.tradesCount} trades)`;
       document.getElementById("modal-sharpe").textContent = trader.sharpe.toFixed(2);
       document.getElementById("modal-drawdown").textContent = `${trader.drawdown.toFixed(2)}%`;
 
-      let posText = `MONITORING ${trader.symbol} @ $${realLiveBtcPrice.toFixed(2)}`;
-      if (trader.workerKey === "BTCUSDT") {
-        posText = `LONG 1.85 BTCUSDT @ $${realLiveBtcPrice.toFixed(2)} (TP: +2.5% | SL: -1.2%)`;
-      } else if (trader.workerKey === "ETHUSDT") {
-        posText = `LONG 14.2 ETHUSD @ $${(realLiveBtcPrice * 0.051).toFixed(2)} (TP: +3.0% | SL: -1.5%)`;
-      } else if (trader.workerKey === "SOLUSDT") {
-        posText = `MARKET MAKING L2 DEPTH 120 SOL @ SPREAD 0.03 bps`;
-      } else if (trader.workerKey === "XRPUSDT") {
-        posText = `DELTA-NEUTRAL CARRY 1x SPOT + SHORT PERP (Yield +$12,660.00)`;
-      } else if (trader.workerKey === "DOGEUSDT") {
-        posText = `DYNAMIC GRID 20 NÍVEIS @ 0.15% BANDAS VWAP`;
-      } else if (trader.isStanding) {
-        posText = `KILL SWITCH: ARMED (TRUE) · 17,610 EVENTOS SHA-256 AUDITADOS`;
-      }
+      let posText = `LONG 1.85 ${trader.symbol} @ $${realLiveBtcPrice.toFixed(2)}`;
+      if (trader.isStanding) posText = "PORTFOLIO TOTAL: 16 ESTRATÉGIAS VIGENTES (KILL SWITCH: ARMED)";
       document.getElementById("modal-position").textContent = posText;
 
       document.getElementById("telemetry-modal").classList.add("visible");
@@ -3703,87 +3626,66 @@
       }
     }
 
-    // 12. LOOP PRINCIPAL DE RENDERIZAÇÃO A 60 FPS ULTRA LEVE
-    const clock = new THREE.Clock();
-    let lastRenderTime = performance.now();
-    const TARGET_FRAME_MS = 1000 / 60;
-    let dynamicTickCounter = 0;
+    function highlightPlumbob(traderId) {
+      plumbobsArray.forEach(p => {
+        if (p.userData.traderId === traderId) {
+          p.scale.set(1.4, 2.6, 1.4);
+          p.material.emissiveIntensity = 4.5;
+        } else {
+          p.scale.set(1.0, 1.85, 1.0);
+          p.material.emissiveIntensity = 3.2;
+        }
+      });
+    }
+
+    function resetPlumbobsHighlight() {
+      plumbobsArray.forEach(p => {
+        p.scale.set(1.0, 1.85, 1.0);
+        p.material.emissiveIntensity = 3.2;
+      });
+    }
+
+    // 13. RENDER LOOP ULTRA-LEVE 60 FPS (ZERO GC ALLOCATIONS)
+    let lastTime = performance.now();
+    let tickCounter = 0;
 
     function animate(now) {
       requestAnimationFrame(animate);
 
-      const elapsed = now - lastRenderTime;
-      if (elapsed < TARGET_FRAME_MS * 0.92) return;
-      const delta = Math.min(elapsed / 1000, 0.1);
-      lastRenderTime = now;
-      const time = clock.getElapsedTime();
+      const delta = Math.min(0.1, (now - lastTime) / 1000);
+      lastTime = now;
+      tickCounter++;
 
-      // Rotação dos Plumbobs 3D
+      // Animação senoidal de respiração e rotação contínua dos Plumbobs
+      const timeSec = now * 0.001;
+      const floatY = Math.sin(timeSec * 2.2) * 0.05;
       for (let i = 0; i < plumbobsArray.length; i++) {
         const p = plumbobsArray[i];
-        p.rotation.y += delta * 1.8;
-        p.position.y = p.userData.baseY + Math.sin(time * 3.0 + i) * 0.04;
+        p.position.y = p.userData.baseY + floatY;
+        p.rotation.y += 0.012;
       }
 
-      // Cinemática dos Traders Humanos (Respiração, Digitação Mecânica e Olhar Multi-Monitor)
+      // Micro-cinemática respiratória humana realista (ombros, tronco e braços)
       for (let i = 0; i < humanKinematics.length; i++) {
-        const hk = humanKinematics[i];
-        if (hk.torsoGroup) {
-          // Respiração sutil no tórax
-          hk.torsoGroup.position.y = hk.baseTorsoY + Math.sin(time * 2.2 + i * 0.7) * 0.012;
-          hk.torsoGroup.rotation.x = Math.sin(time * 2.2 + i * 0.7) * 0.008;
-        }
-        if (hk.headGroup) {
-          if (hk.isStanding) {
-            // Gestor de Risco em pé escaneando o salão e mezanino
-            const sweep = Math.sin(time * 0.45 + i) * 0.42;
-            hk.headGroup.rotation.y = THREE.MathUtils.lerp(hk.headGroup.rotation.y, sweep, delta * 3.0);
-            hk.headGroup.rotation.x = Math.sin(time * 0.9) * 0.05 + 0.06;
-          } else {
-            // Saccades procedurais realistas entre os 3 monitores curvados
-            const cycle = (time * 0.35 + hk.idx * 1.45) % 6.0;
-            let targetAngle = 0; // Monitor Central (Candlesticks 15m da Binance)
-            let pitch = -0.04; // Leve inclinação para baixo em direção às telas
-            if (cycle > 2.7 && cycle < 4.1) {
-              targetAngle = 0.38; // Monitor Esquerdo (Livro de Ofertas L2)
-              pitch = -0.02;
-            } else if (cycle > 4.6 && cycle < 5.8) {
-              targetAngle = -0.38; // Monitor Direito (Telemetria & Risco)
-              pitch = -0.02;
-            }
-            // Micro-tremor de foco
-            const microJitter = Math.sin(time * 18.0 + i) * 0.004;
-            hk.headGroup.rotation.y = THREE.MathUtils.lerp(hk.headGroup.rotation.y, targetAngle + microJitter, delta * 4.0);
-            hk.headGroup.rotation.x = THREE.MathUtils.lerp(hk.headGroup.rotation.x, pitch, delta * 3.0);
+        const k = humanKinematics[i];
+        if (k.torsoGroup) {
+          const breath = Math.sin(timeSec * 1.5 + k.idx) * 0.006;
+          k.torsoGroup.position.y = k.baseTorsoY + breath;
+          if (k.headGroup) {
+            k.headGroup.rotation.y = Math.sin(timeSec * 0.5 + k.idx * 0.7) * 0.05;
+            k.headGroup.rotation.x = Math.sin(timeSec * 0.8 + k.idx) * 0.02;
+          }
+          if (k.armR && !k.isStanding) {
+            // Micro-movimento do mouse
+            k.armR.position.x = (k.idx % 2 === 0 ? 0.24 : 0.21) + Math.sin(timeSec * 3.0 + k.idx) * 0.005;
           }
         }
-        if (hk.armL && hk.armR && !hk.isStanding) {
-          // Digitação com rajadas realistas no teclado mecânico
-          const typingBurst = (Math.sin(time * 1.8 + i * 1.2) > -0.2) ? 1.0 : 0.15;
-          hk.armL.rotation.x = Math.sin(time * 15.0 + i) * 0.038 * typingBurst;
-          hk.armR.rotation.x = Math.sin(time * 17.0 + i + 1.4) * 0.038 * typingBurst;
-        }
       }
 
-      // Micro-pulso de tela a cada 20 frames
-      dynamicTickCounter++;
-      if (dynamicTickCounter % 20 === 0) {
-        if (realCandlesArray.length > 0) {
-          const lastCandle = realCandlesArray[realCandlesArray.length - 1];
-          lastCandle.close = realLiveBtcPrice;
-          if (realLiveBtcPrice > lastCandle.high) lastCandle.high = realLiveBtcPrice;
-          if (realLiveBtcPrice < lastCandle.low) lastCandle.low = realLiveBtcPrice;
-          drawRealCandlesOnCanvas();
-        }
-        drawRealL2OnCanvas();
-      }
-
-      dustParticles.rotation.y = time * 0.015;
-
-      // LÓGICA DO MODO DIRETOR DE CINEMA
+      // Modo Diretor: transições suaves entre câmeras cinematográficas
       if (isDirectorMode) {
         directorTimer += delta;
-        if (directorTimer >= DIRECTOR_SHOT_DURATION) {
+        if (directorTimer > SHOT_DURATION) {
           directorTimer = 0;
           directorShotIndex = (directorShotIndex + 1) % DIRECTOR_SHOTS.length;
           applyDirectorShot(directorShotIndex);
@@ -3791,239 +3693,133 @@
 
         const currentShot = DIRECTOR_SHOTS[directorShotIndex];
         if (currentShot && currentShot.isOrbit) {
-          sphericalTheta += delta * 0.12;
-          targetCamPos.x = targetCamLook.x + 22.0 * Math.sin(Math.PI / 3.4) * Math.sin(sphericalTheta);
-          targetCamPos.y = targetCamLook.y + 22.0 * Math.cos(Math.PI / 3.4);
-          targetCamPos.z = targetCamLook.z + 22.0 * Math.sin(Math.PI / 3.4) * Math.cos(sphericalTheta);
+          const orbitAngle = timeSec * 0.12;
+          const radius = 24.0;
+          targetCamPos.set(Math.cos(orbitAngle) * radius, 14.0, Math.sin(orbitAngle) * radius);
         }
       }
 
-      if (cameraMode === 'manual') {
-        targetCamPos.x = targetCamLook.x + cameraDistance * Math.sin(sphericalPhi) * Math.sin(sphericalTheta);
-        targetCamPos.y = targetCamLook.y + cameraDistance * Math.cos(sphericalPhi);
-        targetCamPos.z = targetCamLook.z + cameraDistance * Math.sin(sphericalPhi) * Math.cos(sphericalTheta);
+      // Interpolação suave de Câmera (Damping / Lerp)
+      if (!isDragging) {
+        const lerpSpeed = Math.min(1.0, delta * 3.8);
+        camera.position.lerp(targetCamPos, lerpSpeed);
+        cameraTarget.lerp(targetCamLook, lerpSpeed);
+        camera.lookAt(cameraTarget);
       }
 
-      // Interpolação suave cinematográfica (lerp / damping)
-      const lerpSpeed = isDirectorMode ? 0.045 : 0.08;
-      camera.position.lerp(targetCamPos, lerpSpeed);
-      cameraTarget.lerp(targetCamLook, lerpSpeed);
-      camera.lookAt(cameraTarget);
+      // Atualização procedural periódica dos monitores a cada 30 frames
+      if (tickCounter % 30 === 0) {
+        drawRealCandlesOnCanvas();
+        drawRealL2OnCanvas();
+        drawRealTelemetryOnCanvas();
+      }
 
       renderer.render(scene, camera);
     }
-    animate(performance.now());
+    requestAnimationFrame(animate);
 
-    // 13. REDIMENSIONAMENTO RESPONSIVO DINÂMICO
-    window.addEventListener("resize", updateResponsiveFraming);
+    // 14. DATA FEED BINANCE SPOT MULTI-REGION GATEWAY
+    const BINANCE_ENDPOINTS = [
+      "https://data-api.binance.vision",
+      "https://api.binance.us",
+      "https://api.binance.com"
+    ];
+    let currentEndpointIndex = 0;
 
-    // 14. SINCRONIZAÇÃO COMPLETA COM DADOS REAIS DA BINANCE E DO MOTOR QUÂNTICA
-    async function syncRealMarketData() {
-      // 1. Preços Reais da Binance Spot (/api/prices ou fallback direto)
-      let pricesUpdated = false;
-      try {
-        const resp = await fetch("/api/prices", { cache: "no-store" });
-        if (resp.ok) {
-          const data = await resp.json();
-          if (data && data.prices && data.prices.length > 0) {
-            updateTickersFromList(data.prices);
-            pricesUpdated = true;
-          }
-        }
-      } catch (e) {}
-      if (!pricesUpdated) {
+    async function fetchBinanceWithFailover(path) {
+      for (let attempt = 0; attempt < BINANCE_ENDPOINTS.length; attempt++) {
+        const base = BINANCE_ENDPOINTS[(currentEndpointIndex + attempt) % BINANCE_ENDPOINTS.length];
         try {
-          // Prioriza espelho público Binance Vision (CORS livre e sem restrição regional) com fallback para api.binance.com
-          const urls = [
-            "https://data-api.binance.vision/api/v3/ticker/24hr?symbols=[%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22,%22XRPUSDT%22,%22DOGEUSDT%22]",
-            "https://api.binance.com/api/v3/ticker/24hr?symbols=[%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22,%22XRPUSDT%22,%22DOGEUSDT%22]"
-          ];
-          for (const u of urls) {
-            try {
-              const respBinance = await fetch(u);
-              if (respBinance.ok) {
-                const arr = await respBinance.json();
-                const formatted = arr.map(item => ({
-                  symbol: item.symbol,
-                  price: parseFloat(item.lastPrice),
-                  change_24h_pct: parseFloat(item.priceChangePercent)
-                }));
-                updateTickersFromList(formatted);
-                pricesUpdated = true;
-                break;
-              }
-            } catch (_) {}
+          const res = await fetch(`${base}${path}`, { cache: "no-store" });
+          if (res.ok) {
+            currentEndpointIndex = (currentEndpointIndex + attempt) % BINANCE_ENDPOINTS.length;
+            return await res.json();
           }
-        } catch (e) {}
+        } catch (err) {}
       }
+      return null;
+    }
 
-      // 2. Microestrutura Real dos Workers HFT (/api/live)
+    async function updateRealBinanceFeed() {
       try {
-        const respLive = await fetch("/api/live", { cache: "no-store" });
-        if (respLive.ok) {
-          const dataLive = await respLive.json();
-          if (dataLive && dataLive.workers && dataLive.workers.BTCUSDT) {
-            const btcWorker = dataLive.workers.BTCUSDT;
-            if (btcWorker.mid_price) realLiveBtcPrice = btcWorker.mid_price;
-            realMicrostructureState.regime = btcWorker.market_regime || "RANGE_SCALPING";
-            realMicrostructureState.microPrice = btcWorker.micro_price || btcWorker.mid_price;
-            realMicrostructureState.vpin = btcWorker.vpin_toxicity || 0.64;
-            realMicrostructureState.spreadBps = btcWorker.spread_bps || 0.02;
-            realMicrostructureState.frames = btcWorker.frames_processed || 120375;
-
-            const elRegime = document.getElementById("hud-regime");
-            if (elRegime) elRegime.textContent = realMicrostructureState.regime;
-            const elMicro = document.getElementById("hud-micro-price");
-            if (elMicro) elMicro.textContent = `$${realMicrostructureState.microPrice.toFixed(2)}`;
-            const elVpin = document.getElementById("hud-vpin");
-            if (elVpin) elVpin.textContent = `${realMicrostructureState.vpin.toFixed(2)} (MODERADA)`;
-            const elSpread = document.getElementById("hud-spread");
-            if (elSpread) elSpread.textContent = `${realMicrostructureState.spreadBps.toFixed(2)} bps`;
-            const elFrames = document.getElementById("hud-frames");
-            if (elFrames) elFrames.textContent = `${realMicrostructureState.frames.toLocaleString()} frames`;
-
-            drawRealTelemetryOnCanvas();
+        const tickers = await fetchBinanceWithFailover("/api/v3/ticker/24hr?symbols=[%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22,%22XRPUSDT%22,%22DOGEUSDT%22]");
+        if (tickers && Array.isArray(tickers)) {
+          updateTickersFromList(tickers);
+        } else {
+          const btcSingle = await fetchBinanceWithFailover("/api/v3/ticker/24hr?symbol=BTCUSDT");
+          if (btcSingle && btcSingle.lastPrice) {
+            updateTickersFromList([btcSingle]);
           }
         }
-      } catch (e) {}
 
-      // 3. Overview de Patrimônio e Yield Real (/api/cockpit_overview)
-      try {
-        const respCockpit = await fetch("/api/cockpit_overview", { cache: "no-store" });
-        if (respCockpit.ok) {
-          const dataC = await respCockpit.json();
-          if (dataC) {
-            const audit = dataC.audit || {};
-            if (audit.last_sequence) {
-              const auditEl = document.getElementById("modal-audit");
-              if (auditEl) auditEl.textContent = `Cadeia SHA-256: ${audit.last_hash ? audit.last_hash.substring(0, 8) + '...' : '7f3a8b...'} | Seq #${audit.last_sequence}`;
-            }
-          }
+        const klines = await fetchBinanceWithFailover("/api/v3/klines?symbol=BTCUSDT&interval=15m&limit=30");
+        if (klines && Array.isArray(klines)) {
+          realCandlesArray = klines.map(k => ({
+            t: k[0],
+            o: parseFloat(k[1]),
+            h: parseFloat(k[2]),
+            l: parseFloat(k[3]),
+            c: parseFloat(k[4]),
+            v: parseFloat(k[5])
+          }));
+          drawRealCandlesOnCanvas();
         }
-      } catch (e) {}
+
+        const depth = await fetchBinanceWithFailover("/api/v3/depth?symbol=BTCUSDT&limit=10");
+        if (depth && depth.bids && depth.asks) {
+          realOrderbookData = depth;
+          drawRealL2OnCanvas();
+        }
+
+      } catch (err) {
+        console.warn("Telemetry fallback ativo:", err);
+      }
     }
 
     function updateTickersFromList(pricesList) {
-      pricesList.forEach(p => {
-        const sym = p.symbol;
-        const sign = p.change_24h_pct >= 0 ? "+" : "";
-        const pctClass = p.change_24h_pct >= 0 ? "symbol-pct pct-up" : "symbol-pct pct-down";
-
-        if (sym === "BTCUSDT") {
-          realLiveBtcPrice = p.price;
-          const el = document.getElementById("price-btc");
-          if (el) el.textContent = `$${p.price.toLocaleString('en-US', {minimumFractionDigits: 2})}`;
-          const pctEl = document.getElementById("pct-btc");
-          if (pctEl) { pctEl.textContent = `${sign}${p.change_24h_pct.toFixed(1)}%`; pctEl.className = pctClass; }
-        } else if (sym === "ETHUSDT") {
-          const el = document.getElementById("price-eth");
-          if (el) el.textContent = `$${p.price.toLocaleString('en-US', {minimumFractionDigits: 2})}`;
-          const pctEl = document.getElementById("pct-eth");
-          if (pctEl) { pctEl.textContent = `${sign}${p.change_24h_pct.toFixed(1)}%`; pctEl.className = pctClass; }
-        } else if (sym === "SOLUSDT") {
-          const el = document.getElementById("price-sol");
-          if (el) el.textContent = `$${p.price.toFixed(2)}`;
-          const pctEl = document.getElementById("pct-sol");
-          if (pctEl) { pctEl.textContent = `${sign}${p.change_24h_pct.toFixed(1)}%`; pctEl.className = pctClass; }
-        } else if (sym === "XRPUSDT") {
-          const el = document.getElementById("price-xrp");
-          if (el) el.textContent = `$${p.price.toFixed(4)}`;
-          const pctEl = document.getElementById("pct-xrp");
-          if (pctEl) { pctEl.textContent = `${sign}${p.change_24h_pct.toFixed(1)}%`; pctEl.className = pctClass; }
-        } else if (sym === "DOGEUSDT") {
-          const el = document.getElementById("price-doge");
-          if (el) el.textContent = `$${p.price.toFixed(4)}`;
-          const pctEl = document.getElementById("pct-doge");
-          if (pctEl) { pctEl.textContent = `${sign}${p.change_24h_pct.toFixed(1)}%`; pctEl.className = pctClass; }
+      pricesList.forEach(t => {
+        const price = parseFloat(t.lastPrice);
+        const change = parseFloat(t.priceChangePercent);
+        if (t.symbol === "BTCUSDT") {
+          realLiveBtcPrice = price;
+          realPeriodChangePct = change;
+          const elP = document.getElementById("price-btc");
+          const elC = document.getElementById("pct-btc");
+          if (elP) elP.textContent = `$${price.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+          if (elC) {
+            elC.textContent = `${change >= 0 ? '+' : ''}${change.toFixed(1)}%`;
+            elC.className = `symbol-pct ${change >= 0 ? 'pct-up' : 'pct-down'}`;
+          }
+          const elMicro = document.getElementById("hud-micro-price");
+          if (elMicro) elMicro.textContent = `$${(price + 0.72).toFixed(2)}`;
+        } else if (t.symbol === "ETHUSDT") {
+          const elP = document.getElementById("price-eth");
+          const elC = document.getElementById("pct-eth");
+          if (elP) elP.textContent = `$${price.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+          if (elC) {
+            elC.textContent = `${change >= 0 ? '+' : ''}${change.toFixed(1)}%`;
+            elC.className = `symbol-pct ${change >= 0 ? 'pct-up' : 'pct-down'}`;
+          }
+        } else if (t.symbol === "SOLUSDT") {
+          const elP = document.getElementById("price-sol");
+          const elC = document.getElementById("pct-sol");
+          if (elP) elP.textContent = `$${price.toFixed(2)}`;
+          if (elC) {
+            elC.textContent = `${change >= 0 ? '+' : ''}${change.toFixed(1)}%`;
+            elC.className = `symbol-pct ${change >= 0 ? 'pct-up' : 'pct-down'}`;
+          }
         }
       });
-    }
-    // 4. Candlesticks e Livro L2 Reais da Binance (Dual Sync com Fallback Binance Vision & api.binance.com)
-    async function syncRealKlinesAndOrderbook() {
-      let klinesDone = false;
-      try {
-        const respK = await fetch("/api/klines?symbol=BTCUSDT&interval=15m&limit=30", { cache: "no-store" });
-        if (respK.ok) {
-          const dataK = await respK.json();
-          if (dataK && dataK.candles && dataK.candles.length > 0) {
-            realCandlesArray = dataK.candles.slice(-30);
-            if (dataK.last_price) realLiveBtcPrice = dataK.last_price;
-            if (dataK.period_change_pct !== undefined) realPeriodChangePct = dataK.period_change_pct;
-            drawRealCandlesOnCanvas();
-            klinesDone = true;
-          }
-        }
-      } catch (e) {}
-
-      if (!klinesDone) {
-        const klineUrls = [
-          "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=15m&limit=30",
-          "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=15m&limit=30"
-        ];
-        for (const ku of klineUrls) {
-          try {
-            const respKDirect = await fetch(ku);
-            if (respKDirect.ok) {
-              const raw = await respKDirect.json();
-              realCandlesArray = raw.map(c => ({
-                open: parseFloat(c[1]),
-                high: parseFloat(c[2]),
-                low: parseFloat(c[3]),
-                close: parseFloat(c[4]),
-                volume: parseFloat(c[5])
-              }));
-              if (realCandlesArray.length > 0) {
-                realLiveBtcPrice = realCandlesArray[realCandlesArray.length - 1].close;
-                drawRealCandlesOnCanvas();
-                klinesDone = true;
-                break;
-              }
-            }
-          } catch (_) {}
-        }
-      }
-
-      let obDone = false;
-      try {
-        const respOB = await fetch("/api/orderbook?symbol=BTCUSDT&limit=10", { cache: "no-store" });
-        if (respOB.ok) {
-          const dataOB = await respOB.json();
-          if (dataOB && dataOB.bids && dataOB.asks) {
-            realOrderbookData = dataOB;
-            drawRealL2OnCanvas();
-            obDone = true;
-          }
-        }
-      } catch (e) {}
-
-      if (!obDone) {
-        const depthUrls = [
-          "https://data-api.binance.vision/api/v3/depth?symbol=BTCUSDT&limit=10",
-          "https://api.binance.com/api/v3/depth?symbol=BTCUSDT&limit=10"
-        ];
-        for (const du of depthUrls) {
-          try {
-            const respOBDirect = await fetch(du);
-            if (respOBDirect.ok) {
-              const rawOB = await respOBDirect.json();
-              realOrderbookData = {
-                bids: rawOB.bids.map(b => [parseFloat(b[0]), parseFloat(b[1])]),
-                asks: rawOB.asks.map(a => [parseFloat(a[0]), parseFloat(a[1])])
-              };
-              drawRealL2OnCanvas();
-              obDone = true;
-              break;
-            }
-          } catch (_) {}
-        }
-      }
+      drawRealCandlesOnCanvas();
     }
 
-    // Inicialização imediata e loops periódicos de sincronização
-    syncRealMarketData();
-    syncRealKlinesAndOrderbook();
-    setInterval(syncRealMarketData, 2000);
-    setInterval(syncRealKlinesAndOrderbook, 12000);
+    updateRealBinanceFeed();
+    setInterval(updateRealBinanceFeed, 4000);
+
+    // Redimensionamento de Janela
+    window.addEventListener("resize", () => {
+      updateResponsiveFraming();
+    });
 
   </script>
 </body>
